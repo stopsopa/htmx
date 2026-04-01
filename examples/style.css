@@ -1,0 +1,47 @@
+:root {
+  /* Default for the whole page */
+  --x-loader-width: 50px;
+}
+
+x-loader.small {
+  --x-loader-width: 30px;
+}
+
+x-loader.big {
+  --x-loader-width: 100px;
+}
+
+/* 
+   Optional: If you still use the <img> version, 
+   these styles ensure it matches the x-loader's behavior.
+*/
+.loader {
+  aspect-ratio: 5 / 3;
+  object-fit: cover;
+  object-position: center;
+}
+
+.border {
+  box-shadow: 0 0 0 1px gray;
+}
+
+/* examples/009-transition_v2/index.html vvvvvvvvvv */
+/* 1. Fading out in place */
+#target.htmx-swapping {
+  opacity: 0;
+}
+
+/* 2. Start state for fading in & sliding up */
+#target.htmx-settling {
+  opacity: 0;
+  transform: translateY(4px);
+  transition: none; /* Instantly snap to 4px lower so it can slide UP returning */
+}
+
+/* Base styles (where it ends up) */
+#target {
+  transition: all 0.2s ease-in-out;
+  opacity: 1;
+  transform: translateY(0);
+}
+/* examples/009-transition_v2/index.html ^^^^^^^^^^ */

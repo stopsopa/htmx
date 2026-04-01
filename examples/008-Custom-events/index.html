@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link id="favicon" rel="icon" href="" />
+    <title>Document</title>
+    <script>
+      const f = document.getElementById("favicon");
+      setInterval(() => {
+        const t = (Date.now() % 2000) / 2000;
+        const p = t < 0.5 ? t * 100 : (1 - t) * 100;
+        f.href = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='${p}' width='50' height='100' fill='red'/%3E%3Crect x='${50 - p}' width='50' height='100' fill='green'/%3E%3C/svg%3E`;
+      }, 50);
+    </script>
+    <!-- htmx -->
+    <!-- <script
+      type="module"
+      src="/node_modules/htmx.org/dist/htmx.esm.js"
+    ></script> -->
+    <meta
+      name="htmx-config"
+      content='{"historyCacheSize": 0, "globalViewTransitions": true}'
+    />
+    <!-- <meta name="htmx-config" content='{"disableInheritance":true}' /> -->
+    <!-- htmx -->
+    <script src="/js/loader.js" defer></script>
+    <script src="/js/import-map.js"></script>
+    <link rel="stylesheet" href="/examples/style.css" />
+  </head>
+
+  <body>
+    <a href="https://htmx.org/headers/hx-trigger/"
+      >https://htmx.org/headers/hx-trigger/</a
+    >
+    <button hx-get="/lorem?header=HX-Trigger:myEvent" hx-target="#root">
+      /lorem?header=HX-Trigger:myEvent trigger single event
+    </button>
+    <button
+      hx-get='/lorem?header=HX-Trigger:{"myEvent":"Message 1", "myEvent2":"Message 2"}'
+      hx-target="#root"
+    >
+      /lorem?header=JSON multiple events
+    </button>
+
+    <span
+      hx-trigger="myEvent from:body"
+      hx-get="/lorem?code=204&trigger=every&message=dont_modify_DOM__dont_SWAP"
+      hx-target="#root"
+      >ajax triggers on this element -&gt; hx-get="/lorem</span
+    >
+    <div id="root" class="border">#root</div>
+
+    <script type="module">
+      import htmx from "/node_modules/htmx.org/dist/htmx.esm.js";
+      import radio from "radio";
+      document.body.addEventListener("myEvent", function (evt) {
+        alert(
+          "myEvent was triggered! Payload: " + (evt.detail.value || "none"),
+        );
+      });
+      document.body.addEventListener("myEvent2", function (evt) {
+        alert(
+          "myEvent2 was triggered! Payload: " + (evt.detail.value || "none"),
+        );
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link id="favicon" rel="icon" href="" />
+    <title>Document</title>
+    <script>
+      const f = document.getElementById("favicon");
+      setInterval(() => {
+        const t = (Date.now() % 2000) / 2000;
+        const p = t < 0.5 ? t * 100 : (1 - t) * 100;
+        f.href = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='${p}' width='50' height='100' fill='red'/%3E%3Crect x='${50 - p}' width='50' height='100' fill='green'/%3E%3C/svg%3E`;
+      }, 50);
+    </script>
+    <!-- htmx -->
+    <!-- <script
+      type="module"
+      src="/node_modules/htmx.org/dist/htmx.esm.js"
+    ></script> -->
+    <meta name="htmx-config" content='{"historyCacheSize": 0, "globalViewTransitions": true}' />
+    <!-- <meta name="htmx-config" content='{"disableInheritance":true}' /> -->
+    <!-- htmx -->
+    <script src="/js/loader.js" defer></script>
+    <script src="/js/import-map.js"></script>
+    <link rel="stylesheet" href="/examples/style.css" />
+  </head>
+
+  <body hx-ext="preload">
+    <button hx-get="/lorem?delay=1000" hx-target="#root" hx-trigger="click" preload>Trigger Transition Swap</button>
+    <a href="https://htmx.org/extensions/preload/">https://htmx.org/extensions/preload/</a>
+    <p>DON'T USE THIS PRELOADER - IT PRELOADES ON MOUSEOVER BUT ON CLICK IT TRIGGERS ANOTHER AJAX - POINTLESS</p>
+    <div id="root"></div>
+    <script type="module">
+      import htmx from "/node_modules/htmx.org/dist/htmx.esm.js";
+      import "htmx-ext-preload";
+    </script>
+  </body>
+</html>

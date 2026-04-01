@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- slot 1: it.title — passed via layout("...", { title: "..." }) -->
+    <title><%= it.title || "Eta Layout" %></title>
+    <link rel="stylesheet" href="/examples/style.css" />
+    <style>
+      .layout-grid { display: grid; grid-template-columns: 200px 1fr; gap: 1.5rem; }
+      .layout-sidebar { background: #f7fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 1rem; font-size: 0.85rem; }
+      .layout-header { border-bottom: 2px solid #e2e8f0; padding-bottom: 0.75rem; margin-bottom: 1.5rem; font-size: 0.8rem; color: #718096; }
+      .layout-footer { border-top: 2px solid #e2e8f0; padding-top: 0.75rem; margin-top: 1.5rem; font-size: 0.8rem; color: #718096; text-align: center; }
+    </style>
+  </head>
+  <body style="max-width:900px;margin:2rem auto;padding:0 1rem">
+
+    <!-- slot 2: it.header — optional, falls back to default -->
+    <div class="layout-header">
+      <% if (it.header) { %>
+        <%~ it.header %>
+      <% } else { %>
+        🗂 <strong>base.html</strong> layout — slots: <code>it.title</code>, <code>it.header</code>, <code>it.sidebar</code>, <code>it.body</code>, <code>it.footer</code>
+      <% } %>
+    </div>
+
+    <div class="layout-grid">
+      <!-- slot 3: it.sidebar — optional panel -->
+      <% if (it.sidebar) { %>
+        <aside class="layout-sidebar"><%~ it.sidebar %></aside>
+      <% } %>
+
+      <!-- slot 4: it.body — the child template's rendered output (automatic) -->
+      <main>
+        
+        
+        
+        <%~ it.body %>
+      
+      
+      
+      
+      
+      </main>
+    </div>
+
+    <!-- slot 5: it.footer — optional, falls back to default -->
+    <div class="layout-footer">
+      <% if (it.footer) { %>
+        <%~ it.footer %>
+      <% } else { %>
+        Rendered by <strong>_layouts/base.html</strong>
+      <% } %>
+    </div>
+
+  </body>
+</html>

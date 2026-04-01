@@ -1,0 +1,27 @@
+
+- [ ] cache-control: https://unplannedobsolescence.com/blog/less-htmx-is-more/#:~:text=When%20the%20user%20loads%20the%20page%20for%20the%20very
+- [ ] Make sure to do that too: https://unplannedobsolescence.com/blog/less-htmx-is-more/#use-same-origin-links-to-get-partial-page-updates
+- [ ] See hx-encoding https://htmx.org/reference/#response_headers:~:text=changes%20the%20request%20encoding%20type
+- [ ] Read this https://htmx.org/extensions/response-targets/ 
+        also check how does this connect to referance page: 
+- [ ] <script src="/js/loader.js" defer></script>  put loader into the sourcemap and load it from there using ESM
+- [ ] work some more with animations: https://htmx.org/examples/animations/   see: http://0.0.0.0:5678/examples/009-transition_v2/index.html
+- [ ] 
+- [ ] 
+- [ ] 
+- [ ] 
+- [ ] 
+- [ ] 
+- [ ] 
+- [ ] 
+- [ ] 
+- [ ] 
+- [ ] 
+- [ ] 
+- [ ] 
+- [ ] 
+- [ ] 
+- [ ] 
+- [ ] 
+- [ ] 
+- [ ] 

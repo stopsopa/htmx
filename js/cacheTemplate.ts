@@ -1,0 +1,88 @@
+import path from "node:path";
+import fs from "node:fs/promises";
+import template from "lodash/template.js";
+
+/**
+ * Types following @types/lodash/common/string.d.ts
+ */
+export interface TemplateOptions {
+  escape?: RegExp;
+  evaluate?: RegExp;
+  imports?: { [key: string]: any };
+  interpolate?: RegExp;
+  sourceURL?: string;
+  variable?: string;
+}
+
+export interface TemplateExecutor {
+  (data?: object): string;
+  source: string;
+}
+
+const th = (msg: string) => new Error(`cacheTemplate error: ${msg}`);
+
+let dir: string | undefined;
+
+export async function setDirectory(directory: string) {
+  if (typeof directory !== "string" || directory.trim().length === 0) {
+    throw th("directory is required");
+  }
+
+  try {
+    await fs.access(directory);
+  } catch (err) {
+    throw th(`directory >${directory}< does not exist or is not accessible`);
+  }
+
+  dir = directory;
+}
+
+const cache = new Map<string, TemplateExecutor>();
+
+/**
+ * Caches and returns a lodash template executor.
+ * If called with a path, it loads the file.
+ * If called with a second 'data' argument, it renders the template immediately.
+ */
+export default async function cacheTemplate(tmp: string): Promise<TemplateExecutor>;
+export default async function cacheTemplate(tmp: string, data: object): Promise<string>;
+export default async function cacheTemplate(tmp: string, data?: object): Promise<TemplateExecutor | string> {
+  if (!dir) {
+    throw th("directory is not defined, please call setDirectory() first");
+  }
+
+  if (cache.has(tmp)) {
+    const t = cache.get(tmp)!;
+
+    return data === undefined ? t : t(data);
+  }
+
+  const fullPath = path.resolve(dir, tmp);
+
+  const cacheKey = path.relative(dir, fullPath);
+
+  if (cache.has(cacheKey)) {
+    const t = cache.get(cacheKey)!;
+
+    return data === undefined ? t : t(data);
+  }
+
+  try {
+    await fs.access(fullPath);
+  } catch (err) {
+    throw th(`Template file >${fullPath}< does not exist (cacheKey: >${cacheKey}<)`);
+  }
+
+  const content = await fs.readFile(fullPath, "utf8");
+
+  const t = template(content) as TemplateExecutor;
+
+  cache.set(cacheKey, t);
+  cache.set(tmp, t);
+
+  if (data !== undefined) {
+    return t(data);
+  }
+
+  return t;
+}

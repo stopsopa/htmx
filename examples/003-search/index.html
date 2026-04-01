@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link id="favicon" rel="icon" href="" />
+    <script>
+      const f = document.getElementById("favicon");
+      setInterval(() => {
+        const t = (Date.now() % 2000) / 2000;
+        const p = t < 0.5 ? t * 100 : (1 - t) * 100;
+        f.href = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='${p}' width='50' height='100' fill='red'/%3E%3Crect x='${50 - p}' width='50' height='100' fill='green'/%3E%3C/svg%3E`;
+      }, 50);
+    </script>
+    <!-- htmx -->
+    <!-- <script
+      type="module"
+      src="/node_modules/htmx.org/dist/htmx.esm.js"
+    ></script> -->
+    <meta
+      name="htmx-config"
+      content='{"historyCacheSize": 0, "globalViewTransitions": true}'
+    />
+    <!-- <meta name="htmx-config" content='{"disableInheritance":true}' /> -->
+    <!-- htmx -->
+    <script src="/js/loader.js" defer></script>
+    <script src="/js/import-map.js"></script>
+    <style>
+      td {
+        vertical-align: top;
+      }
+      #target {
+        position: sticky;
+        top: 0;
+        display: block;
+        height: max-content;
+      }
+    </style>
+    <link rel="stylesheet" href="/examples/style.css" />
+  </head>
+
+  <body>
+    <table style="width: 98%">
+      <thead>
+        <tr>
+          <th style="width: 300px">triggers</th>
+          <th>result</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td hx-target="#target">
+            <input
+              type="text"
+              name="trigger"
+              hx-get="/lorem?delay=2000"
+              hx-indicator="#indicator"
+              hx-trigger="keyup delay:500ms changed"
+              hx-target="#target"
+              hx-swap="innerHTML swap:1s"
+              placeholder="Search..."
+              hx-sync="this:replace"
+            />
+
+            <x-loader id="indicator" class="htmx-indicator"></x-loader>
+
+            <br />
+            <a href="https://htmx.org/docs/#targets">(i)</a>
+            <p>
+              swap:1s
+              <a
+                href="https://htmx.org/attributes/hx-swap/#:~:text=You%20can%20modify%20the%20amount%20of%20time%20that%20htmx%20will%20wait%20after%20receiving%20a%20response"
+                >(i)</a
+              >
+            </p>
+            <p>
+              form:abort
+              <a href="https://htmx.org/docs/#synchronization">(i)</a>
+            </p>
+            <p>
+              hx-trigger="keyup changed delay:500ms, search"
+              <a
+                href="https://htmx.org/docs/#inheritance:~:text=hx%2Dtrigger%3D%22keyup%20changed%20delay%3A500ms%2C%20search%22"
+                >(i)</a
+              >
+            </p>
+
+            <p>In this example we can see how delay works (doing debouncing)</p>
+            <p>
+              and also we can seee that if we start typing when request is still
+              in flight then the previous is cancelled
+            </p>
+          </td>
+          <td id="target"></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <script type="module">
+      import htmx from "/node_modules/htmx.org/dist/htmx.esm.js";
+    </script>
+  </body>
+</html>

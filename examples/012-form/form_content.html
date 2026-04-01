@@ -1,0 +1,31 @@
+<div class="floating-label">
+  <input
+    type="text"
+    id="firstname"
+    name="firstname"
+    placeholder="&nbsp;"
+    value="<%= it.form.firstname ?? '' %>"
+  />
+  <label for="firstname">Firstname *</label>
+  <!--
+      You can create it but it will be only visible when .floating-label element
+      has attr [data-error]
+      <div class="error">This field is required</div>
+  -->
+</div>
+<div class="floating-label">
+  <input
+    type="text"
+    id="surname"
+    name="surname"
+    placeholder="&nbsp;"
+    value="<%= it.form.surname ?? '' %>"
+  />
+  <label for="surname">Surname *</label>
+  <!--
+      You can create it but it will be only visible when .floating-label element
+      has attr [data-error]
+      <div class="error">This field is required</div>
+  -->
+</div>
+<button type="submit">Submit</button>

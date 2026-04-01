@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link id="favicon" rel="icon" href="" />
+    <title>Document</title>
+    <script>
+      const f = document.getElementById("favicon");
+      setInterval(() => {
+        const t = (Date.now() % 2000) / 2000;
+        const p = t < 0.5 ? t * 100 : (1 - t) * 100;
+        f.href = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='${p}' width='50' height='100' fill='red'/%3E%3Crect x='${50 - p}' width='50' height='100' fill='green'/%3E%3C/svg%3E`;
+      }, 50);
+    </script>
+    <!-- htmx -->
+    <!-- <script
+      type="module"
+      src="/node_modules/htmx.org/dist/htmx.esm.js"
+    ></script> -->
+    <meta
+      name="htmx-config"
+      content='{"historyCacheSize": 0, "globalViewTransitions": true}'
+    />
+    <!-- <meta name="htmx-config" content='{"disableInheritance":true}' /> -->
+    <!-- htmx -->
+    <script src="/js/loader.js" defer></script>
+    <script src="/js/import-map.js"></script>
+    <link rel="stylesheet" href="/examples/style.css" />
+  </head>
+
+  <body>
+    <ul>
+      <li><a href="/eta-examples/interpolation">/eta-examples/interpolation</a></li>
+      <li><a href="/eta-examples/interpolation?name=Alice">/eta-examples/interpolation?name=Alice</a></li>
+      <li><a href="/eta-examples/interpolation?name=<script>alert(1)</script>">/eta-examples/interpolation?name=&lt;script&gt;alert(1)&lt;/script&gt;</a></li>
+      <li><a href="/eta-examples/raw-html">/eta-examples/raw-html</a></li>
+      <li><a href="/eta-examples/raw-html?html=<b>bold</b>%20and%20<em>italic</em>">/eta-examples/raw-html?html=&lt;b&gt;bold&lt;/b&gt;%20and%20&lt;em&gt;italic&lt;/em&gt;</a></li>
+      <li><a href="/eta-examples/raw-html?html=%3Cscript%3Ealert('stuff')%3C%2Fscript%3E">/eta-examples/raw-html?html=%3Cscript%3Ealert('stuff')%3C%2Fscript%3E</a></li>
+      <li><a href="/eta-examples/conditional">/eta-examples/conditional</a></li>
+      <li><a href="/eta-examples/conditional?score=95">/eta-examples/conditional?score=95</a></li>
+      <li><a href="/eta-examples/conditional?score=72">/eta-examples/conditional?score=72</a></li>
+      <li><a href="/eta-examples/conditional?score=40">/eta-examples/conditional?score=40</a></li>
+      <li><a href="/eta-examples/loop">/eta-examples/loop</a></li>
+      <li><a href="/eta-examples/loop?n=8">/eta-examples/loop?n=8</a></li>
+      <li><a href="/eta-examples/variable">/eta-examples/variable</a></li>
+      <li><a href="/eta-examples/comment">/eta-examples/comment</a></li>
+      <li><a href="/eta-examples/partial-card">/eta-examples/partial-card</a></li>
+      <li><a href="/eta-examples/partial-card?title=Hello&description=World&tag=demo">/eta-examples/partial-card?title=Hello&amp;description=World&amp;tag=demo</a></li>
+      <li><a href="/eta-examples/partial-card?title=No+tag">/eta-examples/partial-card?title=No+tag</a></li>
+      <li><a href="/eta-examples/layout-demo">/eta-examples/layout-demo</a></li>
+      <li><a href="/eta-examples/layout-demo?section=My+Custom+Section">/eta-examples/layout-demo?section=My+Custom+Section</a></li>
+      <li><a href="/eta-examples/layout-demo-renderstring">/eta-examples/layout-demo-renderstring</a></li>
+      <li><a href="/eta-examples/layout-demo-renderstring?section=My+Custom+Section">/eta-examples/layout-demo-renderstring?section=My+Custom+Section</a></li>
+      <li><a href="/eta-examples/whitespace">/eta-examples/whitespace</a></li>
+    </ul>
+    <br />
+    <a href="/routes/etaExamples.js">routes/etaExamples.js</a>
+    <br />
+    <a href="/server.js">server.js</a>
+    <script type="module">
+      import htmx from "/node_modules/htmx.org/dist/htmx.esm.js";
+    </script>
+  </body>
+</html>

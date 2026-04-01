@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link id="favicon" rel="icon" href="" />
+    <title>Document</title>
+    <script>
+      const f = document.getElementById("favicon");
+      setInterval(() => {
+        const t = (Date.now() % 2000) / 2000;
+        const p = t < 0.5 ? t * 100 : (1 - t) * 100;
+        f.href = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='${p}' width='50' height='100' fill='red'/%3E%3Crect x='${50 - p}' width='50' height='100' fill='green'/%3E%3C/svg%3E`;
+      }, 50);
+    </script>
+    <!-- htmx -->
+    <!-- <script
+      type="module"
+      src="/node_modules/htmx.org/dist/htmx.esm.js"
+    ></script> -->
+    <meta
+      name="htmx-config"
+      content='{"historyCacheSize": 0, "globalViewTransitions": true}'
+    />
+
+    <!-- <meta name="htmx-config" content='{"disableInheritance":true}' /> -->
+    <!-- htmx -->
+    <script src="/js/loader.js" defer></script>
+    <script src="/js/import-map.js"></script>
+    <link rel="stylesheet" href="/examples/style.css" />
+  </head>
+
+  <body>
+    <button hx-get="/lorem" hx-target="#root">/lorem</button>
+    <div id="root" class="border">#root</div>
+    <hr />
+    <a href="https://htmx.org/api/#logger">https://htmx.org/api/#logger</a>
+    <pre>
+Events are triggered in this order
+# IDEA: it would be actually nice to have playwright test capture this
+
+INFO: htmx:trigger 
+INFO: htmx:confirm 
+INFO: htmx:configRequest 
+INFO: htmx:validateUrl 
+INFO: htmx:beforeRequest 
+INFO: htmx:beforeSend 
+INFO: htmx:xhr:loadstart 
+INFO: htmx:xhr:progress 
+INFO: htmx:beforeOnLoad 
+INFO: htmx:beforeSwap 
+INFO: htmx:beforeTransition 
+INFO: htmx:afterRequest 
+INFO: htmx:afterOnLoad 
+INFO: htmx:xhr:loadend 
+INFO: htmx:beforeCleanupElement 
+INFO: htmx:beforeCleanupElement 
+INFO: htmx:beforeCleanupElement 
+INFO: htmx:beforeCleanupElement 
+INFO: htmx:afterSwap 
+INFO: htmx:beforeProcessNode 
+INFO: htmx:load 
+INFO: htmx:afterSettle        
+    </pre>
+
+    <script type="module">
+      import htmx from "/node_modules/htmx.org/dist/htmx.esm.js";
+      import radio from "radio";
+
+      // see also https://htmx.org/docs/#debugging
+      // htmx.logAll();
+
+      htmx.logger = function (elt, event, data) {
+        // https://htmx.org/api/#logger
+        if (console) {
+          console.log("INFO:", event, elt, data);
+        }
+      };
+    </script>
+  </body>
+</html>

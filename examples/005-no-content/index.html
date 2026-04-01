@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link id="favicon" rel="icon" href="" />
+    <script>
+      const f = document.getElementById("favicon");
+      setInterval(() => {
+        const t = (Date.now() % 2000) / 2000;
+        const p = t < 0.5 ? t * 100 : (1 - t) * 100;
+        f.href = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='${p}' width='50' height='100' fill='red'/%3E%3Crect x='${50 - p}' width='50' height='100' fill='green'/%3E%3C/svg%3E`;
+      }, 50);
+    </script>
+    <!-- htmx -->
+    <!-- <script
+      type="module"
+      src="/node_modules/htmx.org/dist/htmx.esm.js"
+    ></script> -->
+    <meta
+      name="htmx-config"
+      content='{
+        "historyCacheSize": 0, 
+        "globalViewTransitions": true, 
+        "responseHandling": [
+          {"code":"204", "swap": false}, 
+          {"code":"[23]..", "swap": true}, 
+          {"code":"[45]..", "swap": false, "error":true}, 
+          {"code":"...", "swap": false}]
+        }'
+    />
+    <!-- see also: https://htmx.org/docs/#modifying_swapping_behavior_with_events event htmx:beforeSwap -->
+
+    <!-- <meta name="htmx-config" content='{"disableInheritance":true}' /> -->
+    <!-- htmx -->
+    <script src="/js/loader.js" defer></script>
+    <script src="/js/import-map.js"></script>
+    <link rel="stylesheet" href="/examples/style.css" />
+  </head>
+
+  <body>
+    <button hx-get="/lorem?code=204" hx-target="#target">
+      /lorem?code=204
+    </button>
+    <button hx-get="/lorem?code=404" hx-target="#target">
+      /lorem?code=404
+    </button>
+    <button hx-get="/lorem?code=500" hx-target="#target">
+      /lorem?code=500
+    </button>
+
+    <div id="target">
+      This will not be replaced because AJAX returned 201
+      <a
+        href="https://htmx.org/docs/#requests:~:text=For%20this%20situation%2C%20by%20default%2C%20you%20can%20return"
+        >201 - No Content</a
+      >
+
+      <hr />
+      <pre>
+&lt;meta
+    name="htmx-config"
+    content='{
+        "historyCacheSize": 0, 
+        "globalViewTransitions": true, 
+        "responseHandling": [
+            {"code":"204", "swap": false}, 
+            {"code":"[23]..", "swap": true}, 
+            {"code":"[45]..", "swap": false, "error":true}, 
+            {"code":"...", "swap": false}
+        ]
+    }'
+/>        
+      </pre>
+      <a href="https://htmx.org/docs/#response-handling">(i)</a>
+    </div>
+
+    <script type="module">
+      import htmx from "/node_modules/htmx.org/dist/htmx.esm.js";
+      import radio from "radio";
+
+      const target = document.getElementById("target");
+      function appendPre(data) {
+        const pre = document.createElement("pre");
+        pre.textContent = JSON.stringify(data, null, 2);
+        target.innerHTML = "";
+        target.appendChild(pre);
+      }
+
+      document.body.addEventListener("htmx:responseError", (event) => {
+        console.log("htmx:responseError", event); // https://htmx.org/events/#htmx:responseError
+
+        appendPre(event);
+      });
+      document.body.addEventListener("htmx:sendError", (event) => {
+        console.log("htmx:sendError", event); // https://htmx.org/events/#htmx:sendError
+
+        appendPre(event);
+      });
+    </script>
+  </body>
+</html>
