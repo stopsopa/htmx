@@ -12,6 +12,8 @@ export NODE_OPTIONS=""
 
 rm -rf benchmark/*/*.log
 
+/bin/bash buildTemplate.sh
+
 echo "Starting Benchmark Suite (1,000,000 iterations, 4 concurrently)..."
 
 # Define all the ENGINE directories
