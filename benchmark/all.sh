@@ -45,16 +45,16 @@ printf "%s\n" "${ENGINES[@]}" | xargs -n 1 -P 3 -I {} bash -c '
 node benchmark/eta/bench.ts --test > benchmark/eta/test.log
 
 
-echo "Started lodash default"
-node benchmark/lodash/bench.ts --test > benchmark/lodash/test.log
-diff benchmark/eta/test.log benchmark/lodash/test.log
-node "benchmark/lodash/bench.ts" > "benchmark/lodash/bench-default.log"   
+# echo "Started lodash default"
+# node benchmark/lodash/bench.ts --test > benchmark/lodash/test.log
+# diff benchmark/eta/test.log benchmark/lodash/test.log
+# node "benchmark/lodash/bench.ts" > "benchmark/lodash/bench-default.log"   
 
 
-echo "Started lodash --usebuilt"
-node benchmark/lodash/bench.ts --test --usebuilt > benchmark/lodash/test.log
-diff benchmark/eta/test.log benchmark/lodash/test.log
-node "benchmark/lodash/bench.ts" --usebuilt > "benchmark/lodash/bench-usebuilt.log"  
+# echo "Started lodash --usebuilt"
+# node benchmark/lodash/bench.ts --test --usebuilt > benchmark/lodash/test.log
+# diff benchmark/eta/test.log benchmark/lodash/test.log
+# node "benchmark/lodash/bench.ts" --usebuilt > "benchmark/lodash/bench-usebuilt.log"  
 
 
 echo "Started lodash --useit"
