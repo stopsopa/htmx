@@ -7,7 +7,7 @@ import template from "lodash/template.js";
 import shuffle from "lodash/shuffle.js";
 import { fileURLToPath } from "url";
 import { z } from "zod";
-import rawRender, { setDirectory, enableCache } from "./js/cacheTemplate.ts";
+import render, { setDirectory, enableCache } from "./js/cacheTemplate.ts";
 import { simplifyErrors } from "./js/simplifyErrors.ts";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -15,13 +15,6 @@ const __dirname = path.dirname(__filename);
 
 await setDirectory(__dirname);
 enableCache(false);
-
-function render(template, data) {
-  return rawRender(template, {
-    ...data,
-    render,
-  });
-}
 
 // use multer for multipart/form-data https://github.com/expressjs/multer
 
@@ -106,6 +99,8 @@ app.get("/lorem", (req, res) => {
 });
 
 app.all("/examples/012-form/", async (req, res) => {
+  const isFetch = Boolean(req.headers["x-fetch"]);
+
   const form = req.body || {};
 
   // zod validation here
@@ -116,17 +111,19 @@ app.all("/examples/012-form/", async (req, res) => {
 
   const result = schema.safeParse(form);
 
-  let errors = simplifyErrors(result.error);
+  let errors = {};
 
-  const body = await render("./examples/012-form/form_content.html", { form, errors });
-
-  if (req.body && !result.success) {
-    return res.status(400).send(body);
+  if (isFetch) {
+    errors = simplifyErrors(result.error);
   }
 
-  console.log("form: ", form);
+  const body = await render("examples/012-form/form_content.html", { form, errors });
 
-  if (req.headers["x-fetch"]) {
+  if (isFetch) {
+    if (!result.success) {
+      res.status(400);
+    }
+
     return res.send(body);
   }
 

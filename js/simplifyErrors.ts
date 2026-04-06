@@ -44,7 +44,10 @@ function processNode(node: TreeNode | null): SimplifiedNode | null {
   return simplified;
 }
 
-export function simplifyErrors(error: z.ZodError): SimplifiedNode {
+export function simplifyErrors(error?: z.ZodError | null): SimplifiedNode | null {
+  if (!error) {
+    return null;
+  }
   const tree = z.treeifyError(error) as TreeNode;
   return processNode(tree) as SimplifiedNode;
 }
