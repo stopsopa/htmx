@@ -1141,6 +1141,11 @@ typescript@^5.8.2:
   resolved "https://registry.npmjs.org/typescript/-/typescript-5.9.3.tgz"
   integrity sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw==
 
+typetify@^4.4.1:
+  version "4.4.1"
+  resolved "https://registry.yarnpkg.com/typetify/-/typetify-4.4.1.tgz#782633019643f8cefac54b41cb409670da4be7ff"
+  integrity sha512-vJ7SxUzbu5Ue7e/c4iasxUZJvR1unIMMhyVApBsTvbYnsCFlYA11wNwMcxrisQ3jQ72PXu7ouOQYZbGyOlDCWQ==
+
 uglify-js@^3.1.4:
   version "3.19.3"
   resolved "https://registry.npmjs.org/uglify-js/-/uglify-js-3.19.3.tgz"
