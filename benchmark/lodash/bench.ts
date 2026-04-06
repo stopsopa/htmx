@@ -24,7 +24,7 @@
  diff benchmark/eta/test.log benchmark/lodash/test.log
 
  */
-import _ from "lodash";
+import originalTemplate from "lodash/template.js";
 import fs from "fs";
 import path from "path";
 import { performance } from "perf_hooks";
@@ -71,7 +71,7 @@ import { performance } from "perf_hooks";
 
   const templateString = fs.readFileSync(templatePath, "utf8");
 
-  const compiledTemplate = _.template(templateString, { variable: "it" });
+  const compiledTemplate = originalTemplate(templateString, { variable: "it" });
   // const compiledTemplate = _.template(templateString);
 
   if (testMode) {
