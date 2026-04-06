@@ -19,6 +19,12 @@ export interface TemplateExecutor {
   source: string;
 }
 
+const options: TemplateOptions = {
+  interpolate: /<%=([\s\S]+?)%>/g,
+  escape: /<%-([\s\S]+?)%>/g,
+  evaluate: /<%([\s\S]+?)%>/g,
+};
+
 const th = (msg: string) => new Error(`cacheTemplate error: ${msg}`);
 
 let dir: string | undefined;
@@ -75,7 +81,7 @@ export default async function cacheTemplate(tmp: string, data?: object): Promise
 
   const content = await fs.readFile(fullPath, "utf8");
 
-  const t = template(content) as TemplateExecutor;
+  const t = template(content, options) as TemplateExecutor;
 
   cache.set(cacheKey, t);
   cache.set(tmp, t);
