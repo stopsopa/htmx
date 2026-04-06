@@ -29,8 +29,8 @@ ENGINES=(
 # Run them in parallel keeping up to 4 running at all times using xargs
 printf "%s\n" "${ENGINES[@]}" | xargs -n 1 -P 3 -I {} bash -c '
   ENGINE="{}"
-  echo "Started $ENGINE..."
-  NODE_OPTIONS="" node "benchmark/$ENGINE/bench.ts" > "benchmark/$ENGINE/bench.log"  
+  echo "Started ${ENGINE}"
+  NODE_OPTIONS="" node "benchmark/${ENGINE}/bench.ts" > "benchmark/${ENGINE}/bench.log"  
 '
 
 echo ""
