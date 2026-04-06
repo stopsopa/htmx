@@ -5,47 +5,32 @@ set -e
 CDIR="$(cd "$(dirname "$0")" && pwd)"
 cd "$CDIR/.."
 
-echo "Starting Benchmark Suite (1,000,000 iterations)..."
+echo "Starting Benchmark Suite (1,000,000 iterations, 4 concurrently)..."
 
-# Ensure all engine directories are processed
-echo "[1/13] Lodash..."
-NODE_OPTIONS="" node benchmark/lodash/bench.ts > benchmark/lodash/bench.log
+# Define all the ENGINE directories
+ENGINES=(
+  "lodash"
+  "custom"
+  "thunder"
+  "underscore"
+  "ejs"
+  "radash"
+  "typed-html"
+  "eta"
+  "hbs"
+  "mustache"
+  "edge"
+  "nunjucks"
+  "es-toolkit"
+)
 
-echo "[2/13] Custom..."
-NODE_OPTIONS="" node benchmark/custom/bench.ts > benchmark/custom/bench.log
-
-echo "[3/13] Thunder..."
-NODE_OPTIONS="" node benchmark/thunder/bench.ts > benchmark/thunder/bench.log
-
-echo "[4/13] Underscore..."
-NODE_OPTIONS="" node benchmark/underscore/bench.ts > benchmark/underscore/bench.log
-
-echo "[5/13] EJS..."
-NODE_OPTIONS="" node benchmark/ejs/bench.ts > benchmark/ejs/bench.log
-
-echo "[6/13] Radash..."
-NODE_OPTIONS="" node benchmark/radash/bench.ts > benchmark/radash/bench.log
-
-echo "[7/13] Typed-HTML..."
-NODE_OPTIONS="" node benchmark/typed-html/bench.ts > benchmark/typed-html/bench.log
-
-echo "[8/13] Eta..."
-NODE_OPTIONS="" node benchmark/eta/bench.ts > benchmark/eta/bench.log
-
-echo "[9/13] Handlebars..."
-NODE_OPTIONS="" node benchmark/hbs/bench.ts > benchmark/hbs/bench.log
-
-echo "[10/13] Mustache..."
-NODE_OPTIONS="" node benchmark/mustache/bench.ts > benchmark/mustache/bench.log
-
-echo "[11/13] Edge..."
-NODE_OPTIONS="" node benchmark/edge/bench.ts > benchmark/edge/bench.log
-
-echo "[12/13] Nunjucks..."
-NODE_OPTIONS="" node benchmark/nunjucks/bench.ts > benchmark/nunjucks/bench.log
-
-echo "[13/13] ES-Toolkit..."
-NODE_OPTIONS="" node benchmark/es-toolkit/bench.ts > benchmark/es-toolkit/bench.log
+# Run them in parallel keeping up to 4 running at all times using xargs
+printf "%s\n" "${ENGINES[@]}" | xargs -n 1 -P 4 -I {} bash -c '
+  ENGINE="{}"
+  echo "Started $ENGINE..."
+  NODE_OPTIONS="" node "benchmark/$ENGINE/bench.ts" > "benchmark/$ENGINE/bench.log"
+  echo "Finished $ENGINE!"
+'
 
 echo ""
 echo "All benchmarks completed. Generating summary report..."
