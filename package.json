@@ -24,6 +24,7 @@
     "@types/mustache": "^4.2.6",
     "@types/node": "^22.13.9",
     "@types/nunjucks": "^3.2.6",
+    "esbuild": "^0.28.0",
     "typescript": "^5.8.2"
   }
 }
