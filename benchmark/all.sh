@@ -24,6 +24,7 @@ ENGINES=(
   "es-toolkit"
   "typetify"
   "dot"
+  "blueimp-tmpl"
 )
 
 # Run them in parallel keeping up to 4 running at all times using xargs
