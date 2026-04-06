@@ -22,6 +22,7 @@
  NODE_OPTIONS="" node benchmark/eta/bench.ts --test > benchmark/eta/test.log
  NODE_OPTIONS="" node benchmark/lodash/bench.ts --test > benchmark/lodash/test.log
  diff benchmark/eta/test.log benchmark/lodash/test.log
+
  */
 import _ from "lodash";
 import fs from "fs";
@@ -64,14 +65,14 @@ import { performance } from "perf_hooks";
     items: ["A", "B", "C"],
   };
 
-  // Config to match Eta V3: <%= escaped, <%~ raw
-  _.templateSettings.escape = /<%=([\s\S]+?)%>/g;
-  _.templateSettings.interpolate = /<%~([\s\S]+?)%>/g;
-  _.templateSettings.evaluate = /<%([\s\S]+?)%>/g;
 
-  const templatePath = path.resolve(import.meta.dirname, "../bench-template.html");
+  const templatePath = path.resolve(import.meta.dirname, "./bench-template.it.html");
+  // const templatePath = path.resolve(import.meta.dirname, "./bench-template.html");
+
   const templateString = fs.readFileSync(templatePath, "utf8");
+
   const compiledTemplate = _.template(templateString, { variable: "it" });
+  // const compiledTemplate = _.template(templateString);
 
   if (testMode) {
     process.stdout.write(compiledTemplate(data));
