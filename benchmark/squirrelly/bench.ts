@@ -45,10 +45,12 @@ import { performance } from "perf_hooks";
   const templatePath = path.resolve(import.meta.dirname, "template.sqrl");
   const templateString = fs.readFileSync(templatePath, "utf8");
 
-  const compiledTemplate = squirrelly.compile(templateString, { autoTrim: false });
+  const config = squirrelly.getConfig({ autoTrim: false });
+
+  const compiledTemplate = squirrelly.compile(templateString, config);
 
   if (testMode) {
-    const result = compiledTemplate(data, { autoTrim: false });
+    const result = compiledTemplate(data, config);
     process.stdout.write(result);
     process.exit(0);
   }
@@ -62,7 +64,7 @@ import { performance } from "perf_hooks";
   const start: number = performance.now();
 
   for (let i = 0; i < count; i++) {
-    compiledTemplate(data, squirrelly.defaultConfig);
+    compiledTemplate(data, config);
     if (i % 10000 === 0) updatePeakMemory();
   }
 
