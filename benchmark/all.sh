@@ -1,4 +1,7 @@
-#!/bin/bash
+# 
+# /bin/bash benchmark/all.sh
+# 
+
 set -e
 
 # Change directory to project root if script is run from within /benchmark
@@ -24,7 +27,6 @@ ENGINES=(
   "es-toolkit"
   "typetify"
   "dot"
-  "blueimp-tmpl"
 )
 
 # Run them in parallel keeping up to 4 running at all times using xargs
