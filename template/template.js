@@ -3,22 +3,6 @@ var __commonJS = (cb, mod) => function __require() {
   return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
 };
 
-// lodash/_arrayEach.js
-var require_arrayEach = __commonJS({
-  "lodash/_arrayEach.js"(exports, module) {
-    function arrayEach(array, iteratee) {
-      var index = -1, length = array == null ? 0 : array.length;
-      while (++index < length) {
-        if (iteratee(array[index], index, array) === false) {
-          break;
-        }
-      }
-      return array;
-    }
-    module.exports = arrayEach;
-  }
-});
-
 // lodash/_apply.js
 var require_apply = __commonJS({
   "lodash/_apply.js"(exports, module) {
@@ -777,7 +761,6 @@ var require_templateSettings = __commonJS({
 // lodash/template.js
 var require_template = __commonJS({
   "lodash/template.js"(exports, module) {
-    var arrayEach = require_arrayEach();
     var attempt = require_attempt();
     var customDefaultsAssignIn = require_customDefaultsAssignIn();
     var escapeStringChar = require_escapeStringChar();
@@ -786,11 +769,9 @@ var require_template = __commonJS({
     var reInterpolate = require_reInterpolate();
     var templateSettings = require_templateSettings();
     var toString = require_toString();
-    var INVALID_TEMPL_IMPORTS_ERROR_TEXT = "Invalid `imports` option passed into `_.template`";
     var reEmptyStringLeading = /\b__p \+= '';/g;
     var reEmptyStringMiddle = /\b(__p \+=) '' \+/g;
     var reEmptyStringTrailing = /(__e\(.*?\)|\b__t\)) \+\n'';/g;
-    var reForbiddenIdentifierChars = /[()=,{}\[\]\/\s]/;
     var reEsTemplate = /\$\{([^\\}]*(?:\\.[^\\}]*)*)\}/g;
     var reNoMatch = /($^)/;
     var reUnescapedString = /['\n\r\u2028\u2029\\]/g;
@@ -802,12 +783,7 @@ var require_template = __commonJS({
       string = toString(string);
       options = Object.assign({}, options, settings, customDefaultsAssignIn);
       var imports = Object.assign({}, options.imports, settings.imports, customDefaultsAssignIn), importsKeys = Object.keys(imports), importsValues = Object.values(imports);
-      arrayEach(importsKeys, function(key) {
-        if (reForbiddenIdentifierChars.test(key)) {
-          throw new Error(INVALID_TEMPL_IMPORTS_ERROR_TEXT);
-        }
-      });
-      var isEscaping, isEvaluating, index = 0, interpolate = options.interpolate || reNoMatch, source = "__p += '";
+      var isEscaping, isEvaluating, index = 0, interpolate = options.interpolate || reNoMatch, source = "__p+='";
       var reDelimiters = RegExp(
         (options.escape || reNoMatch).source + "|" + interpolate.source + "|" + (interpolate === reInterpolate ? reEsTemplate : reNoMatch).source + "|" + (options.evaluate || reNoMatch).source + "|$",
         "g"
@@ -817,24 +793,22 @@ var require_template = __commonJS({
         source += string.slice(index, offset).replace(reUnescapedString, escapeStringChar);
         if (escapeValue) {
           isEscaping = true;
-          source += "' +\n__e(" + escapeValue + ") +\n'";
+          source += "'+\n__e(" + escapeValue + ")+\n'";
         }
         if (evaluateValue) {
           isEvaluating = true;
-          source += "';\n" + evaluateValue + ";\n__p += '";
+          source += "';\n" + evaluateValue + ";\n__p+='";
         }
         if (interpolateValue) {
-          source += "' +\n((__t = (" + interpolateValue + ")) == null ? '' : __t) +\n'";
+          source += "' +\n((__t=(" + interpolateValue + "))==null?'':__t)+\n'";
         }
         index = offset + match.length;
         return match;
       });
       source += "';\n";
       source = (isEvaluating ? source.replace(reEmptyStringLeading, "") : source).replace(reEmptyStringMiddle, "$1").replace(reEmptyStringTrailing, "$1;");
-      source = "function(d) {\nvar __t, __p = ''" + (isEscaping ? ", __e = _.escape" : "") + ";\n" + source + "return __p\n}";
-      var result = attempt(function() {
-        return Function(importsKeys, "return " + source).apply(void 0, importsValues);
-      });
+      source = "function(d){var __t,__p=''" + (isEscaping ? ",__e=_.escape" : "") + ";" + source + "return __p}";
+      var result = Function(importsKeys, "return " + source)(...importsValues);
       result.source = source;
       if (isError(result)) {
         throw result;

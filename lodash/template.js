@@ -1,5 +1,4 @@
-var arrayEach = require("./_arrayEach"),
-  attempt = require("./attempt"),
+var // arrayEach = require("./_arrayEach"),
   customDefaultsAssignIn = require("./_customDefaultsAssignIn"),
   escapeStringChar = require("./_escapeStringChar"),
   isError = require("./isError"),
@@ -9,7 +8,7 @@ var arrayEach = require("./_arrayEach"),
   toString = require("./toString");
 
 /** Error message constants. */
-var INVALID_TEMPL_IMPORTS_ERROR_TEXT = "Invalid `imports` option passed into `_.template`";
+// var INVALID_TEMPL_IMPORTS_ERROR_TEXT = "Invalid `imports` option passed into `_.template`";
 
 /** Used to match empty string literals in compiled template source. */
 var reEmptyStringLeading = /\b__p \+= '';/g,
@@ -26,7 +25,7 @@ var reEmptyStringLeading = /\b__p \+= '';/g,
  * - "/" (beginning of a comment)
  * - whitespace
  */
-var reForbiddenIdentifierChars = /[()=,{}\[\]\/\s]/;
+// var reForbiddenIdentifierChars = /[()=,{}\[\]\/\s]/;
 
 /**
  * Used to match
@@ -39,7 +38,6 @@ var reNoMatch = /($^)/;
 
 /** Used to match unescaped characters in compiled string literals. */
 var reUnescapedString = /['\n\r\u2028\u2029\\]/g;
-
 
 /**
  * Creates a compiled template function that can interpolate data properties
@@ -165,17 +163,17 @@ function template(string, options, guard) {
     importsKeys = Object.keys(imports),
     importsValues = Object.values(imports);
 
-  arrayEach(importsKeys, function (key) {
-    if (reForbiddenIdentifierChars.test(key)) {
-      throw new Error(INVALID_TEMPL_IMPORTS_ERROR_TEXT);
-    }
-  });
+  // arrayEach(importsKeys, function (key) {
+  //   if (reForbiddenIdentifierChars.test(key)) {
+  //     throw new Error(INVALID_TEMPL_IMPORTS_ERROR_TEXT);
+  //   }
+  // });
 
   var isEscaping,
     isEvaluating,
     index = 0,
     interpolate = options.interpolate || reNoMatch,
-    source = "__p += '";
+    source = "__p+='";
 
   // Compile the regexp to match each delimiter.
   var reDelimiters = RegExp(
@@ -190,7 +188,6 @@ function template(string, options, guard) {
     "g",
   );
 
-
   string.replace(reDelimiters, function (match, escapeValue, interpolateValue, esTemplateValue, evaluateValue, offset) {
     interpolateValue || (interpolateValue = esTemplateValue);
 
@@ -200,14 +197,14 @@ function template(string, options, guard) {
     // Replace delimiters with snippets.
     if (escapeValue) {
       isEscaping = true;
-      source += "' +\n__e(" + escapeValue + ") +\n'";
+      source += "'+\n__e(" + escapeValue + ")+\n'";
     }
     if (evaluateValue) {
       isEvaluating = true;
-      source += "';\n" + evaluateValue + ";\n__p += '";
+      source += "';\n" + evaluateValue + ";\n__p+='";
     }
     if (interpolateValue) {
-      source += "' +\n((__t = (" + interpolateValue + ")) == null ? '' : __t) +\n'";
+      source += "' +\n((__t=(" + interpolateValue + "))==null?'':__t)+\n'";
     }
     index = offset + match.length;
 
@@ -224,17 +221,9 @@ function template(string, options, guard) {
     .replace(reEmptyStringTrailing, "$1;");
 
   // Frame code as the function body.
-  source =
-    "function(d) {\n" +
-    "var __t, __p = ''" +
-    (isEscaping ? ", __e = _.escape" : "") +
-    ";\n" +
-    source +
-    "return __p\n}";
+  source = "function(d){var __t,__p=''" + (isEscaping ? ",__e=_.escape" : "") + ";" + source + "return __p}";
 
-  var result = attempt(function () {
-    return Function(importsKeys, "return " + source).apply(undefined, importsValues);
-  });
+  var result = (Function(importsKeys, "return " + source))(...importsValues);
 
   // Provide the compiled function's source by its `toString` method or
   // the `source` property as a convenience for inlining compiled templates.
