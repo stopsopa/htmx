@@ -17,8 +17,8 @@ ENGINES=(
   "underscore"
   "radash"
   "eta"
-  "typetify"
 )
+  # "typetify"
   # "es-toolkit"
   # "thunder"
   # "ejs"
