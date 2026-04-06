@@ -55,9 +55,20 @@ export function enableCache(on: boolean) {
 const cache = new Map<string, TemplateExecutor>();
 
 /**
- * Caches and returns a lodash template executor.
- * If called with a path, it loads the file.
- * If called with a second 'data' argument, it renders the template immediately.
+ * Usage in the project  
+ 
+import rawRender, { setDirectory, enableCache } from "./js/cacheTemplate.ts";
+ 
+await setDirectory(__dirname);
+enableCache(false);
+
+function render(template, data) {
+  return rawRender(template, {
+    ...data,
+    render,
+  });
+}
+
  */
 export default async function cacheTemplate(tmp: string): Promise<TemplateExecutor>;
 export default async function cacheTemplate(tmp: string, data: object): Promise<string>;
