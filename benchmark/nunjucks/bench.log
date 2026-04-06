@@ -1,1 +1,1 @@
-{"engine":"Nunjucks","executions":1000000,"timeMs":21867.19,"opsPerSec":45731,"peakRSS":96.64}
+{"engine":"Nunjucks","executions":1000000,"timeMs":25163.42,"opsPerSec":39740,"peakRSS":95.8}
