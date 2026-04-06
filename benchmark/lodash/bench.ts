@@ -23,8 +23,21 @@
  NODE_OPTIONS="" node benchmark/lodash/bench.ts --test > benchmark/lodash/test.log
  diff benchmark/eta/test.log benchmark/lodash/test.log
 
+ NODE_OPTIONS="" node benchmark/eta/bench.ts --test > benchmark/eta/test.log
+ NODE_OPTIONS="" node benchmark/lodash/bench.ts --test --useit > benchmark/lodash/test.log
+ diff benchmark/eta/test.log benchmark/lodash/test.log
+
+ NODE_OPTIONS="" node benchmark/eta/bench.ts --test > benchmark/eta/test.log
+ NODE_OPTIONS="" node benchmark/lodash/bench.ts --test --usebuilt > benchmark/lodash/test.log
+ diff benchmark/eta/test.log benchmark/lodash/test.log
+
+ NODE_OPTIONS="" node benchmark/eta/bench.ts --test > benchmark/eta/test.log
+ NODE_OPTIONS="" node benchmark/lodash/bench.ts --test --usebuilt --useit > benchmark/lodash/test.log
+ diff benchmark/eta/test.log benchmark/lodash/test.log
+
  */
 import originalTemplate from "lodash/template.js";
+import builtTemplate from "../../template/template.js";
 import fs from "fs";
 import path from "path";
 import { performance } from "perf_hooks";
@@ -32,6 +45,8 @@ import { performance } from "perf_hooks";
 (async function () {
   const count: number = 1_000_000;
   const testMode: boolean = process.argv.includes("--test");
+  const useBuiltTemplate: boolean = process.argv.includes("--usebuilt");
+  const useIt: boolean = process.argv.includes("--useit");
 
   interface TemplateData {
     v1: string;
@@ -65,14 +80,29 @@ import { performance } from "perf_hooks";
     items: ["A", "B", "C"],
   };
 
-
-  const templatePath = path.resolve(import.meta.dirname, "./bench-template.it.html");
-  // const templatePath = path.resolve(import.meta.dirname, "./bench-template.html");
+  let templatePath;
+  if (useIt) {
+    templatePath = path.resolve(import.meta.dirname, "./bench-template.it.html");
+  } else {
+    templatePath = path.resolve(import.meta.dirname, "./bench-template.html");
+  }
 
   const templateString = fs.readFileSync(templatePath, "utf8");
 
-  const compiledTemplate = originalTemplate(templateString, { variable: "it" });
-  // const compiledTemplate = _.template(templateString);
+  let compiledTemplate;
+  let options;
+  
+  if (useIt) {
+    options = { variable: "it" };
+  } else {
+    options = {};
+  }
+
+  if (useBuiltTemplate) {
+    compiledTemplate = builtTemplate(templateString, options);
+  } else {
+    compiledTemplate = originalTemplate(templateString, options);
+  }
 
   if (testMode) {
     process.stdout.write(compiledTemplate(data));
@@ -98,11 +128,26 @@ import { performance } from "perf_hooks";
 
   const timeTaken: number = end - start;
 
-  console.log(JSON.stringify({
-    engine: "Lodash",
-    executions: count,
-    timeMs: parseFloat(timeTaken.toFixed(2)),
-    opsPerSec: Math.round(count / (timeTaken / 1000)),
-    peakRSS: parseFloat((peakMemory / 1024 / 1024).toFixed(2))
-  }));
+  let engine = "lodash-";
+  if (useBuiltTemplate) {
+    engine += "built";
+  } else {
+    engine += "original";
+  }
+
+  if (useIt) {
+    engine += "-it";
+  } else {
+    engine += "-noit";
+  }
+
+  console.log(
+    JSON.stringify({
+      engine: engine,
+      executions: count,
+      timeMs: parseFloat(timeTaken.toFixed(2)),
+      opsPerSec: Math.round(count / (timeTaken / 1000)),
+      peakRSS: parseFloat((peakMemory / 1024 / 1024).toFixed(2)),
+    }),
+  );
 })();
