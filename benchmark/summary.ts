@@ -49,7 +49,7 @@ rl.on("close", () => {
 
   console.log("\n" + "=".repeat(85));
   console.log(
-    "ENGINE".padEnd(15) + 
+    "ENGINE".padEnd(25) + 
     "OPS/SEC".padStart(15) + 
     "TIME (ms)".padStart(15) + 
     "PEAK RSS (MB)".padStart(15) + 
@@ -59,7 +59,7 @@ rl.on("close", () => {
 
   results.forEach((r) => {
     console.log(
-      r.engine.padEnd(15) + 
+      r.engine.padEnd(25) + 
       r.opsPerSec.toLocaleString().padStart(15) + 
       r.timeMs.toFixed(2).padStart(15) + 
       r.peakRSS.toFixed(2).padStart(15) + 
