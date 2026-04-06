@@ -38,6 +38,7 @@
  */
 import originalTemplate from "lodash/template.js";
 import builtTemplate from "../../template/template.js";
+// import builtTemplate from "../../lodash/template.js";
 import fs from "fs";
 import path from "path";
 import { performance } from "perf_hooks";
@@ -91,7 +92,7 @@ import { performance } from "perf_hooks";
 
   let compiledTemplate;
   let options;
-  
+
   if (useIt) {
     options = { variable: "it" };
   } else {
