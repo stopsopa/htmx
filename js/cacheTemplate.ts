@@ -43,6 +43,15 @@ export async function setDirectory(directory: string) {
   dir = directory;
 }
 
+let cacheEnabled = true;
+export function enableCache(on: boolean) {
+  if (typeof on !== "boolean") {
+    throw th("on must be a boolean");
+  }
+
+  cacheEnabled = on;
+}
+
 const cache = new Map<string, TemplateExecutor>();
 
 /**
@@ -57,7 +66,7 @@ export default async function cacheTemplate(tmp: string, data?: object): Promise
     throw th("directory is not defined, please call setDirectory() first");
   }
 
-  if (cache.has(tmp)) {
+  if (cacheEnabled && cache.has(tmp)) {
     const t = cache.get(tmp)!;
 
     return data === undefined ? t : t(data);
@@ -67,7 +76,7 @@ export default async function cacheTemplate(tmp: string, data?: object): Promise
 
   const cacheKey = path.relative(dir, fullPath);
 
-  if (cache.has(cacheKey)) {
+  if (cacheEnabled && cache.has(cacheKey)) {
     const t = cache.get(cacheKey)!;
 
     return data === undefined ? t : t(data);

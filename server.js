@@ -7,12 +7,14 @@ import template from "lodash/template.js";
 import shuffle from "lodash/shuffle.js";
 import { fileURLToPath } from "url";
 import { z } from "zod";
-import render, { setDirectory } from "./js/cacheTemplate.ts";
+import render, { setDirectory, enableCache } from "./js/cacheTemplate.ts";
+import { simplifyErrors } from "./js/simplifyErrors.ts";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 await setDirectory(__dirname);
+enableCache(false);
 
 // use multer for multipart/form-data https://github.com/expressjs/multer
 
@@ -104,16 +106,16 @@ app.all("/examples/012-form/", async (req, res) => {
     firstname: z.string().min(1),
     surname: z.string().min(1),
   });
+
   const result = schema.safeParse(form);
+
+  let errors = simplifyErrors(result.error);
+
+  const body = await render("./examples/012-form/form_content.html", { form, errors });
+
   if (req.body && !result.success) {
-    const formContentRendered = await render("./examples/012-form/form_content.html", { form });
-
-    return res.status(400).send(formContentRendered);
+    return res.status(400).send(body);
   }
-
-  const body = await render("./examples/012-form/form_content.html", {
-    form,
-  });
 
   console.log("form: ", form);
 
