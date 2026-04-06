@@ -15,6 +15,7 @@
     "nunjucks": "^3.2.4",
     "radash": "^12.1.1",
     "serve-index": "^1.9.2",
+    "squirrelly": "^9.1.0",
     "thunder": "^0.2.0",
     "typed-html": "^3.0.1",
     "typetify": "^4.4.1",
