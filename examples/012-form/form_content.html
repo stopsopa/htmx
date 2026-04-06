@@ -1,32 +1,25 @@
-<div class="floating-label">
-  <input
-    type="text"
-    id="firstname"
-    name="firstname"
-    placeholder="&nbsp;"
-    value="<%- form.firstname ?? '' %>"
-  />
-  <label for="firstname">Firstname *</label>
-  <!--
-      You can create it but it will be only visible when .floating-label element
-      has attr [data-error]
-      <div class="error">This field is required</div>
-  -->
+<div class="floating-label" <% if (errors?.properties?.firstname?.error) { %>data-error="true"<% } %>
+    >
+    <input type="text" id="firstname" name="firstname" placeholder="&nbsp;" value="<%- form.firstname ?? '' %>" />
+    <label for="firstname">Firstname *</label>
+    <% if (errors?.properties?.firstname?.error) { %>
+      <div class="error">
+        <%= errors.properties.firstname.error %>
+      </div>
+      <% } %>
+
+
+
 </div>
-<div class="floating-label">
-  <input
-    type="text"
-    id="surname"
-    name="surname"
-    placeholder="&nbsp;"
-    value="<%- form.surname ?? '' %>"
-  />
-  <label for="surname">Surname *</label>
-  <!--
-      You can create it but it will be only visible when .floating-label element
-      has attr [data-error]
-      <div class="error">This field is required</div>
-  -->
+<div class="floating-label" <% if (errors?.properties?.surname?.error) { %>data-error="true"<% } %>
+    >
+    <input type="text" id="surname" name="surname" placeholder="&nbsp;" value="<%- form.surname ?? '' %>" />
+    <label for="surname">Surname *</label>
+    <% if (errors?.properties?.surname?.error) { %>
+      <div class="error">
+        <%= errors.properties.surname.error %>
+      </div>
+      <% } %>
 </div>
 <button type="submit">Submit</button>
 <pre><%= JSON.stringify({form, errors}, null, 2) %></pre>

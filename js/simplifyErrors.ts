@@ -1,6 +1,3 @@
-/**
- * Tests are in https://github.com/stopsopa/telazekah
- */
 import * as z from "zod";
 
 /**
@@ -11,47 +8,43 @@ import * as z from "zod";
  *
  * There is no built-in zod method that produces this shape.
  */
-type TreeNode = {
+interface TreeNode {
   errors: string[];
   properties?: Record<string, TreeNode>;
-  items?: TreeNode[];
-};
-
-export type Simplified = string | SimplifiedObject | Simplified[];
-export interface SimplifiedObject {
-  [key: string]: Simplified;
+  items?: (TreeNode | null)[];
 }
 
-function simplifyNode(node: TreeNode): Simplified | undefined {
-  // leaf with error → return first message
-  if (node.errors.length > 0) {
-    return node.errors[0];
-  }
+export interface SimplifiedNode {
+  errors: string[];
+  error: string | null;
+  properties?: Record<string, SimplifiedNode>;
+  items?: (SimplifiedNode | null)[];
+}
 
-  // object node → recurse into each property
+function processNode(node: TreeNode | null): SimplifiedNode | null {
+  if (node === null) {
+    return null;
+  }
+  const simplified: SimplifiedNode = {
+    errors: node.errors,
+    error: node.errors.length > 0 ? node.errors[0] : null,
+  };
+
   if (node.properties) {
-    const out: SimplifiedObject = {};
+    simplified.properties = {};
     for (const [key, child] of Object.entries(node.properties)) {
-      const simplified = simplifyNode(child);
-      if (simplified !== undefined) {
-        out[key] = simplified;
-      }
+      simplified.properties[key] = processNode(child) as SimplifiedNode;
     }
-    return Object.keys(out).length > 0 ? out : undefined;
   }
 
-  // array node → recursively simplify each element
   if (node.items) {
-    return node.items.map((item) => {
-      const res = simplifyNode(item);
-      return res === undefined ? {} : res;
-    });
+    simplified.items = node.items.map((item) => processNode(item));
   }
 
-  return undefined;
+  return simplified;
 }
 
-export function simplifyErrors(error: z.ZodError): Simplified | undefined {
-  const tree = z.treeifyError(error) as unknown as TreeNode;
-  return simplifyNode(tree);
+export function simplifyErrors(error: z.ZodError): SimplifiedNode {
+  const tree = z.treeifyError(error) as TreeNode;
+  return processNode(tree) as SimplifiedNode;
 }
