@@ -234,18 +234,6 @@ function template(string, options, guard) {
 
   source += "';\n";
 
-  // If `variable` is not specified wrap a with-statement around the generated
-  // code to add the data object to the top of the scope chain.
-  var variable = hasOwnProperty.call(options, "variable") && options.variable;
-  if (!variable) {
-    source = "with (obj) {\n" + source + "\n}\n";
-  }
-  // Throw an error if a forbidden character was found in `variable`, to prevent
-  // potential command injection attacks.
-  else if (reForbiddenIdentifierChars.test(variable)) {
-    throw new Error(INVALID_TEMPL_VAR_ERROR_TEXT);
-  }
-
   // Cleanup code by stripping empty strings.
   source = (isEvaluating ? source.replace(reEmptyStringLeading, "") : source)
     .replace(reEmptyStringMiddle, "$1")
@@ -253,10 +241,7 @@ function template(string, options, guard) {
 
   // Frame code as the function body.
   source =
-    "function(" +
-    (variable || "obj") +
-    ") {\n" +
-    (variable ? "" : "obj || (obj = {});\n") +
+    "function(d) {\n" +
     "var __t, __p = ''" +
     (isEscaping ? ", __e = _.escape" : "") +
     (isEvaluating

@@ -1146,7 +1146,6 @@ var require_template = __commonJS({
     var reInterpolate = require_reInterpolate();
     var templateSettings = require_templateSettings();
     var toString = require_toString();
-    var INVALID_TEMPL_VAR_ERROR_TEXT = "Invalid `variable` option passed into `_.template`";
     var INVALID_TEMPL_IMPORTS_ERROR_TEXT = "Invalid `imports` option passed into `_.template`";
     var reEmptyStringLeading = /\b__p \+= '';/g;
     var reEmptyStringMiddle = /\b(__p \+=) '' \+/g;
@@ -1194,14 +1193,8 @@ var require_template = __commonJS({
         return match;
       });
       source += "';\n";
-      var variable = hasOwnProperty.call(options, "variable") && options.variable;
-      if (!variable) {
-        source = "with (obj) {\n" + source + "\n}\n";
-      } else if (reForbiddenIdentifierChars.test(variable)) {
-        throw new Error(INVALID_TEMPL_VAR_ERROR_TEXT);
-      }
       source = (isEvaluating ? source.replace(reEmptyStringLeading, "") : source).replace(reEmptyStringMiddle, "$1").replace(reEmptyStringTrailing, "$1;");
-      source = "function(" + (variable || "obj") + ") {\n" + (variable ? "" : "obj || (obj = {});\n") + "var __t, __p = ''" + (isEscaping ? ", __e = _.escape" : "") + (isEvaluating ? ", __j = Array.prototype.join;\nfunction print() { __p += __j.call(arguments, '') }\n" : ";\n") + source + "return __p\n}";
+      source = "function(d) {\nvar __t, __p = ''" + (isEscaping ? ", __e = _.escape" : "") + (isEvaluating ? ", __j = Array.prototype.join;\nfunction print() { __p += __j.call(arguments, '') }\n" : ";\n") + source + "return __p\n}";
       var result = attempt(function() {
         return Function(importsKeys, sourceURL + "return " + source).apply(void 0, importsValues);
       });

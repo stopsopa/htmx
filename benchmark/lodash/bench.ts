@@ -94,7 +94,7 @@ import { performance } from "perf_hooks";
   let options;
 
   if (useIt) {
-    options = { variable: "it" };
+    options = { variable: "d" };
   } else {
     options = {};
   }
