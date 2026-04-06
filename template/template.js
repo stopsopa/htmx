@@ -1194,7 +1194,7 @@ var require_template = __commonJS({
       });
       source += "';\n";
       source = (isEvaluating ? source.replace(reEmptyStringLeading, "") : source).replace(reEmptyStringMiddle, "$1").replace(reEmptyStringTrailing, "$1;");
-      source = "function(d) {\nvar __t, __p = ''" + (isEscaping ? ", __e = _.escape" : "") + (isEvaluating ? ", __j = Array.prototype.join;\nfunction print() { __p += __j.call(arguments, '') }\n" : ";\n") + source + "return __p\n}";
+      source = "function(d) {\nvar __t, __p = ''" + (isEscaping ? ", __e = _.escape" : "") + (isEvaluating ? ", __j = Array.prototype.join;\n" : ";\n") + source + "return __p\n}";
       var result = attempt(function() {
         return Function(importsKeys, sourceURL + "return " + source).apply(void 0, importsValues);
       });

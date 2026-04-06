@@ -245,7 +245,7 @@ function template(string, options, guard) {
     "var __t, __p = ''" +
     (isEscaping ? ", __e = _.escape" : "") +
     (isEvaluating
-      ? ", __j = Array.prototype.join;\n" + "function print() { __p += __j.call(arguments, '') }\n"
+      ? ", __j = Array.prototype.join;\n"
       : ";\n") +
     source +
     "return __p\n}";
