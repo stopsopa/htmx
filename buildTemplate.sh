@@ -1,3 +1,7 @@
+# 
+# /bin/bash buildTemplate.sh 
+# 
+
 RADASH_DIR="__radash"
 
 if [ ! -d "${RADASH_DIR}" ]; then
