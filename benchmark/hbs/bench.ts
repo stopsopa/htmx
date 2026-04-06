@@ -18,9 +18,9 @@
  * 
  * To compare output:
  * 
- * NODE_OPTIONS="" node benchmark/eta/bench.ts --test > benchmark/eta/test.log
- * NODE_OPTIONS="" node benchmark/hbs/bench.ts --test > benchmark/hbs/test.log
- * diff benchmark/eta/test.log benchmark/hbs/test.log
+ NODE_OPTIONS="" node benchmark/eta/bench.ts --test > benchmark/eta/test.log
+ NODE_OPTIONS="" node benchmark/hbs/bench.ts --test > benchmark/hbs/test.log
+ diff benchmark/eta/test.log benchmark/hbs/test.log
  */
 import Handlebars from "handlebars";
 import fs from "fs";

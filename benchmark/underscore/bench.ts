@@ -12,9 +12,9 @@
  * 
  * To compare output:
  * 
- * NODE_OPTIONS="" node benchmark/eta/bench.ts --test > benchmark/eta/test.log
- * NODE_OPTIONS="" node benchmark/underscore/bench.ts --test > benchmark/underscore/test.log
- * diff benchmark/eta/test.log benchmark/underscore/test.log
+ NODE_OPTIONS="" node benchmark/eta/bench.ts --test > benchmark/eta/test.log
+ NODE_OPTIONS="" node benchmark/underscore/bench.ts --test > benchmark/underscore/test.log
+ diff benchmark/eta/test.log benchmark/underscore/test.log
  */
 import _ from "underscore";
 import fs from "fs";

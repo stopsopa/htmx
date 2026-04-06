@@ -12,9 +12,9 @@
  * 
  * To compare output:
  * 
- * NODE_OPTIONS="" node benchmark/eta/bench.ts --test > benchmark/eta/test.log
- * NODE_OPTIONS="" node benchmark/thunder/bench.ts --test > benchmark/thunder/test.log
- * diff benchmark/eta/test.log benchmark/thunder/test.log
+ NODE_OPTIONS="" node benchmark/eta/bench.ts --test > benchmark/eta/test.log
+ NODE_OPTIONS="" node benchmark/thunder/bench.ts --test > benchmark/thunder/test.log
+ diff benchmark/eta/test.log benchmark/thunder/test.log
  */
 import thunder from "thunder";
 import fs from "fs";

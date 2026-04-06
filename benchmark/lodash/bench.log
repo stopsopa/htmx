@@ -1,1 +1,1 @@
-{"engine":"Lodash","executions":1000000,"timeMs":4109.89,"opsPerSec":243315,"peakRSS":102.98}
+{"engine":"Lodash","executions":1000000,"timeMs":4000.33,"opsPerSec":249980,"peakRSS":101.75}

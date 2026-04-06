@@ -14,9 +14,9 @@
  * 
  * To compare output:
  * 
- * NODE_OPTIONS="" node benchmark/eta/bench.ts --test > benchmark/eta/test.log
- * NODE_OPTIONS="" node benchmark/radash/bench.ts --test > benchmark/radash/test.log
- * diff benchmark/eta/test.log benchmark/radash/test.log
+ NODE_OPTIONS="" node benchmark/eta/bench.ts --test > benchmark/eta/test.log
+ NODE_OPTIONS="" node benchmark/radash/bench.ts --test > benchmark/radash/test.log
+ diff benchmark/eta/test.log benchmark/radash/test.log
  */
 import { template } from "radash";
 import { performance } from "perf_hooks";

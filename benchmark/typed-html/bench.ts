@@ -12,9 +12,9 @@
  * 
  * To compare output:
  * 
- * NODE_OPTIONS="" node benchmark/eta/bench.ts --test > benchmark/eta/test.log
- * NODE_OPTIONS="" node benchmark/typed-html/bench.ts --test > benchmark/typed-html/test.log
- * diff benchmark/eta/test.log benchmark/typed-html/test.log
+ NODE_OPTIONS="" node benchmark/eta/bench.ts --test > benchmark/eta/test.log
+ NODE_OPTIONS="" node benchmark/typed-html/bench.ts --test > benchmark/typed-html/test.log
+ diff benchmark/eta/test.log benchmark/typed-html/test.log
  */
 import { createElement } from "typed-html";
 import { performance } from "perf_hooks";

@@ -1,1 +1,1 @@
-{"engine":"EJS","executions":1000000,"timeMs":4636.84,"opsPerSec":215664,"peakRSS":93.03}
+{"engine":"EJS","executions":1000000,"timeMs":5280.8,"opsPerSec":189365,"peakRSS":93}

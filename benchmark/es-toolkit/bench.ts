@@ -12,9 +12,9 @@
  * 
  * To compare output:
  * 
- * NODE_OPTIONS="" node benchmark/eta/bench.ts --test > benchmark/eta/test.log
- * NODE_OPTIONS="" node benchmark/es-toolkit/bench.ts --test > benchmark/es-toolkit/test.log
- * diff benchmark/eta/test.log benchmark/es-toolkit/test.log
+ NODE_OPTIONS="" node benchmark/eta/bench.ts --test > benchmark/eta/test.log
+ NODE_OPTIONS="" node benchmark/es-toolkit/bench.ts --test > benchmark/es-toolkit/test.log
+ diff benchmark/eta/test.log benchmark/es-toolkit/test.log
  */
 import { template } from "es-toolkit/compat";
 import fs from "fs";

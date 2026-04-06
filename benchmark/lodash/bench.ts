@@ -19,9 +19,9 @@
  * 
  * To compare output:
  * 
- * NODE_OPTIONS="" node benchmark/eta/bench.ts --test > benchmark/eta/test.log
- * NODE_OPTIONS="" node benchmark/lodash/bench.ts --test > benchmark/lodash/test.log
- * diff benchmark/eta/test.log benchmark/lodash/test.log
+ NODE_OPTIONS="" node benchmark/eta/bench.ts --test > benchmark/eta/test.log
+ NODE_OPTIONS="" node benchmark/lodash/bench.ts --test > benchmark/lodash/test.log
+ diff benchmark/eta/test.log benchmark/lodash/test.log
  */
 import _ from "lodash";
 import fs from "fs";

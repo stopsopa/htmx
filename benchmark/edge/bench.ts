@@ -18,9 +18,9 @@
  * 
  * To compare output:
  * 
- * NODE_OPTIONS="" node benchmark/eta/bench.ts --test > benchmark/eta/test.log
- * NODE_OPTIONS="" node benchmark/edge/bench.ts --test > benchmark/edge/test.log
- * diff benchmark/eta/test.log benchmark/edge/test.log
+ NODE_OPTIONS="" node benchmark/eta/bench.ts --test > benchmark/eta/test.log
+ NODE_OPTIONS="" node benchmark/edge/bench.ts --test > benchmark/edge/test.log
+ diff benchmark/eta/test.log benchmark/edge/test.log
  */
 import { Edge } from "edge.js";
 import path from "path";

@@ -18,9 +18,9 @@
  * 
  * To compare output:
  * 
- * NODE_OPTIONS="" node benchmark/eta/bench.ts --test > benchmark/eta/test.log
- * NODE_OPTIONS="" node benchmark/nunjucks/bench.ts --test > benchmark/nunjucks/test.log
- * diff benchmark/eta/test.log benchmark/nunjucks/test.log
+ NODE_OPTIONS="" node benchmark/eta/bench.ts --test > benchmark/eta/test.log
+ NODE_OPTIONS="" node benchmark/nunjucks/bench.ts --test > benchmark/nunjucks/test.log
+ diff benchmark/eta/test.log benchmark/nunjucks/test.log
  */
 import nunjucks from "nunjucks";
 import fs from "fs";

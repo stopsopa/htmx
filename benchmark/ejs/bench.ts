@@ -18,9 +18,9 @@
  * 
  * To compare output:
  * 
- * NODE_OPTIONS="" node benchmark/eta/bench.ts --test > benchmark/eta/test.log
- * NODE_OPTIONS="" node benchmark/ejs/bench.ts --test > benchmark/ejs/test.log
- * diff benchmark/eta/test.log benchmark/ejs/test.log
+ NODE_OPTIONS="" node benchmark/eta/bench.ts --test > benchmark/eta/test.log
+ NODE_OPTIONS="" node benchmark/ejs/bench.ts --test > benchmark/ejs/test.log
+ diff benchmark/eta/test.log benchmark/ejs/test.log
  */
 import ejs from "ejs";
 import path from "path";

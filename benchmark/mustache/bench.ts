@@ -18,9 +18,9 @@
  * 
  * To compare output:
  * 
- * NODE_OPTIONS="" node benchmark/eta/bench.ts --test > benchmark/eta/test.log
- * NODE_OPTIONS="" node benchmark/mustache/bench.ts --test > benchmark/mustache/test.log
- * diff benchmark/eta/test.log benchmark/mustache/test.log
+ NODE_OPTIONS="" node benchmark/eta/bench.ts --test > benchmark/eta/test.log
+ NODE_OPTIONS="" node benchmark/mustache/bench.ts --test > benchmark/mustache/test.log
+ diff benchmark/eta/test.log benchmark/mustache/test.log
  */
 import Mustache from "mustache";
 import fs from "fs";

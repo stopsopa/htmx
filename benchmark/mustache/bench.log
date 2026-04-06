@@ -1,1 +1,1 @@
-{"engine":"Mustache","executions":1000000,"timeMs":10828.3,"opsPerSec":92351,"peakRSS":92.47}
+{"engine":"Mustache","executions":1000000,"timeMs":10374.24,"opsPerSec":96393,"peakRSS":92.84}
