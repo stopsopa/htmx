@@ -20,14 +20,14 @@ ENGINES=(
   "radash"
   "typed-html"
   "eta"
-  "hbs"
-  "mustache"
-  "edge"
-  "nunjucks"
   "es-toolkit"
   "typetify"
-  "dot"
 )
+  # "hbs"
+  # "mustache"
+  # "edge"
+  # "nunjucks"
+  # "dot"
 
 # Run them in parallel keeping up to 4 running at all times using xargs
 printf "%s\n" "${ENGINES[@]}" | xargs -n 1 -P 3 -I {} bash -c '
