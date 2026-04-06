@@ -7,22 +7,12 @@ import template from "lodash/template.js";
 import shuffle from "lodash/shuffle.js";
 import { fileURLToPath } from "url";
 import { z } from "zod";
+import render, { setDirectory } from "./js/cacheTemplate.ts";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-/**
- * Standardized render function using Lodash templates.
- * Resolves templates relative to the project root and uses 'it' scoping.
- */
-function render(templatePath, data) {
-  if (!templatePath.endsWith(".html")) {
-    templatePath += ".html";
-  }
-  const fullPath = path.resolve(__dirname, templatePath);
-  const content = fs.readFileSync(fullPath, "utf8");
-  return template(content, { variable: "it" })(data);
-}
+await setDirectory(__dirname);
 
 // use multer for multipart/form-data https://github.com/expressjs/multer
 
@@ -115,11 +105,13 @@ app.all("/examples/012-form/", async (req, res) => {
     surname: z.string().min(1),
   });
   const result = schema.safeParse(form);
-  if (!result.success) {
-    return res.status(400).send(render("./examples/012-form/form_content.html", { form }));
+  if (req.body && !result.success) {
+    const formContentRendered = await render("./examples/012-form/form_content.html", { form });
+
+    return res.status(400).send(formContentRendered);
   }
 
-  const body = render("./examples/012-form/form_content.html", {
+  const body = await render("./examples/012-form/form_content.html", {
     form,
   });
 
@@ -129,7 +121,7 @@ app.all("/examples/012-form/", async (req, res) => {
     return res.send(body);
   }
 
-  const final = render("examples/012-form/index.html", {
+  const final = await render("examples/012-form/index.html", {
     body,
   });
 
