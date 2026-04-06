@@ -1,1 +1,1 @@
-{"engine":"Underscore","executions":1000000,"timeMs":4785.31,"opsPerSec":208973,"peakRSS":94.22}
+{"engine":"Underscore","executions":1000000,"timeMs":5265.69,"opsPerSec":189909,"peakRSS":91.72}
