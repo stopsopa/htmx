@@ -23,7 +23,8 @@
  NODE_OPTIONS="" node benchmark/lodash/bench.ts --test > benchmark/lodash/test.log
  diff benchmark/eta/test.log benchmark/lodash/test.log
  */
-import template from "../../template/template.js";
+// import template from "../../template/template.js";
+import template from "lodash/template.js";
 import fs from "fs";
 import path from "path";
 import { performance } from "perf_hooks";
@@ -66,6 +67,7 @@ import { performance } from "perf_hooks";
 
   const templatePath = path.resolve(import.meta.dirname, "./bench-template.html");
   const templateString = fs.readFileSync(templatePath, "utf8");
+  // const compiledTemplate = template(templateString);
   const compiledTemplate = template(templateString);
 
   if (testMode) {
