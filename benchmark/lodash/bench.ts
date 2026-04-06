@@ -23,8 +23,7 @@
  NODE_OPTIONS="" node benchmark/lodash/bench.ts --test > benchmark/lodash/test.log
  diff benchmark/eta/test.log benchmark/lodash/test.log
  */
-// import template from "../../template/template.js";
-import template from "lodash/template.js";
+import _ from "lodash";
 import fs from "fs";
 import path from "path";
 import { performance } from "perf_hooks";
@@ -65,10 +64,14 @@ import { performance } from "perf_hooks";
     items: ["A", "B", "C"],
   };
 
-  const templatePath = path.resolve(import.meta.dirname, "./bench-template.html");
+  // Config to match Eta V3: <%= escaped, <%~ raw
+  _.templateSettings.escape = /<%=([\s\S]+?)%>/g;
+  _.templateSettings.interpolate = /<%~([\s\S]+?)%>/g;
+  _.templateSettings.evaluate = /<%([\s\S]+?)%>/g;
+
+  const templatePath = path.resolve(import.meta.dirname, "../bench-template.html");
   const templateString = fs.readFileSync(templatePath, "utf8");
-  // const compiledTemplate = template(templateString);
-  const compiledTemplate = template(templateString);
+  const compiledTemplate = _.template(templateString, { variable: "it" });
 
   if (testMode) {
     process.stdout.write(compiledTemplate(data));
@@ -94,13 +97,11 @@ import { performance } from "perf_hooks";
 
   const timeTaken: number = end - start;
 
-  console.log(
-    JSON.stringify({
-      engine: "Lodash",
-      executions: count,
-      timeMs: parseFloat(timeTaken.toFixed(2)),
-      opsPerSec: Math.round(count / (timeTaken / 1000)),
-      peakRSS: parseFloat((peakMemory / 1024 / 1024).toFixed(2)),
-    }),
-  );
+  console.log(JSON.stringify({
+    engine: "Lodash",
+    executions: count,
+    timeMs: parseFloat(timeTaken.toFixed(2)),
+    opsPerSec: Math.round(count / (timeTaken / 1000)),
+    peakRSS: parseFloat((peakMemory / 1024 / 1024).toFixed(2))
+  }));
 })();
