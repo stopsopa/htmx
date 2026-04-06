@@ -3,70 +3,47 @@ var __commonJS = (cb, mod) => function __require() {
   return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
 };
 
-// lodash/_apply.js
-var require_apply = __commonJS({
-  "lodash/_apply.js"(exports, module) {
-    function apply(func, thisArg, args) {
-      switch (args.length) {
-        case 0:
-          return func.call(thisArg);
-        case 1:
-          return func.call(thisArg, args[0]);
-        case 2:
-          return func.call(thisArg, args[0], args[1]);
-        case 3:
-          return func.call(thisArg, args[0], args[1], args[2]);
+// lodash/eq.js
+var require_eq = __commonJS({
+  "lodash/eq.js"(exports, module) {
+    function eq(value, other) {
+      return value === other || value !== value && other !== other;
+    }
+    module.exports = eq;
+  }
+});
+
+// lodash/_customDefaultsAssignIn.js
+var require_customDefaultsAssignIn = __commonJS({
+  "lodash/_customDefaultsAssignIn.js"(exports, module) {
+    var eq = require_eq();
+    var objectProto = Object.prototype;
+    var hasOwnProperty = objectProto.hasOwnProperty;
+    function customDefaultsAssignIn(objValue, srcValue, key, object) {
+      if (objValue === void 0 || eq(objValue, objectProto[key]) && !hasOwnProperty.call(object, key)) {
+        return srcValue;
       }
-      return func.apply(thisArg, args);
+      return objValue;
     }
-    module.exports = apply;
+    module.exports = customDefaultsAssignIn;
   }
 });
 
-// lodash/identity.js
-var require_identity = __commonJS({
-  "lodash/identity.js"(exports, module) {
-    function identity(value) {
-      return value;
+// lodash/_escapeStringChar.js
+var require_escapeStringChar = __commonJS({
+  "lodash/_escapeStringChar.js"(exports, module) {
+    var stringEscapes = {
+      "\\": "\\",
+      "'": "'",
+      "\n": "n",
+      "\r": "r",
+      "\u2028": "u2028",
+      "\u2029": "u2029"
+    };
+    function escapeStringChar(chr) {
+      return "\\" + stringEscapes[chr];
     }
-    module.exports = identity;
-  }
-});
-
-// lodash/_overRest.js
-var require_overRest = __commonJS({
-  "lodash/_overRest.js"(exports, module) {
-    var apply = require_apply();
-    var nativeMax = Math.max;
-    function overRest(func, start, transform) {
-      start = nativeMax(start === void 0 ? func.length - 1 : start, 0);
-      return function() {
-        var args = arguments, index = -1, length = nativeMax(args.length - start, 0), array = Array(length);
-        while (++index < length) {
-          array[index] = args[start + index];
-        }
-        index = -1;
-        var otherArgs = Array(start + 1);
-        while (++index < start) {
-          otherArgs[index] = args[index];
-        }
-        otherArgs[start] = transform(array);
-        return apply(func, this, otherArgs);
-      };
-    }
-    module.exports = overRest;
-  }
-});
-
-// lodash/constant.js
-var require_constant = __commonJS({
-  "lodash/constant.js"(exports, module) {
-    function constant(value) {
-      return function() {
-        return value;
-      };
-    }
-    module.exports = constant;
+    module.exports = escapeStringChar;
   }
 });
 
@@ -157,215 +134,6 @@ var require_baseGetTag = __commonJS({
   }
 });
 
-// lodash/isObject.js
-var require_isObject = __commonJS({
-  "lodash/isObject.js"(exports, module) {
-    function isObject(value) {
-      var type = typeof value;
-      return value != null && (type == "object" || type == "function");
-    }
-    module.exports = isObject;
-  }
-});
-
-// lodash/isFunction.js
-var require_isFunction = __commonJS({
-  "lodash/isFunction.js"(exports, module) {
-    var baseGetTag = require_baseGetTag();
-    var isObject = require_isObject();
-    var asyncTag = "[object AsyncFunction]";
-    var funcTag = "[object Function]";
-    var genTag = "[object GeneratorFunction]";
-    var proxyTag = "[object Proxy]";
-    function isFunction(value) {
-      if (!isObject(value)) {
-        return false;
-      }
-      var tag = baseGetTag(value);
-      return tag == funcTag || tag == genTag || tag == asyncTag || tag == proxyTag;
-    }
-    module.exports = isFunction;
-  }
-});
-
-// lodash/_coreJsData.js
-var require_coreJsData = __commonJS({
-  "lodash/_coreJsData.js"(exports, module) {
-    var root = require_root();
-    var coreJsData = root["__core-js_shared__"];
-    module.exports = coreJsData;
-  }
-});
-
-// lodash/_isMasked.js
-var require_isMasked = __commonJS({
-  "lodash/_isMasked.js"(exports, module) {
-    var coreJsData = require_coreJsData();
-    var maskSrcKey = (function() {
-      var uid = /[^.]+$/.exec(coreJsData && coreJsData.keys && coreJsData.keys.IE_PROTO || "");
-      return uid ? "Symbol(src)_1." + uid : "";
-    })();
-    function isMasked(func) {
-      return !!maskSrcKey && maskSrcKey in func;
-    }
-    module.exports = isMasked;
-  }
-});
-
-// lodash/_toSource.js
-var require_toSource = __commonJS({
-  "lodash/_toSource.js"(exports, module) {
-    var funcProto = Function.prototype;
-    var funcToString = funcProto.toString;
-    function toSource(func) {
-      if (func != null) {
-        try {
-          return funcToString.call(func);
-        } catch (e) {
-        }
-        try {
-          return func + "";
-        } catch (e) {
-        }
-      }
-      return "";
-    }
-    module.exports = toSource;
-  }
-});
-
-// lodash/_baseIsNative.js
-var require_baseIsNative = __commonJS({
-  "lodash/_baseIsNative.js"(exports, module) {
-    var isFunction = require_isFunction();
-    var isMasked = require_isMasked();
-    var isObject = require_isObject();
-    var toSource = require_toSource();
-    var reRegExpChar = /[\\^$.*+?()[\]{}|]/g;
-    var reIsHostCtor = /^\[object .+?Constructor\]$/;
-    var funcProto = Function.prototype;
-    var objectProto = Object.prototype;
-    var funcToString = funcProto.toString;
-    var hasOwnProperty = objectProto.hasOwnProperty;
-    var reIsNative = RegExp(
-      "^" + funcToString.call(hasOwnProperty).replace(reRegExpChar, "\\$&").replace(/hasOwnProperty|(function).*?(?=\\\()| for .+?(?=\\\])/g, "$1.*?") + "$"
-    );
-    function baseIsNative(value) {
-      if (!isObject(value) || isMasked(value)) {
-        return false;
-      }
-      var pattern = isFunction(value) ? reIsNative : reIsHostCtor;
-      return pattern.test(toSource(value));
-    }
-    module.exports = baseIsNative;
-  }
-});
-
-// lodash/_getValue.js
-var require_getValue = __commonJS({
-  "lodash/_getValue.js"(exports, module) {
-    function getValue(object, key) {
-      return object == null ? void 0 : object[key];
-    }
-    module.exports = getValue;
-  }
-});
-
-// lodash/_getNative.js
-var require_getNative = __commonJS({
-  "lodash/_getNative.js"(exports, module) {
-    var baseIsNative = require_baseIsNative();
-    var getValue = require_getValue();
-    function getNative(object, key) {
-      var value = getValue(object, key);
-      return baseIsNative(value) ? value : void 0;
-    }
-    module.exports = getNative;
-  }
-});
-
-// lodash/_defineProperty.js
-var require_defineProperty = __commonJS({
-  "lodash/_defineProperty.js"(exports, module) {
-    var getNative = require_getNative();
-    var defineProperty = (function() {
-      try {
-        var func = getNative(Object, "defineProperty");
-        func({}, "", {});
-        return func;
-      } catch (e) {
-      }
-    })();
-    module.exports = defineProperty;
-  }
-});
-
-// lodash/_baseSetToString.js
-var require_baseSetToString = __commonJS({
-  "lodash/_baseSetToString.js"(exports, module) {
-    var constant = require_constant();
-    var defineProperty = require_defineProperty();
-    var identity = require_identity();
-    var baseSetToString = !defineProperty ? identity : function(func, string) {
-      return defineProperty(func, "toString", {
-        "configurable": true,
-        "enumerable": false,
-        "value": constant(string),
-        "writable": true
-      });
-    };
-    module.exports = baseSetToString;
-  }
-});
-
-// lodash/_shortOut.js
-var require_shortOut = __commonJS({
-  "lodash/_shortOut.js"(exports, module) {
-    var HOT_COUNT = 800;
-    var HOT_SPAN = 16;
-    var nativeNow = Date.now;
-    function shortOut(func) {
-      var count = 0, lastCalled = 0;
-      return function() {
-        var stamp = nativeNow(), remaining = HOT_SPAN - (stamp - lastCalled);
-        lastCalled = stamp;
-        if (remaining > 0) {
-          if (++count >= HOT_COUNT) {
-            return arguments[0];
-          }
-        } else {
-          count = 0;
-        }
-        return func.apply(void 0, arguments);
-      };
-    }
-    module.exports = shortOut;
-  }
-});
-
-// lodash/_setToString.js
-var require_setToString = __commonJS({
-  "lodash/_setToString.js"(exports, module) {
-    var baseSetToString = require_baseSetToString();
-    var shortOut = require_shortOut();
-    var setToString = shortOut(baseSetToString);
-    module.exports = setToString;
-  }
-});
-
-// lodash/_baseRest.js
-var require_baseRest = __commonJS({
-  "lodash/_baseRest.js"(exports, module) {
-    var identity = require_identity();
-    var overRest = require_overRest();
-    var setToString = require_setToString();
-    function baseRest(func, start) {
-      return setToString(overRest(func, start, identity), func + "");
-    }
-    module.exports = baseRest;
-  }
-});
-
 // lodash/isObjectLike.js
 var require_isObjectLike = __commonJS({
   "lodash/isObjectLike.js"(exports, module) {
@@ -443,64 +211,34 @@ var require_isError = __commonJS({
   }
 });
 
-// lodash/attempt.js
-var require_attempt = __commonJS({
-  "lodash/attempt.js"(exports, module) {
-    var apply = require_apply();
-    var baseRest = require_baseRest();
-    var isError = require_isError();
-    var attempt = baseRest(function(func, args) {
-      try {
-        return apply(func, void 0, args);
-      } catch (e) {
-        return isError(e) ? e : new Error(e);
+// lodash/isObject.js
+var require_isObject = __commonJS({
+  "lodash/isObject.js"(exports, module) {
+    function isObject(value) {
+      var type = typeof value;
+      return value != null && (type == "object" || type == "function");
+    }
+    module.exports = isObject;
+  }
+});
+
+// lodash/isFunction.js
+var require_isFunction = __commonJS({
+  "lodash/isFunction.js"(exports, module) {
+    var baseGetTag = require_baseGetTag();
+    var isObject = require_isObject();
+    var asyncTag = "[object AsyncFunction]";
+    var funcTag = "[object Function]";
+    var genTag = "[object GeneratorFunction]";
+    var proxyTag = "[object Proxy]";
+    function isFunction(value) {
+      if (!isObject(value)) {
+        return false;
       }
-    });
-    module.exports = attempt;
-  }
-});
-
-// lodash/eq.js
-var require_eq = __commonJS({
-  "lodash/eq.js"(exports, module) {
-    function eq(value, other) {
-      return value === other || value !== value && other !== other;
+      var tag = baseGetTag(value);
+      return tag == funcTag || tag == genTag || tag == asyncTag || tag == proxyTag;
     }
-    module.exports = eq;
-  }
-});
-
-// lodash/_customDefaultsAssignIn.js
-var require_customDefaultsAssignIn = __commonJS({
-  "lodash/_customDefaultsAssignIn.js"(exports, module) {
-    var eq = require_eq();
-    var objectProto = Object.prototype;
-    var hasOwnProperty = objectProto.hasOwnProperty;
-    function customDefaultsAssignIn(objValue, srcValue, key, object) {
-      if (objValue === void 0 || eq(objValue, objectProto[key]) && !hasOwnProperty.call(object, key)) {
-        return srcValue;
-      }
-      return objValue;
-    }
-    module.exports = customDefaultsAssignIn;
-  }
-});
-
-// lodash/_escapeStringChar.js
-var require_escapeStringChar = __commonJS({
-  "lodash/_escapeStringChar.js"(exports, module) {
-    var stringEscapes = {
-      "\\": "\\",
-      "'": "'",
-      "\n": "n",
-      "\r": "r",
-      "\u2028": "u2028",
-      "\u2029": "u2029"
-    };
-    function escapeStringChar(chr) {
-      return "\\" + stringEscapes[chr];
-    }
-    module.exports = escapeStringChar;
+    module.exports = isFunction;
   }
 });
 
@@ -761,7 +499,6 @@ var require_templateSettings = __commonJS({
 // lodash/template.js
 var require_template = __commonJS({
   "lodash/template.js"(exports, module) {
-    var attempt = require_attempt();
     var customDefaultsAssignIn = require_customDefaultsAssignIn();
     var escapeStringChar = require_escapeStringChar();
     var isError = require_isError();

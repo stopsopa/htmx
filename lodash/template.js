@@ -227,7 +227,7 @@ function template(string, options, guard) {
 
   // Provide the compiled function's source by its `toString` method or
   // the `source` property as a convenience for inlining compiled templates.
-  result.source = source;
+  // result.source = source;
   if (isError(result)) {
     throw result;
   }
