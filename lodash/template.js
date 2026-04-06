@@ -168,11 +168,11 @@ function template(string, options, guard) {
     options = undefined;
   }
   string = toString(string);
-  options = assignWith({}, options, settings, customDefaultsAssignIn);
+  options = Object.assign({}, options, settings, customDefaultsAssignIn);
 
-  var imports = assignWith({}, options.imports, settings.imports, customDefaultsAssignIn),
-    importsKeys = keys(imports),
-    importsValues = baseValues(imports, importsKeys);
+  var imports = Object.assign({}, options.imports, settings.imports, customDefaultsAssignIn),
+    importsKeys = Object.keys(imports),
+    importsValues = Object.values(imports);
 
   arrayEach(importsKeys, function (key) {
     if (reForbiddenIdentifierChars.test(key)) {
@@ -244,9 +244,7 @@ function template(string, options, guard) {
     "function(d) {\n" +
     "var __t, __p = ''" +
     (isEscaping ? ", __e = _.escape" : "") +
-    (isEvaluating
-      ? ", __j = Array.prototype.join;\n"
-      : ";\n") +
+    ";\n" +
     source +
     "return __p\n}";
 

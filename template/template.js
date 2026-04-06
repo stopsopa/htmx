@@ -1162,8 +1162,8 @@ var require_template = __commonJS({
         options = void 0;
       }
       string = toString(string);
-      options = assignWith({}, options, settings, customDefaultsAssignIn);
-      var imports = assignWith({}, options.imports, settings.imports, customDefaultsAssignIn), importsKeys = keys(imports), importsValues = baseValues(imports, importsKeys);
+      options = Object.assign({}, options, settings, customDefaultsAssignIn);
+      var imports = Object.assign({}, options.imports, settings.imports, customDefaultsAssignIn), importsKeys = Object.keys(imports), importsValues = Object.values(imports);
       arrayEach(importsKeys, function(key) {
         if (reForbiddenIdentifierChars.test(key)) {
           throw new Error(INVALID_TEMPL_IMPORTS_ERROR_TEXT);
@@ -1194,7 +1194,7 @@ var require_template = __commonJS({
       });
       source += "';\n";
       source = (isEvaluating ? source.replace(reEmptyStringLeading, "") : source).replace(reEmptyStringMiddle, "$1").replace(reEmptyStringTrailing, "$1;");
-      source = "function(d) {\nvar __t, __p = ''" + (isEscaping ? ", __e = _.escape" : "") + (isEvaluating ? ", __j = Array.prototype.join;\n" : ";\n") + source + "return __p\n}";
+      source = "function(d) {\nvar __t, __p = ''" + (isEscaping ? ", __e = _.escape" : "") + ";\n" + source + "return __p\n}";
       var result = attempt(function() {
         return Function(importsKeys, sourceURL + "return " + source).apply(void 0, importsValues);
       });
