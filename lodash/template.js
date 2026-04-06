@@ -1,19 +1,15 @@
 var arrayEach = require("./_arrayEach"),
-  assignWith = require("./assignWith"),
   attempt = require("./attempt"),
-  baseValues = require("./_baseValues"),
   customDefaultsAssignIn = require("./_customDefaultsAssignIn"),
   escapeStringChar = require("./_escapeStringChar"),
   isError = require("./isError"),
   isIterateeCall = require("./_isIterateeCall"),
-  keys = require("./keys"),
   reInterpolate = require("./_reInterpolate"),
   templateSettings = require("./templateSettings"),
   toString = require("./toString");
 
 /** Error message constants. */
-var INVALID_TEMPL_VAR_ERROR_TEXT = "Invalid `variable` option passed into `_.template`",
-  INVALID_TEMPL_IMPORTS_ERROR_TEXT = "Invalid `imports` option passed into `_.template`";
+var INVALID_TEMPL_IMPORTS_ERROR_TEXT = "Invalid `imports` option passed into `_.template`";
 
 /** Used to match empty string literals in compiled template source. */
 var reEmptyStringLeading = /\b__p \+= '';/g,
@@ -44,11 +40,6 @@ var reNoMatch = /($^)/;
 /** Used to match unescaped characters in compiled string literals. */
 var reUnescapedString = /['\n\r\u2028\u2029\\]/g;
 
-/** Used for built-in method references. */
-var objectProto = Object.prototype;
-
-/** Used to check objects for own properties. */
-var hasOwnProperty = objectProto.hasOwnProperty;
 
 /**
  * Creates a compiled template function that can interpolate data properties
@@ -199,13 +190,6 @@ function template(string, options, guard) {
     "g",
   );
 
-  // Use a sourceURL for easier debugging.
-  // The sourceURL gets injected into the source that's eval-ed, so be careful
-  // to normalize all kinds of whitespace, so e.g. newlines (and unicode versions of it) can't sneak in
-  // and escape the comment, thus injecting code that gets evaled.
-  var sourceURL = hasOwnProperty.call(options, "sourceURL")
-    ? "//# sourceURL=" + (options.sourceURL + "").replace(/\s/g, " ") + "\n"
-    : "";
 
   string.replace(reDelimiters, function (match, escapeValue, interpolateValue, esTemplateValue, evaluateValue, offset) {
     interpolateValue || (interpolateValue = esTemplateValue);
@@ -249,7 +233,7 @@ function template(string, options, guard) {
     "return __p\n}";
 
   var result = attempt(function () {
-    return Function(importsKeys, sourceURL + "return " + source).apply(undefined, importsValues);
+    return Function(importsKeys, "return " + source).apply(undefined, importsValues);
   });
 
   // Provide the compiled function's source by its `toString` method or

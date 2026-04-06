@@ -19,6 +19,73 @@ var require_arrayEach = __commonJS({
   }
 });
 
+// lodash/_apply.js
+var require_apply = __commonJS({
+  "lodash/_apply.js"(exports, module) {
+    function apply(func, thisArg, args) {
+      switch (args.length) {
+        case 0:
+          return func.call(thisArg);
+        case 1:
+          return func.call(thisArg, args[0]);
+        case 2:
+          return func.call(thisArg, args[0], args[1]);
+        case 3:
+          return func.call(thisArg, args[0], args[1], args[2]);
+      }
+      return func.apply(thisArg, args);
+    }
+    module.exports = apply;
+  }
+});
+
+// lodash/identity.js
+var require_identity = __commonJS({
+  "lodash/identity.js"(exports, module) {
+    function identity(value) {
+      return value;
+    }
+    module.exports = identity;
+  }
+});
+
+// lodash/_overRest.js
+var require_overRest = __commonJS({
+  "lodash/_overRest.js"(exports, module) {
+    var apply = require_apply();
+    var nativeMax = Math.max;
+    function overRest(func, start, transform) {
+      start = nativeMax(start === void 0 ? func.length - 1 : start, 0);
+      return function() {
+        var args = arguments, index = -1, length = nativeMax(args.length - start, 0), array = Array(length);
+        while (++index < length) {
+          array[index] = args[start + index];
+        }
+        index = -1;
+        var otherArgs = Array(start + 1);
+        while (++index < start) {
+          otherArgs[index] = args[index];
+        }
+        otherArgs[start] = transform(array);
+        return apply(func, this, otherArgs);
+      };
+    }
+    module.exports = overRest;
+  }
+});
+
+// lodash/constant.js
+var require_constant = __commonJS({
+  "lodash/constant.js"(exports, module) {
+    function constant(value) {
+      return function() {
+        return value;
+      };
+    }
+    module.exports = constant;
+  }
+});
+
 // lodash/_freeGlobal.js
 var require_freeGlobal = __commonJS({
   "lodash/_freeGlobal.js"(exports, module) {
@@ -249,147 +316,6 @@ var require_defineProperty = __commonJS({
   }
 });
 
-// lodash/_baseAssignValue.js
-var require_baseAssignValue = __commonJS({
-  "lodash/_baseAssignValue.js"(exports, module) {
-    var defineProperty = require_defineProperty();
-    function baseAssignValue(object, key, value) {
-      if (key == "__proto__" && defineProperty) {
-        defineProperty(object, key, {
-          "configurable": true,
-          "enumerable": true,
-          "value": value,
-          "writable": true
-        });
-      } else {
-        object[key] = value;
-      }
-    }
-    module.exports = baseAssignValue;
-  }
-});
-
-// lodash/eq.js
-var require_eq = __commonJS({
-  "lodash/eq.js"(exports, module) {
-    function eq(value, other) {
-      return value === other || value !== value && other !== other;
-    }
-    module.exports = eq;
-  }
-});
-
-// lodash/_assignValue.js
-var require_assignValue = __commonJS({
-  "lodash/_assignValue.js"(exports, module) {
-    var baseAssignValue = require_baseAssignValue();
-    var eq = require_eq();
-    var objectProto = Object.prototype;
-    var hasOwnProperty = objectProto.hasOwnProperty;
-    function assignValue(object, key, value) {
-      var objValue = object[key];
-      if (!(hasOwnProperty.call(object, key) && eq(objValue, value)) || value === void 0 && !(key in object)) {
-        baseAssignValue(object, key, value);
-      }
-    }
-    module.exports = assignValue;
-  }
-});
-
-// lodash/_copyObject.js
-var require_copyObject = __commonJS({
-  "lodash/_copyObject.js"(exports, module) {
-    var assignValue = require_assignValue();
-    var baseAssignValue = require_baseAssignValue();
-    function copyObject(source, props, object, customizer) {
-      var isNew = !object;
-      object || (object = {});
-      var index = -1, length = props.length;
-      while (++index < length) {
-        var key = props[index];
-        var newValue = customizer ? customizer(object[key], source[key], key, object, source) : void 0;
-        if (newValue === void 0) {
-          newValue = source[key];
-        }
-        if (isNew) {
-          baseAssignValue(object, key, newValue);
-        } else {
-          assignValue(object, key, newValue);
-        }
-      }
-      return object;
-    }
-    module.exports = copyObject;
-  }
-});
-
-// lodash/identity.js
-var require_identity = __commonJS({
-  "lodash/identity.js"(exports, module) {
-    function identity(value) {
-      return value;
-    }
-    module.exports = identity;
-  }
-});
-
-// lodash/_apply.js
-var require_apply = __commonJS({
-  "lodash/_apply.js"(exports, module) {
-    function apply(func, thisArg, args) {
-      switch (args.length) {
-        case 0:
-          return func.call(thisArg);
-        case 1:
-          return func.call(thisArg, args[0]);
-        case 2:
-          return func.call(thisArg, args[0], args[1]);
-        case 3:
-          return func.call(thisArg, args[0], args[1], args[2]);
-      }
-      return func.apply(thisArg, args);
-    }
-    module.exports = apply;
-  }
-});
-
-// lodash/_overRest.js
-var require_overRest = __commonJS({
-  "lodash/_overRest.js"(exports, module) {
-    var apply = require_apply();
-    var nativeMax = Math.max;
-    function overRest(func, start, transform) {
-      start = nativeMax(start === void 0 ? func.length - 1 : start, 0);
-      return function() {
-        var args = arguments, index = -1, length = nativeMax(args.length - start, 0), array = Array(length);
-        while (++index < length) {
-          array[index] = args[start + index];
-        }
-        index = -1;
-        var otherArgs = Array(start + 1);
-        while (++index < start) {
-          otherArgs[index] = args[index];
-        }
-        otherArgs[start] = transform(array);
-        return apply(func, this, otherArgs);
-      };
-    }
-    module.exports = overRest;
-  }
-});
-
-// lodash/constant.js
-var require_constant = __commonJS({
-  "lodash/constant.js"(exports, module) {
-    function constant(value) {
-      return function() {
-        return value;
-      };
-    }
-    module.exports = constant;
-  }
-});
-
 // lodash/_baseSetToString.js
 var require_baseSetToString = __commonJS({
   "lodash/_baseSetToString.js"(exports, module) {
@@ -456,105 +382,6 @@ var require_baseRest = __commonJS({
   }
 });
 
-// lodash/isLength.js
-var require_isLength = __commonJS({
-  "lodash/isLength.js"(exports, module) {
-    var MAX_SAFE_INTEGER = 9007199254740991;
-    function isLength(value) {
-      return typeof value == "number" && value > -1 && value % 1 == 0 && value <= MAX_SAFE_INTEGER;
-    }
-    module.exports = isLength;
-  }
-});
-
-// lodash/isArrayLike.js
-var require_isArrayLike = __commonJS({
-  "lodash/isArrayLike.js"(exports, module) {
-    var isFunction = require_isFunction();
-    var isLength = require_isLength();
-    function isArrayLike(value) {
-      return value != null && isLength(value.length) && !isFunction(value);
-    }
-    module.exports = isArrayLike;
-  }
-});
-
-// lodash/_isIndex.js
-var require_isIndex = __commonJS({
-  "lodash/_isIndex.js"(exports, module) {
-    var MAX_SAFE_INTEGER = 9007199254740991;
-    var reIsUint = /^(?:0|[1-9]\d*)$/;
-    function isIndex(value, length) {
-      var type = typeof value;
-      length = length == null ? MAX_SAFE_INTEGER : length;
-      return !!length && (type == "number" || type != "symbol" && reIsUint.test(value)) && (value > -1 && value % 1 == 0 && value < length);
-    }
-    module.exports = isIndex;
-  }
-});
-
-// lodash/_isIterateeCall.js
-var require_isIterateeCall = __commonJS({
-  "lodash/_isIterateeCall.js"(exports, module) {
-    var eq = require_eq();
-    var isArrayLike = require_isArrayLike();
-    var isIndex = require_isIndex();
-    var isObject = require_isObject();
-    function isIterateeCall(value, index, object) {
-      if (!isObject(object)) {
-        return false;
-      }
-      var type = typeof index;
-      if (type == "number" ? isArrayLike(object) && isIndex(index, object.length) : type == "string" && index in object) {
-        return eq(object[index], value);
-      }
-      return false;
-    }
-    module.exports = isIterateeCall;
-  }
-});
-
-// lodash/_createAssigner.js
-var require_createAssigner = __commonJS({
-  "lodash/_createAssigner.js"(exports, module) {
-    var baseRest = require_baseRest();
-    var isIterateeCall = require_isIterateeCall();
-    function createAssigner(assigner) {
-      return baseRest(function(object, sources) {
-        var index = -1, length = sources.length, customizer = length > 1 ? sources[length - 1] : void 0, guard = length > 2 ? sources[2] : void 0;
-        customizer = assigner.length > 3 && typeof customizer == "function" ? (length--, customizer) : void 0;
-        if (guard && isIterateeCall(sources[0], sources[1], guard)) {
-          customizer = length < 3 ? void 0 : customizer;
-          length = 1;
-        }
-        object = Object(object);
-        while (++index < length) {
-          var source = sources[index];
-          if (source) {
-            assigner(object, source, index, customizer);
-          }
-        }
-        return object;
-      });
-    }
-    module.exports = createAssigner;
-  }
-});
-
-// lodash/_baseTimes.js
-var require_baseTimes = __commonJS({
-  "lodash/_baseTimes.js"(exports, module) {
-    function baseTimes(n, iteratee) {
-      var index = -1, result = Array(n);
-      while (++index < n) {
-        result[index] = iteratee(index);
-      }
-      return result;
-    }
-    module.exports = baseTimes;
-  }
-});
-
 // lodash/isObjectLike.js
 var require_isObjectLike = __commonJS({
   "lodash/isObjectLike.js"(exports, module) {
@@ -562,195 +389,6 @@ var require_isObjectLike = __commonJS({
       return value != null && typeof value == "object";
     }
     module.exports = isObjectLike;
-  }
-});
-
-// lodash/_baseIsArguments.js
-var require_baseIsArguments = __commonJS({
-  "lodash/_baseIsArguments.js"(exports, module) {
-    var baseGetTag = require_baseGetTag();
-    var isObjectLike = require_isObjectLike();
-    var argsTag = "[object Arguments]";
-    function baseIsArguments(value) {
-      return isObjectLike(value) && baseGetTag(value) == argsTag;
-    }
-    module.exports = baseIsArguments;
-  }
-});
-
-// lodash/isArguments.js
-var require_isArguments = __commonJS({
-  "lodash/isArguments.js"(exports, module) {
-    var baseIsArguments = require_baseIsArguments();
-    var isObjectLike = require_isObjectLike();
-    var objectProto = Object.prototype;
-    var hasOwnProperty = objectProto.hasOwnProperty;
-    var propertyIsEnumerable = objectProto.propertyIsEnumerable;
-    var isArguments = baseIsArguments(/* @__PURE__ */ (function() {
-      return arguments;
-    })()) ? baseIsArguments : function(value) {
-      return isObjectLike(value) && hasOwnProperty.call(value, "callee") && !propertyIsEnumerable.call(value, "callee");
-    };
-    module.exports = isArguments;
-  }
-});
-
-// lodash/isArray.js
-var require_isArray = __commonJS({
-  "lodash/isArray.js"(exports, module) {
-    var isArray = Array.isArray;
-    module.exports = isArray;
-  }
-});
-
-// lodash/stubFalse.js
-var require_stubFalse = __commonJS({
-  "lodash/stubFalse.js"(exports, module) {
-    function stubFalse() {
-      return false;
-    }
-    module.exports = stubFalse;
-  }
-});
-
-// lodash/isBuffer.js
-var require_isBuffer = __commonJS({
-  "lodash/isBuffer.js"(exports, module) {
-    var root = require_root();
-    var stubFalse = require_stubFalse();
-    var freeExports = typeof exports == "object" && exports && !exports.nodeType && exports;
-    var freeModule = freeExports && typeof module == "object" && module && !module.nodeType && module;
-    var moduleExports = freeModule && freeModule.exports === freeExports;
-    var Buffer2 = moduleExports ? root.Buffer : void 0;
-    var nativeIsBuffer = Buffer2 ? Buffer2.isBuffer : void 0;
-    var isBuffer = nativeIsBuffer || stubFalse;
-    module.exports = isBuffer;
-  }
-});
-
-// lodash/_baseIsTypedArray.js
-var require_baseIsTypedArray = __commonJS({
-  "lodash/_baseIsTypedArray.js"(exports, module) {
-    var baseGetTag = require_baseGetTag();
-    var isLength = require_isLength();
-    var isObjectLike = require_isObjectLike();
-    var argsTag = "[object Arguments]";
-    var arrayTag = "[object Array]";
-    var boolTag = "[object Boolean]";
-    var dateTag = "[object Date]";
-    var errorTag = "[object Error]";
-    var funcTag = "[object Function]";
-    var mapTag = "[object Map]";
-    var numberTag = "[object Number]";
-    var objectTag = "[object Object]";
-    var regexpTag = "[object RegExp]";
-    var setTag = "[object Set]";
-    var stringTag = "[object String]";
-    var weakMapTag = "[object WeakMap]";
-    var arrayBufferTag = "[object ArrayBuffer]";
-    var dataViewTag = "[object DataView]";
-    var float32Tag = "[object Float32Array]";
-    var float64Tag = "[object Float64Array]";
-    var int8Tag = "[object Int8Array]";
-    var int16Tag = "[object Int16Array]";
-    var int32Tag = "[object Int32Array]";
-    var uint8Tag = "[object Uint8Array]";
-    var uint8ClampedTag = "[object Uint8ClampedArray]";
-    var uint16Tag = "[object Uint16Array]";
-    var uint32Tag = "[object Uint32Array]";
-    var typedArrayTags = {};
-    typedArrayTags[float32Tag] = typedArrayTags[float64Tag] = typedArrayTags[int8Tag] = typedArrayTags[int16Tag] = typedArrayTags[int32Tag] = typedArrayTags[uint8Tag] = typedArrayTags[uint8ClampedTag] = typedArrayTags[uint16Tag] = typedArrayTags[uint32Tag] = true;
-    typedArrayTags[argsTag] = typedArrayTags[arrayTag] = typedArrayTags[arrayBufferTag] = typedArrayTags[boolTag] = typedArrayTags[dataViewTag] = typedArrayTags[dateTag] = typedArrayTags[errorTag] = typedArrayTags[funcTag] = typedArrayTags[mapTag] = typedArrayTags[numberTag] = typedArrayTags[objectTag] = typedArrayTags[regexpTag] = typedArrayTags[setTag] = typedArrayTags[stringTag] = typedArrayTags[weakMapTag] = false;
-    function baseIsTypedArray(value) {
-      return isObjectLike(value) && isLength(value.length) && !!typedArrayTags[baseGetTag(value)];
-    }
-    module.exports = baseIsTypedArray;
-  }
-});
-
-// lodash/_baseUnary.js
-var require_baseUnary = __commonJS({
-  "lodash/_baseUnary.js"(exports, module) {
-    function baseUnary(func) {
-      return function(value) {
-        return func(value);
-      };
-    }
-    module.exports = baseUnary;
-  }
-});
-
-// lodash/_nodeUtil.js
-var require_nodeUtil = __commonJS({
-  "lodash/_nodeUtil.js"(exports, module) {
-    var freeGlobal = require_freeGlobal();
-    var freeExports = typeof exports == "object" && exports && !exports.nodeType && exports;
-    var freeModule = freeExports && typeof module == "object" && module && !module.nodeType && module;
-    var moduleExports = freeModule && freeModule.exports === freeExports;
-    var freeProcess = moduleExports && freeGlobal.process;
-    var nodeUtil = (function() {
-      try {
-        var types = freeModule && freeModule.require && freeModule.require("util").types;
-        if (types) {
-          return types;
-        }
-        return freeProcess && freeProcess.binding && freeProcess.binding("util");
-      } catch (e) {
-      }
-    })();
-    module.exports = nodeUtil;
-  }
-});
-
-// lodash/isTypedArray.js
-var require_isTypedArray = __commonJS({
-  "lodash/isTypedArray.js"(exports, module) {
-    var baseIsTypedArray = require_baseIsTypedArray();
-    var baseUnary = require_baseUnary();
-    var nodeUtil = require_nodeUtil();
-    var nodeIsTypedArray = nodeUtil && nodeUtil.isTypedArray;
-    var isTypedArray = nodeIsTypedArray ? baseUnary(nodeIsTypedArray) : baseIsTypedArray;
-    module.exports = isTypedArray;
-  }
-});
-
-// lodash/_arrayLikeKeys.js
-var require_arrayLikeKeys = __commonJS({
-  "lodash/_arrayLikeKeys.js"(exports, module) {
-    var baseTimes = require_baseTimes();
-    var isArguments = require_isArguments();
-    var isArray = require_isArray();
-    var isBuffer = require_isBuffer();
-    var isIndex = require_isIndex();
-    var isTypedArray = require_isTypedArray();
-    var objectProto = Object.prototype;
-    var hasOwnProperty = objectProto.hasOwnProperty;
-    function arrayLikeKeys(value, inherited) {
-      var isArr = isArray(value), isArg = !isArr && isArguments(value), isBuff = !isArr && !isArg && isBuffer(value), isType = !isArr && !isArg && !isBuff && isTypedArray(value), skipIndexes = isArr || isArg || isBuff || isType, result = skipIndexes ? baseTimes(value.length, String) : [], length = result.length;
-      for (var key in value) {
-        if ((inherited || hasOwnProperty.call(value, key)) && !(skipIndexes && // Safari 9 has enumerable `arguments.length` in strict mode.
-        (key == "length" || // Node.js 0.10 has enumerable non-index properties on buffers.
-        isBuff && (key == "offset" || key == "parent") || // PhantomJS 2 has enumerable non-index properties on typed arrays.
-        isType && (key == "buffer" || key == "byteLength" || key == "byteOffset") || // Skip index properties.
-        isIndex(key, length)))) {
-          result.push(key);
-        }
-      }
-      return result;
-    }
-    module.exports = arrayLikeKeys;
-  }
-});
-
-// lodash/_isPrototype.js
-var require_isPrototype = __commonJS({
-  "lodash/_isPrototype.js"(exports, module) {
-    var objectProto = Object.prototype;
-    function isPrototype(value) {
-      var Ctor = value && value.constructor, proto = typeof Ctor == "function" && Ctor.prototype || objectProto;
-      return value === proto;
-    }
-    module.exports = isPrototype;
   }
 });
 
@@ -763,64 +401,6 @@ var require_overArg = __commonJS({
       };
     }
     module.exports = overArg;
-  }
-});
-
-// lodash/_nativeKeys.js
-var require_nativeKeys = __commonJS({
-  "lodash/_nativeKeys.js"(exports, module) {
-    var overArg = require_overArg();
-    var nativeKeys = overArg(Object.keys, Object);
-    module.exports = nativeKeys;
-  }
-});
-
-// lodash/_baseKeys.js
-var require_baseKeys = __commonJS({
-  "lodash/_baseKeys.js"(exports, module) {
-    var isPrototype = require_isPrototype();
-    var nativeKeys = require_nativeKeys();
-    var objectProto = Object.prototype;
-    var hasOwnProperty = objectProto.hasOwnProperty;
-    function baseKeys(object) {
-      if (!isPrototype(object)) {
-        return nativeKeys(object);
-      }
-      var result = [];
-      for (var key in Object(object)) {
-        if (hasOwnProperty.call(object, key) && key != "constructor") {
-          result.push(key);
-        }
-      }
-      return result;
-    }
-    module.exports = baseKeys;
-  }
-});
-
-// lodash/keys.js
-var require_keys = __commonJS({
-  "lodash/keys.js"(exports, module) {
-    var arrayLikeKeys = require_arrayLikeKeys();
-    var baseKeys = require_baseKeys();
-    var isArrayLike = require_isArrayLike();
-    function keys(object) {
-      return isArrayLike(object) ? arrayLikeKeys(object) : baseKeys(object);
-    }
-    module.exports = keys;
-  }
-});
-
-// lodash/assignWith.js
-var require_assignWith = __commonJS({
-  "lodash/assignWith.js"(exports, module) {
-    var copyObject = require_copyObject();
-    var createAssigner = require_createAssigner();
-    var keys = require_keys();
-    var assignWith = createAssigner(function(object, source, srcIndex, customizer) {
-      copyObject(source, keys(source), object, customizer);
-    });
-    module.exports = assignWith;
   }
 });
 
@@ -896,30 +476,13 @@ var require_attempt = __commonJS({
   }
 });
 
-// lodash/_arrayMap.js
-var require_arrayMap = __commonJS({
-  "lodash/_arrayMap.js"(exports, module) {
-    function arrayMap(array, iteratee) {
-      var index = -1, length = array == null ? 0 : array.length, result = Array(length);
-      while (++index < length) {
-        result[index] = iteratee(array[index], index, array);
-      }
-      return result;
+// lodash/eq.js
+var require_eq = __commonJS({
+  "lodash/eq.js"(exports, module) {
+    function eq(value, other) {
+      return value === other || value !== value && other !== other;
     }
-    module.exports = arrayMap;
-  }
-});
-
-// lodash/_baseValues.js
-var require_baseValues = __commonJS({
-  "lodash/_baseValues.js"(exports, module) {
-    var arrayMap = require_arrayMap();
-    function baseValues(object, props) {
-      return arrayMap(props, function(key) {
-        return object[key];
-      });
-    }
-    module.exports = baseValues;
+    module.exports = eq;
   }
 });
 
@@ -957,6 +520,64 @@ var require_escapeStringChar = __commonJS({
   }
 });
 
+// lodash/isLength.js
+var require_isLength = __commonJS({
+  "lodash/isLength.js"(exports, module) {
+    var MAX_SAFE_INTEGER = 9007199254740991;
+    function isLength(value) {
+      return typeof value == "number" && value > -1 && value % 1 == 0 && value <= MAX_SAFE_INTEGER;
+    }
+    module.exports = isLength;
+  }
+});
+
+// lodash/isArrayLike.js
+var require_isArrayLike = __commonJS({
+  "lodash/isArrayLike.js"(exports, module) {
+    var isFunction = require_isFunction();
+    var isLength = require_isLength();
+    function isArrayLike(value) {
+      return value != null && isLength(value.length) && !isFunction(value);
+    }
+    module.exports = isArrayLike;
+  }
+});
+
+// lodash/_isIndex.js
+var require_isIndex = __commonJS({
+  "lodash/_isIndex.js"(exports, module) {
+    var MAX_SAFE_INTEGER = 9007199254740991;
+    var reIsUint = /^(?:0|[1-9]\d*)$/;
+    function isIndex(value, length) {
+      var type = typeof value;
+      length = length == null ? MAX_SAFE_INTEGER : length;
+      return !!length && (type == "number" || type != "symbol" && reIsUint.test(value)) && (value > -1 && value % 1 == 0 && value < length);
+    }
+    module.exports = isIndex;
+  }
+});
+
+// lodash/_isIterateeCall.js
+var require_isIterateeCall = __commonJS({
+  "lodash/_isIterateeCall.js"(exports, module) {
+    var eq = require_eq();
+    var isArrayLike = require_isArrayLike();
+    var isIndex = require_isIndex();
+    var isObject = require_isObject();
+    function isIterateeCall(value, index, object) {
+      if (!isObject(object)) {
+        return false;
+      }
+      var type = typeof index;
+      if (type == "number" ? isArrayLike(object) && isIndex(index, object.length) : type == "string" && index in object) {
+        return eq(object[index], value);
+      }
+      return false;
+    }
+    module.exports = isIterateeCall;
+  }
+});
+
 // lodash/_reInterpolate.js
 var require_reInterpolate = __commonJS({
   "lodash/_reInterpolate.js"(exports, module) {
@@ -990,6 +611,28 @@ var require_escapeHtmlChar = __commonJS({
     };
     var escapeHtmlChar = basePropertyOf(htmlEscapes);
     module.exports = escapeHtmlChar;
+  }
+});
+
+// lodash/_arrayMap.js
+var require_arrayMap = __commonJS({
+  "lodash/_arrayMap.js"(exports, module) {
+    function arrayMap(array, iteratee) {
+      var index = -1, length = array == null ? 0 : array.length, result = Array(length);
+      while (++index < length) {
+        result[index] = iteratee(array[index], index, array);
+      }
+      return result;
+    }
+    module.exports = arrayMap;
+  }
+});
+
+// lodash/isArray.js
+var require_isArray = __commonJS({
+  "lodash/isArray.js"(exports, module) {
+    var isArray = Array.isArray;
+    module.exports = isArray;
   }
 });
 
@@ -1135,14 +778,11 @@ var require_templateSettings = __commonJS({
 var require_template = __commonJS({
   "lodash/template.js"(exports, module) {
     var arrayEach = require_arrayEach();
-    var assignWith = require_assignWith();
     var attempt = require_attempt();
-    var baseValues = require_baseValues();
     var customDefaultsAssignIn = require_customDefaultsAssignIn();
     var escapeStringChar = require_escapeStringChar();
     var isError = require_isError();
     var isIterateeCall = require_isIterateeCall();
-    var keys = require_keys();
     var reInterpolate = require_reInterpolate();
     var templateSettings = require_templateSettings();
     var toString = require_toString();
@@ -1154,8 +794,6 @@ var require_template = __commonJS({
     var reEsTemplate = /\$\{([^\\}]*(?:\\.[^\\}]*)*)\}/g;
     var reNoMatch = /($^)/;
     var reUnescapedString = /['\n\r\u2028\u2029\\]/g;
-    var objectProto = Object.prototype;
-    var hasOwnProperty = objectProto.hasOwnProperty;
     function template(string, options, guard) {
       var settings = templateSettings.imports._.templateSettings || templateSettings;
       if (guard && isIterateeCall(string, options, guard)) {
@@ -1174,7 +812,6 @@ var require_template = __commonJS({
         (options.escape || reNoMatch).source + "|" + interpolate.source + "|" + (interpolate === reInterpolate ? reEsTemplate : reNoMatch).source + "|" + (options.evaluate || reNoMatch).source + "|$",
         "g"
       );
-      var sourceURL = hasOwnProperty.call(options, "sourceURL") ? "//# sourceURL=" + (options.sourceURL + "").replace(/\s/g, " ") + "\n" : "";
       string.replace(reDelimiters, function(match, escapeValue, interpolateValue, esTemplateValue, evaluateValue, offset) {
         interpolateValue || (interpolateValue = esTemplateValue);
         source += string.slice(index, offset).replace(reUnescapedString, escapeStringChar);
@@ -1196,7 +833,7 @@ var require_template = __commonJS({
       source = (isEvaluating ? source.replace(reEmptyStringLeading, "") : source).replace(reEmptyStringMiddle, "$1").replace(reEmptyStringTrailing, "$1;");
       source = "function(d) {\nvar __t, __p = ''" + (isEscaping ? ", __e = _.escape" : "") + ";\n" + source + "return __p\n}";
       var result = attempt(function() {
-        return Function(importsKeys, sourceURL + "return " + source).apply(void 0, importsValues);
+        return Function(importsKeys, "return " + source).apply(void 0, importsValues);
       });
       result.source = source;
       if (isError(result)) {
