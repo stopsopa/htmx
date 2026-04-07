@@ -1,6 +1,15 @@
 // import htmx from "/node_modules/htmx.org/dist/htmx.esm.js";
 import radio from "radio";
 
+{
+  document.addEventListener("mouseover", (e) => {
+    if (e.target.id === "hover") {
+      // trigger form submit
+      document.querySelector("form").dispatchEvent(new Event("submit"));
+    }
+  });
+}
+
 document.querySelector("form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const url = e.target.getAttribute("action");

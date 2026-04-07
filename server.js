@@ -91,8 +91,7 @@ app.get("/lorem", (req, res) => {
 });
 
 /**
- * http://0.0.0.0:5678/examples/012-form/?template=examples/012-form/form.html
- * http://0.0.0.0:5678/examples/012-form/?template=
+ * http://0.0.0.0:5678/examples/012-form/
  */
 const scripts = ["form_regular.js", "form_morphdom.js"];
 app.all("/examples/012-form/", async (req, res) => {

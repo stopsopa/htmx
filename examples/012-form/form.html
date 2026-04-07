@@ -1,25 +1,26 @@
-<div class="floating-label" <% if (d.errors?.properties?.firstname?.error) { %>data-error="true"<% } %>
-    >
-    <input type="text" id="firstname" name="firstname" placeholder="&nbsp;" value="<%- d.form.firstname ?? '' %>" />
-    <label for="firstname">Firstname *</label>
-    <% if (d.errors?.properties?.firstname?.error) { %>
-      <div class="error">
-        <%= d.errors.properties.firstname.error %>
-      </div>
-      <% } %>
+<div>
+  <div class="floating-label" <% if (d.errors?.properties?.firstname?.error) { %>data-error="true"<% } %>
+      >
+      <input type="text" id="firstname" name="firstname" placeholder="&nbsp;" value="<%- d.form.firstname ?? '' %>" />
+      <label for="firstname">Firstname *</label>
+      <% if (d.errors?.properties?.firstname?.error) { %>
+        <div class="error">
+          <%= d.errors.properties.firstname.error %>
+        </div>
+        <% } %>
+  </div>
 
+  <div class="floating-label" <% if (d.errors?.properties?.surname?.error) { %>data-error="true"<% } %>
+      >
+      <input type="text" id="surname" name="surname" placeholder="&nbsp;" value="<%- d.form.surname ?? '' %>" />
+      <label for="surname">Surname *</label>
+      <% if (d.errors?.properties?.surname?.error) { %>
+        <div class="error">
+          <%= d.errors.properties.surname.error %>
+        </div>
+        <% } %>
+  </div>
+  <button type="submit">Submit</button>
+  <span id="hover" class="border">Hover to submit</span>
+  <pre><%= JSON.stringify(d, null, 2) %></pre>
 </div>
-
-
-<div class="floating-label" <% if (d.errors?.properties?.surname?.error) { %>data-error="true"<% } %>
-    >
-    <input type="text" id="surname" name="surname" placeholder="&nbsp;" value="<%- d.form.surname ?? '' %>" />
-    <label for="surname">Surname *</label>
-    <% if (d.errors?.properties?.surname?.error) { %>
-      <div class="error">
-        <%= d.errors.properties.surname.error %>
-      </div>
-      <% } %>
-</div>
-<button type="submit">Submit</button>
-<pre><%= JSON.stringify(d, null, 2) %></pre>

@@ -2,13 +2,30 @@
 import radio from "radio";
 import morphdom from "morphdom";
 
+{
+  const github = document.getElementById("github");
+  github.href = "https://github.com/patrick-steele-idem/morphdom";
+  github.textContent = "patrick-steele-idem/morphdom";
+}
+
+{
+  document.addEventListener("mouseover", (e) => {
+    if (e.target.id === "hover") {
+      // trigger form submit
+      document.querySelector("form").dispatchEvent(new Event("submit"));
+    }
+  });
+}
+
 document.querySelector("form").addEventListener("submit", async (e) => {
   e.preventDefault();
-  const url = e.target.getAttribute("action");
 
-  const formData = new FormData(e.target);
+  const formElement = e.target;
+  console.log("formElement: ", formElement);
+  const url = formElement.getAttribute("action");
+
+  const formData = new FormData(formElement);
   const data = Object.fromEntries(formData.entries());
-  console.log("form data: ", data);
 
   try {
     const res = await fetch(url, {
@@ -22,11 +39,7 @@ document.querySelector("form").addEventListener("submit", async (e) => {
 
     const html = await res.text();
 
-    console.log("html: ", html);
-
-    const tmp = document.createElement("div");
-    tmp.innerHTML = html;
-    morphdom(e.target, tmp, { childrenOnly: true });
+    morphdom(formElement.children[0], html);
   } catch (e) {
     console.log("catch: ", e);
   }
