@@ -94,7 +94,7 @@ app.get("/lorem", (req, res) => {
  * http://0.0.0.0:5678/examples/012-form/?template=examples/012-form/form.html
  * http://0.0.0.0:5678/examples/012-form/?template=
  */
-const scripts = ["regular.js"];
+const scripts = ["form_regular.js"];
 app.all("/examples/012-form/", async (req, res) => {
   const script = req.query.script;
 
