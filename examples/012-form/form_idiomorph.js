@@ -21,10 +21,11 @@ document.querySelector("form").addEventListener("submit", async (e) => {
   e.preventDefault();
 
   const formElement = e.target;
-  console.log("formElement: ", formElement);
+
   const url = formElement.getAttribute("action");
 
   const formData = new FormData(formElement);
+  
   const data = Object.fromEntries(formData.entries());
 
   try {

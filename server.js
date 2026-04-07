@@ -93,7 +93,7 @@ app.get("/lorem", (req, res) => {
 /**
  * http://0.0.0.0:5678/examples/012-form/
  */
-const scripts = ["form_regular.js", "form_morphdom.js", "form_idiomorph.js"];
+const scripts = ["form_regular.js", "form_morphdom.js", "form_idiomorph.js", "form_alpinejs_alpine.js"];
 app.all("/examples/012-form/", async (req, res) => {
   const script = req.query.script;
 

@@ -6,6 +6,7 @@
       "htmx-ext-preload": "/node_modules/htmx-ext-preload/dist/preload.esm.js",
       morphdom: "/node_modules/morphdom/dist/morphdom-esm.js",
       idiomorph: "/node_modules/idiomorph/dist/idiomorph.esm.js",
+      morph: "/js/morph.js",
     },
   };
   const script = document.createElement("script");
