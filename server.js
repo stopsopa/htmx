@@ -91,20 +91,20 @@ app.get("/lorem", (req, res) => {
 });
 
 /**
- * http://0.0.0.0:5678/examples/012-form/?template=examples/012-form/regular_form.html
+ * http://0.0.0.0:5678/examples/012-form/?template=examples/012-form/form.html
  * http://0.0.0.0:5678/examples/012-form/?template=
  */
-const list = ["examples/012-form/regular_form.html"];
+const scripts = ["regular.js"];
 app.all("/examples/012-form/", async (req, res) => {
-  const temp = req.query.template;
+  const script = req.query.script;
 
-  if (!list.includes(temp)) {
+  if (!scripts.includes(script)) {
     res.status(400);
 
     return res.send(`
-      <a href="?template=${list[0]}">${list[0]}</a>
+      <a href="?script=${scripts[0]}">${scripts[0]}</a>
       <br/>
-      <a href="?template=${list[1]}">${list[1]}</a>
+      <a href="?script=${scripts[1]}">${scripts[1]}</a>
 `)
   }
 
@@ -126,7 +126,7 @@ app.all("/examples/012-form/", async (req, res) => {
     errors = simplifyErrors(result.error);
   }
 
-  const body = await render("examples/012-form/regular_form.html", { form, errors });
+  const body = await render("examples/012-form/form.html", { form, errors });
 
   if (isFetch) {
     if (!result.success) {
@@ -138,6 +138,7 @@ app.all("/examples/012-form/", async (req, res) => {
 
   const final = await render("examples/012-form/index.html", {
     body,
+    script,
   });
 
   res.send(final);
