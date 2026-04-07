@@ -1,99 +1,106 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link id="favicon" rel="icon" href="" />
-    <title>Document</title>
-    <script>
-      const f = document.getElementById("favicon");
-      setInterval(() => {
-        const t = (Date.now() % 2000) / 2000;
-        const p = t < 0.5 ? t * 100 : (1 - t) * 100;
-        f.href = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='${p}' width='50' height='100' fill='red'/%3E%3Crect x='${50 - p}' width='50' height='100' fill='green'/%3E%3C/svg%3E`;
-      }, 50);
-    </script>
-    <!-- htmx -->
-    <!-- <script
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link id="favicon" rel="icon" href="" />
+  <title>Document</title>
+  <script>
+    const f = document.getElementById("favicon");
+    setInterval(() => {
+      const t = (Date.now() % 2000) / 2000;
+      const p = t < 0.5 ? t * 100 : (1 - t) * 100;
+      f.href = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='${p}' width='50' height='100' fill='red'/%3E%3Crect x='${50 - p}' width='50' height='100' fill='green'/%3E%3C/svg%3E`;
+    }, 50);
+  </script>
+  <!-- htmx -->
+  <!-- <script
       type="module"
       src="/node_modules/htmx.org/dist/htmx.esm.js"
     ></script> -->
-    <meta name="htmx-config" content='{"historyCacheSize": 0, "globalViewTransitions": true}' />
-    <!-- <meta name="htmx-config" content='{"disableInheritance":true}' /> -->
-    <!-- htmx -->
-    <script src="/js/loader.js" defer></script>
-    <script src="/js/import-map.js"></script>
-    <link rel="stylesheet" href="/examples/style.css" />
-    <link
-      rel="stylesheet"
-      href="https://stopsopa.github.io/pages/html/float-label-pattern/floating-label-pattern.css"
-    />
+  <meta name="htmx-config" content='{"historyCacheSize": 0, "globalViewTransitions": true}' />
+  <!-- <meta name="htmx-config" content='{"disableInheritance":true}' /> -->
+  <!-- htmx -->
+  <script src="/js/loader.js" defer></script>
+  <script src="/js/import-map.js"></script>
+  <link rel="stylesheet" href="/examples/style.css" />
+  <link rel="stylesheet" href="https://stopsopa.github.io/pages/html/float-label-pattern/floating-label-pattern.css" />
 
-    <link rel="preconnect" href="https://rsms.me/" />
-    <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
-    <style>
-      .g-inter {
-        font-family: Inter, sans-serif;
+  <link rel="preconnect" href="https://rsms.me/" />
+  <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
+  <style>
+    .g-inter {
+      font-family: Inter, sans-serif;
+      font-feature-settings:
+        "liga" 1,
+        "calt" 1,
+        /* fix for Chrome */
+        "zero",
+        "ss01";
+    }
+
+    :root {
+      font-family: "Inter", sans-serif;
+    }
+
+    @supports (font-variation-settings: normal) {
+      :root {
+        font-family: "Inter var", sans-serif;
         font-feature-settings:
           "liga" 1,
           "calt" 1,
-          /* fix for Chrome */ "zero",
+          /* fix for Chrome */
+          "zero",
           "ss01";
       }
+    }
 
-      :root {
-        font-family: "Inter", sans-serif;
+    form {
+      width: 500px;
+    }
+  </style>
+</head>
+
+<body>
+  <h2>Template</h2>
+
+  <form action="/examples/012-form/?template=examples/012-form/regular_form.html">
+    <%= d.body || 'default body' %>
+  </form>
+  <script type="module">
+    import htmx from "/node_modules/htmx.org/dist/htmx.esm.js";
+    import radio from "radio";
+    import morphdom from "morphdom";
+
+    document.querySelector("form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const url = e.target.getAttribute("action");
+
+      const formData = new FormData(e.target);
+      const data = Object.fromEntries(formData.entries());
+      console.log("form data: ", data);
+
+      try {
+        const res = await fetch(url, {
+          headers: {
+            "X-fetch": "true",
+            "Content-Type": "application/json; charset=utf-8",
+          },
+          body: JSON.stringify(data),
+          method: "POST",
+        });
+
+        const html = await res.text();
+
+        console.log("html: ", html);
+
+        e.target.innerHTML = html;
+      } catch (e) {
+        console.log("catch: ", e);
       }
-      @supports (font-variation-settings: normal) {
-        :root {
-          font-family: "Inter var", sans-serif;
-          font-feature-settings:
-            "liga" 1,
-            "calt" 1,
-            /* fix for Chrome */ "zero",
-            "ss01";
-        }
-      }
-      form {
-        width: 500px;
-      }
-    </style>
-  </head>
+    });
+  </script>
+</body>
 
-  <body>
-    <h2>Template</h2>
-
-    <form><%= d.body || 'default body' %></form>
-    <script type="module">
-      import htmx from "/node_modules/htmx.org/dist/htmx.esm.js";
-      import radio from "radio";
-      import morphdom from "morphdom";
-
-      document.querySelector("form").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const formData = new FormData(e.target);
-        const data = Object.fromEntries(formData.entries());
-        console.log("form data: ", data);
-
-        try {
-          const res = await fetch("/examples/012-form/", {
-            headers: {
-              "X-fetch": "true",
-              "Content-Type": "application/json; charset=utf-8",
-            },
-            body: JSON.stringify(data),
-            method: "POST",
-          });
-
-          const html = await res.text();
-
-          console.log("html: ", html);
-
-          e.target.innerHTML = html;
-        } catch (e) {
-          console.log("catch: ", e);
-        }
-      });
-    </script>
-  </body>
 </html>

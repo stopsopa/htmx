@@ -90,7 +90,24 @@ app.get("/lorem", (req, res) => {
   send();
 });
 
+/**
+ * http://0.0.0.0:5678/examples/012-form/?template=examples/012-form/regular_form.html
+ * http://0.0.0.0:5678/examples/012-form/?template=
+ */
+const list = ["examples/012-form/regular_form.html"];
 app.all("/examples/012-form/", async (req, res) => {
+  const temp = req.query.template;
+
+  if (!list.includes(temp)) {
+    res.status(400);
+
+    return res.send(`
+      <a href="?template=${list[0]}">${list[0]}</a>
+      <br/>
+      <a href="?template=${list[1]}">${list[1]}</a>
+`)
+  }
+
   const isFetch = Boolean(req.headers["x-fetch"]);
 
   const form = req.body || {};
@@ -109,7 +126,7 @@ app.all("/examples/012-form/", async (req, res) => {
     errors = simplifyErrors(result.error);
   }
 
-  const body = await render("examples/012-form/form_content.html", { form, errors });
+  const body = await render("examples/012-form/regular_form.html", { form, errors });
 
   if (isFetch) {
     if (!result.success) {
