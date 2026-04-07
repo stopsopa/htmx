@@ -1,25 +1,25 @@
-<div class="floating-label" <% if (errors?.properties?.firstname?.error) { %>data-error="true"<% } %>
+<div class="floating-label" <% if (d.errors?.properties?.firstname?.error) { %>data-error="true"<% } %>
     >
-    <input type="text" id="firstname" name="firstname" placeholder="&nbsp;" value="<%- form.firstname ?? '' %>" />
+    <input type="text" id="firstname" name="firstname" placeholder="&nbsp;" value="<%- d.form.firstname ?? '' %>" />
     <label for="firstname">Firstname *</label>
-    <% if (errors?.properties?.firstname?.error) { %>
+    <% if (d.errors?.properties?.firstname?.error) { %>
       <div class="error">
-        <%= errors.properties.firstname.error %>
+        <%= d.errors.properties.firstname.error %>
       </div>
       <% } %>
 
-
-
 </div>
-<div class="floating-label" <% if (errors?.properties?.surname?.error) { %>data-error="true"<% } %>
+
+
+<div class="floating-label" <% if (d.errors?.properties?.surname?.error) { %>data-error="true"<% } %>
     >
-    <input type="text" id="surname" name="surname" placeholder="&nbsp;" value="<%- form.surname ?? '' %>" />
+    <input type="text" id="surname" name="surname" placeholder="&nbsp;" value="<%- d.form.surname ?? '' %>" />
     <label for="surname">Surname *</label>
-    <% if (errors?.properties?.surname?.error) { %>
+    <% if (d.errors?.properties?.surname?.error) { %>
       <div class="error">
-        <%= errors.properties.surname.error %>
+        <%= d.errors.properties.surname.error %>
       </div>
       <% } %>
 </div>
 <button type="submit">Submit</button>
-<pre><%= JSON.stringify({form, errors}, null, 2) %></pre>
+<pre><%= JSON.stringify(d, null, 2) %></pre>

@@ -21,14 +21,6 @@ enableCache(false);
 // https://stackoverflow.com/a/23613092
 import serveIndex from "serve-index";
 
-const log = (function () {
-  try {
-    return console.log;
-  } catch (e) {
-    return function () {};
-  }
-})();
-
 const host = process.env.HOST || "0.0.0.0";
 const port = process.env.PORT || 8080;
 const web = path.resolve(__dirname, ".");

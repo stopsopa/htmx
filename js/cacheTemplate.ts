@@ -23,6 +23,7 @@ const options: TemplateOptions = {
   interpolate: /<%=([\s\S]+?)%>/g,
   escape: /<%-([\s\S]+?)%>/g,
   evaluate: /<%([\s\S]+?)%>/g,
+  variable: "d",
 };
 
 const th = (msg: string) => new Error(`cacheTemplate error: ${msg}`);
