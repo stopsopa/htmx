@@ -1,5 +1,5 @@
 // import htmx from "/node_modules/htmx.org/dist/htmx.esm.js";
-import radio from "radio";
+// import radio from "radio";
 import morphdom from "morphdom";
 
 {
@@ -10,8 +10,8 @@ import morphdom from "morphdom";
 
 {
   document.addEventListener("mouseover", (e) => {
-    if (e.target.id === "hover") {
-      // trigger form submit
+    const target = e.target.closest("#hover");
+    if (target && !target.contains(e.relatedTarget)) {
       document.querySelector("form").dispatchEvent(new Event("submit"));
     }
   });

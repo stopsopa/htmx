@@ -93,18 +93,14 @@ app.get("/lorem", (req, res) => {
 /**
  * http://0.0.0.0:5678/examples/012-form/
  */
-const scripts = ["form_regular.js", "form_morphdom.js"];
+const scripts = ["form_regular.js", "form_morphdom.js", "form_idiomorph.js"];
 app.all("/examples/012-form/", async (req, res) => {
   const script = req.query.script;
 
   if (!scripts.includes(script)) {
     res.status(400);
 
-    return res.send(`
-      <a href="?script=${scripts[0]}">${scripts[0]}</a>
-      <br/>
-      <a href="?script=${scripts[1]}">${scripts[1]}</a>
-`);
+    return res.send(scripts.map((s) => `<a href="?script=${s}">${s}</a>`).join("<br />"));
   }
 
   const isFetch = Boolean(req.headers["x-fetch"]);
