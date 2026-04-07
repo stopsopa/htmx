@@ -105,7 +105,7 @@ app.all("/examples/012-form/", async (req, res) => {
       <a href="?script=${scripts[0]}">${scripts[0]}</a>
       <br/>
       <a href="?script=${scripts[1]}">${scripts[1]}</a>
-`)
+`);
   }
 
   const isFetch = Boolean(req.headers["x-fetch"]);
@@ -139,6 +139,7 @@ app.all("/examples/012-form/", async (req, res) => {
   const final = await render("examples/012-form/index.html", {
     body,
     script,
+    req,
   });
 
   res.send(final);

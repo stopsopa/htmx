@@ -24,7 +24,9 @@ document.querySelector("form").addEventListener("submit", async (e) => {
 
     console.log("html: ", html);
 
-    e.target.innerHTML = html;
+    const tmp = document.createElement("div");
+    tmp.innerHTML = html;
+    morphdom(e.target, tmp, { childrenOnly: true });
   } catch (e) {
     console.log("catch: ", e);
   }
