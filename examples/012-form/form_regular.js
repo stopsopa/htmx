@@ -1,6 +1,5 @@
-import htmx from "/node_modules/htmx.org/dist/htmx.esm.js";
+// import htmx from "/node_modules/htmx.org/dist/htmx.esm.js";
 import radio from "radio";
-import morphdom from "morphdom";
 
 document.querySelector("form").addEventListener("submit", async (e) => {
   e.preventDefault();
