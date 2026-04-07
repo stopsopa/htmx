@@ -69,6 +69,9 @@ function render(template, data) {
   });
 }
 
+/**
+ * NOTE: it is generally recommended to add {variable: "some_name"} to the options object
+ * More about it: https://github.com/stopsopa/template-engines-benchmark/blob/main/benchmark/README.md
  */
 export default async function cacheTemplate(tmp: string): Promise<TemplateExecutor>;
 export default async function cacheTemplate(tmp: string, data: object): Promise<string>;
