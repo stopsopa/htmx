@@ -17,7 +17,7 @@
 </form>
 
 <label for="dropdown">With remove button</label>
-<select id="dropdown" multiple></select>
+<select id="dropdown" ></select>
 <hr />
 <button id="add">Load</button>
 
@@ -44,7 +44,7 @@
 
   const textPresetVal = new Choices(dropdown, {
     allowHTML: true,
-    removeItemButton: true,
+    removeItemButton: true, // works for multiple and single
     choices: [
       { value: "One", label: "Label One", selected: true },
       { value: "Two", label: "Label Two", disabled: true },
