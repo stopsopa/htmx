@@ -16,16 +16,43 @@
   </div>
 </form>
 
-<label for="dropdown"> Email addresses only </label>
-<input class="form-control" id="dropdown" type="text" placeholder="This is a placeholder" />
+<label for="dropdown"> Disabled field example </label>
+<input class="form-control" id="dropdown" type="text" value="some,initial,values" placeholder="This is a placeholder" />
+
+<div style="margin: 20px 0">
+  <label style="display: flex; align-items: center; gap: 8px; cursor: pointer">
+    <input type="checkbox" id="toggle-disabled" checked />
+    <strong>Disable component</strong>
+  </label>
+</div>
 <hr />
 
 <script type="module">
   import Choices from "choices.js";
 
+  const toggleEl = document.getElementById("toggle-disabled");
+
+  function toggleHelper(element, event, onLoad = true) {
+    function hc() {
+      event(element.checked);
+    }
+    element.addEventListener("change", hc);
+    if (onLoad) {
+      hc();
+    }
+  }
+
   const textDisabled = new Choices("#dropdown", {
     allowHTML: true,
     addItems: false,
     removeItems: false,
-  }).disable();
+  });
+
+  toggleHelper(toggleEl, (disabled) => {
+    if (disabled) {
+      textDisabled.disable();
+    } else {
+      textDisabled.enable();
+    }
+  });
 </script>
