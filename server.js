@@ -33,6 +33,60 @@ const app = express();
 app.use(express.urlencoded({ extended: false }));
 app.use(express.json());
 
+/**
+ * WARNING: This method is not safe because it forwards get and post without validation to template
+ */
+app.get(/^(.*)$/, async (req, res, next) => {
+  let reqPath = req.path;
+  if (reqPath.endsWith("/")) {
+    reqPath += "index.html";
+  }
+
+  if (reqPath.endsWith(".html")) {
+    const filePath = path.join(web, reqPath);
+
+    try {
+      const stat = await fs.promises.stat(filePath);
+      if (!stat.isFile()) {
+        return next();
+      }
+
+      function produceRender(parentFile, permaData = {}) {
+        return function (file, data) {
+          const filePath = path.resolve(path.dirname(parentFile), file);
+
+          const content = fs.readFileSync(filePath, "utf8");
+
+          return template(content, { variable: "d" })({
+            req,
+            res,
+            ...permaData,
+            ...data,
+            render: produceRender(filePath, permaData),
+          });
+        };
+      }
+
+      const render = produceRender(filePath, {
+        ...req.query,
+        ...req.body,
+      });
+
+      const rendered = render(filePath);
+
+      return res.send(rendered);
+    } catch (e) {
+      if (e.code === "ENOENT") {
+        return next();
+      }
+      console.error(`Error rendering ${filePath}:`, e);
+      return res.status(500).send(`Template Error: ${e.message}`);
+    }
+  }
+
+  next();
+});
+
 const loremTemplate = template(readFile(path.resolve(templates, "lorem.html")));
 const lorem = readFile(path.resolve(templates, "lorem.txt")).split(/\s+/);
 
@@ -142,39 +196,6 @@ app.all("/examples/012-form/", async (req, res) => {
 
 // Note: eta-examples-router is disabled as we are purely using lodash.template now.
 // app.use("/eta-examples", etaExamplesRouter(eta));
-
-app.use(async (req, res, next) => {
-  if (req.method !== "GET" && req.method !== "HEAD") {
-    return next();
-  }
-
-  let reqPath = req.path;
-  if (reqPath.endsWith("/")) {
-    reqPath += "index.html";
-  }
-
-  if (reqPath.endsWith(".html")) {
-    const filePath = path.join(web, reqPath);
-    try {
-      const stat = await fs.promises.stat(filePath);
-      if (!stat.isFile()) {
-        return next();
-      }
-      const fileContent = await fs.promises.readFile(filePath, "utf8");
-
-      const rendered = template(fileContent, { variable: "it" })({ req, res });
-      return res.send(rendered);
-    } catch (e) {
-      if (e.code === "ENOENT") {
-        return next();
-      }
-      console.error(`Error rendering ${filePath}:`, e);
-      return res.status(500).send(`Template Error: ${e.message}`);
-    }
-  }
-
-  next();
-});
 
 app.use(
   express.static(web, {
