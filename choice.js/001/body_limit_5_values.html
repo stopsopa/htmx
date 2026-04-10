@@ -16,12 +16,12 @@
   </div>
 </form>
 
-<label for="choices-text-remove-button">
+<label for="dropdown">
   Limited to <span id="main-limit-display">5</span> values with remove button
 </label>
 <input
   class="form-control"
-  id="choices-text-remove-button"
+  id="dropdown"
   type="text"
   value="preset-1,preset-2"
   placeholder="Enter something"
@@ -54,7 +54,7 @@
     }
   }
 
-  const textRemove = new Choices(document.getElementById("choices-text-remove-button"), {
+  const textRemove = new Choices(document.getElementById("dropdown"), {
     allowHTML: true,
     delimiter: ",",
     editItems: true,
