@@ -16,13 +16,24 @@
   </div>
 </form>
 
-<label for="dropdown">With remove button</label>
+<label for="cities">Cities</label>
+<select class="form-control" name="cities" id="cities">
+  <option value="">Choose a city</option>
+  <option value="Leeds">Leeds</option>
+  <option value="Manchester">Manchester</option>
+  <option value="London">London</option>
+  <option value="Sheffield">Sheffield</option>
+  <option value="Newcastle">Newcastle</option>
+</select>
 
-<select class="form-control" name="dropdown" id="dropdown">
-  <option value="React">React</option>
-  <option value="Angular">Angular</option>
-  <option value="Ember">Ember</option>
-  <option value="Vue">Vue</option>
+<label for="tube-stations">Tube stations</label>
+<select class="form-control" name="tube-stations" id="tube-stations">
+  <option value="">Choose a tube station</option>
+  <option value="Moorgate">Moorgate</option>
+  <option value="St Pauls">St Pauls</option>
+  <option value="Old Street">Old Street</option>
+  <option value="Liverpool Street">Liverpool Street</option>
+  <option value="Kings Cross St. Pancras">Kings Cross St. Pancras</option>
 </select>
 
 <div style="margin: 20px 0">
@@ -35,68 +46,44 @@
 
 <hr />
 <alert-box>
-  This one shows how we can use a template to style our elements,
+  Two dropdowns working together
   <br />
-  when on the list and when selected
+  'Tube stations' will only be enabled if the value of 'Cities' is 'London'
 </alert-box>
 
 <script type="module">
   import Choices from "choices.js";
 
-  const dropdown = document.getElementById("dropdown");
   const display = document.getElementById("values-display");
 
-  const textPresetVal = new Choices(dropdown, {
-    allowHTML: true,
-    position: "bottom",
-    callbackOnCreateTemplates: function (strToEl, escapeForTemplate) {
-      var classNames = this.config.classNames;
-      var itemSelectText = this.config.itemSelectText;
-      var allowHTML = this.config.allowHTML;
-      return {
-        item: function ({ classNames }, data) {
-          return strToEl(`
-            <div
-              class="${classNames.item} ${data.highlighted ? classNames.highlightedState : classNames.itemSelectable}"
-              data-item
-              role="option"
-              data-id="${data.id}"
-              data-value="${escapeForTemplate(allowHTML, data.value)}"
-              ${data.active ? 'aria-selected="true"' : ""}
-              ${data.disabled ? 'aria-disabled="true"' : ""}
-            >
-              <span style="margin-right:10px;">🎉</span> ${escapeForTemplate(allowHTML, data.label)}
-            </div>
-          `);
-        },
-        choice: function ({ classNames }, data) {
-          return strToEl(`
-            <div
-              class="${classNames.item} ${classNames.itemChoice} ${data.disabled ? classNames.itemDisabled : classNames.itemSelectable}"
-              data-select-text="${itemSelectText}"
-              data-choice
-              ${data.disabled ? 'data-choice-disabled aria-disabled="true"' : "data-choice-selectable"}
-              data-id="${data.id}"
-              data-value="${escapeForTemplate(allowHTML, data.value)}"
-              ${data.groupId > 0 ? 'role="treeitem"' : 'role="option"'}
-            >
-              <span style="margin-right:10px;">👉🏽</span> ${escapeForTemplate(allowHTML, data.label)}
-            </div>
-          `);
-        },
-      };
-    },
+  var cities = new Choices(document.getElementById("cities"), { allowHTML: true });
+  var tubeStations = new Choices(document.getElementById("tube-stations"), { allowHTML: true }).disable();
+
+  cities.passedElement.element.addEventListener("change", function (e) {
+    if (e.detail.value === "London") {
+      tubeStations.enable();
+    } else {
+      tubeStations.setChoiceByValue("");
+      tubeStations.disable();
+    }
   });
 
   const updateDisplay = () => {
     // Collect all values
-    const values = textPresetVal.getValue(true);
+    const city = cities.getValue(true);
+    const tubeStation = tubeStations.getValue(true);
+
+    const values = {
+      city,
+      tubeStation,
+    };
 
     display.textContent = JSON.stringify(values, null, 2);
   };
 
   // Listen for changes
-  dropdown.addEventListener("change", updateDisplay);
+  cities.passedElement.element.addEventListener("change", updateDisplay);
+  tubeStations.passedElement.element.addEventListener("change", updateDisplay);
 
   // Trigger on start
   updateDisplay();
