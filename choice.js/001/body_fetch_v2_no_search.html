@@ -17,7 +17,12 @@
 </form>
 
 <label for="dropdown">With remove button</label>
-<select id="dropdown" ></select>
+<select id="dropdown"></select>
+<br />
+<label>
+  <input type="checkbox" id="toggle-search" />
+  Search Enabled
+</label>
 <hr />
 <button id="add">Load</button>
 
@@ -34,6 +39,11 @@
   pay attention to element with 'selected: true' in loaded data. The moment list will load it will be selected
   <br />
   Also pay attention to last argument of setChoices(...., replaceItems). when loaded it will only add options
+  <br />
+  use the checkbox below to toggle <strong>searchEnabled</strong> dynamically (requires instance recreation)
+</alert-box>
+<alert-box type="caution">
+  Interesting thing is that to just toggle searchEnabled flag, we have to reload entire component.
 </alert-box>
 
 <script type="module">
@@ -41,19 +51,39 @@
 
   const dropdown = document.getElementById("dropdown");
   const display = document.getElementById("values-display");
+  const toggleSearch = document.getElementById("toggle-search");
 
-  const textPresetVal = new Choices(dropdown, {
-    allowHTML: true,
-    removeItemButton: true, // works for multiple and single
-    choices: [
-      { value: "One", label: "Label One", selected: true },
-      { value: "Two", label: "Label Two", disabled: true },
-      { value: "Three", label: "Label Three" },
-    ],
-  });
-  // }).setChoices(async function () { // can be loaded right after initialisation
+  let textPresetVal;
 
-  let i = 0
+  const initChoices = () => {
+    const searchEnabled = toggleSearch.checked;
+
+    if (textPresetVal) {
+      textPresetVal.destroy();
+    }
+
+    // Note: Since we are not passing 'choices' here on re-init,
+    // Choices.js will use the options already present in the 'dropdown' select element,
+    // which were synced by the previous instance.
+    textPresetVal = new Choices(dropdown, {
+      allowHTML: true,
+      searchEnabled: searchEnabled,
+      removeItemButton: true,
+      // Only provide initial choices if the select is empty and it's the first run
+      choices:
+        dropdown.options.length === 0
+          ? [
+              { value: "One", label: "Label One", selected: true },
+              { value: "Two", label: "Label Two", disabled: true },
+              { value: "Three", label: "Label Three" },
+            ]
+          : [],
+    });
+
+    dropdown.addEventListener("change", updateDisplay);
+  };
+
+  let i = 0;
   document.querySelector("#add").addEventListener("click", () => {
     i += 1;
     console.log("button click");
@@ -61,24 +91,27 @@
       [
         { value: `foo-${i}`, label: `Foo element ${i}`, disabled: true },
         { value: `bar-${i}`, label: `Bar element ${i}` },
-        { value: `baz-${i}`, label: `Baz element ${i}`, selected: true }, // because it has selected: true, it will be selected
+        { value: `baz-${i}`, label: `Baz element ${i}`, selected: true },
       ],
       "value",
       "label",
       false,
     );
+    updateDisplay();
   });
 
   const updateDisplay = () => {
-    // Collect all values
     const values = textPresetVal.getValue(true);
-
+    console.log("triggered", values);
     display.textContent = JSON.stringify(values, null, 2);
   };
 
-  // Listen for changes
-  dropdown.addEventListener("change", updateDisplay);
+  toggleSearch.addEventListener("change", () => {
+    initChoices();
+    updateDisplay();
+  });
 
-  // Trigger on start
+  // Initial load
+  initChoices();
   updateDisplay();
 </script>
