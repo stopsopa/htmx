@@ -39,11 +39,10 @@ app.use(express.json());
 function produceRender(parentFile, permaData = {}) {
   return function (file, data) {
     try {
-
       const filePath = path.resolve(path.dirname(parentFile), file);
-  
+
       const content = fs.readFileSync(filePath, "utf8");
-  
+
       return template(content, {
         variable: "d",
         interpolate: /<%=([\s\S]+?)%>/g, // this somehow stops template from processing `${i}` which is what I want
@@ -59,11 +58,10 @@ function produceRender(parentFile, permaData = {}) {
         ...data,
         render: produceRender(filePath, permaData),
       });
-    }
-    catch (e) {
+    } catch (e) {
       console.error(`_.template() error in produceRender() for ${file}`, e);
 
-      throw new Error(`_.template() error in produceRender() for ${file}`)
+      throw new Error(`_.template() error in produceRender() for ${file}`);
     }
   };
 }
@@ -163,6 +161,13 @@ app.get("/lorem", (req, res) => {
     return setTimeout(send, delay);
   }
   send();
+});
+
+const options = JSON.parse(fs.readFileSync(path.resolve(__dirname, "options.json"), "utf8"));
+app.get("/filtered-options", (req, res) => {
+  const q = (req.query.q || "").toLowerCase();
+  const filtered = options.filter((opt) => opt.toLowerCase().includes(q));
+  res.json(filtered);
 });
 
 /**
