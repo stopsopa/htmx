@@ -34,8 +34,21 @@ app.use(express.urlencoded({ extended: false }));
 app.use(express.json());
 
 /**
- * WARNING: This method is not safe because it forwards get and post without validation to template
+ * http://0.0.0.0:5678/choice.js/001/index.html
  */
+function produceRender(parentFile, permaData = {}) {
+  return function (file, data) {
+    const filePath = path.resolve(path.dirname(parentFile), file);
+
+    const content = fs.readFileSync(filePath, "utf8");
+
+    return template(content, { variable: "d" })({
+      ...permaData,
+      ...data,
+      render: produceRender(filePath, permaData),
+    });
+  };
+}
 app.get(/^(.*)$/, async (req, res, next) => {
   let reqPath = req.path;
   if (reqPath.endsWith("/")) {
@@ -51,23 +64,12 @@ app.get(/^(.*)$/, async (req, res, next) => {
         return next();
       }
 
-      function produceRender(parentFile, permaData = {}) {
-        return function (file, data) {
-          const filePath = path.resolve(path.dirname(parentFile), file);
-
-          const content = fs.readFileSync(filePath, "utf8");
-
-          return template(content, { variable: "d" })({
-            req,
-            res,
-            ...permaData,
-            ...data,
-            render: produceRender(filePath, permaData),
-          });
-        };
-      }
-
+      /**
+       * WARNING: This method is not safe because it forwards get and post without validation to template
+       */
       const render = produceRender(filePath, {
+        req,
+        res,
         ...req.query,
         ...req.body,
       });
