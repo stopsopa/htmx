@@ -45,7 +45,8 @@
   type 'foo' or 'fantastic' to see in action
   <br />
 
-  Also testing function <a href="https://github.com/Choices-js/Choices?tab=readme-ov-file#sorter">sorter</a>
+  Also testing function
+  <a href="https://github.com/Choices-js/Choices?tab=readme-ov-file#sorter" class="gcp-css">sorter</a>
 </alert-box>
 
 <script type="module">
@@ -56,12 +57,13 @@
 
   const textPresetVal = new Choices(dropdown, {
     allowHTML: true,
-    shouldSortItems: true,
-    sorter: (a, b) => {
-      console.log("a", a);
-      console.log("b", b);
-      return a.value - b.value;
-    },
+    // shouldSortItems: true,
+    shouldSort: false,
+    // sorter: (a, b) => { // to disable use shouldSort: false
+    //   console.log("a", a);
+    //   console.log("b", b);
+    //   return a.value - b.value;
+    // },
     placeholder: true,
     placeholderValue: "Pick an option placeholderValue",
     searchFields: ["label", "value", "customProperties"],
