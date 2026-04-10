@@ -19,7 +19,7 @@
 <label for="dropdown">With remove button</label>
 <select id="dropdown" multiple></select>
 <hr />
-<button>Load</button>
+<button id="add">Load</button>
 
 <div style="margin: 20px 0">
   <strong>Collected Values (JSON):</strong>
@@ -53,15 +53,15 @@
   });
   // }).setChoices(async function () { // can be loaded right after initialisation
 
-  const button = document.querySelector("button");
-  console.log("button: ", button);
-  button.addEventListener("click", () => {
+  let i = 0
+  document.querySelector("#add").addEventListener("click", () => {
+    i += 1;
     console.log("button click");
     textPresetVal.setChoices(
       [
-        { value: "Four", label: "Label Four", disabled: true },
-        { value: "Five", label: "Label Five" },
-        { value: "Six", label: "Label Six", selected: true }, // because it has selected: true, it will be selected
+        { value: `foo-${i}`, label: `Foo element ${i}`, disabled: true },
+        { value: `bar-${i}`, label: `Bar element ${i}` },
+        { value: `baz-${i}`, label: `Baz element ${i}`, selected: true }, // because it has selected: true, it will be selected
       ],
       "value",
       "label",
