@@ -41,6 +41,7 @@
   const textPresetVal = new Choices(dropdown, {
     allowHTML: false,
     placeholder: true,
+    removeItemButton: true,
     placeholderValue: "Pick an Strokes record",
     maxItemCount: 5,
   });
@@ -51,14 +52,18 @@
       await new Promise((resolve) => setTimeout(resolve, 1000));
 
       const res = await fetch(
-        "https://api.discogs.com/artists/55980/releases?token=QBRmstCkwXEvCjTclCpumbtNwvVkEzGAdELXyRyW",
+        "body_fetch.json",
+        // "https://api.discogs.com/artists/55980/releases?token=QBRmstCkwXEvCjTclCpumbtNwvVkEzGAdELXyRyW",
       );
 
       const json = await res.json();
 
-      const data = json.releases.map(function (release) {
-        return { value: release.title, label: release.title };
-      });
+      const data = json;
+      // const data = json.releases.map(function (release) {
+      //   return { value: release.title, label: release.title };
+      // });
+
+      console.log(JSON.stringify(data, null, 2));
 
       return data;
     });
