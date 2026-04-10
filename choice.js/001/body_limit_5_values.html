@@ -15,19 +15,25 @@
     <div class="helper-text">Enter a valid GCP admin email</div>
   </div>
 </form>
-<select name="choices" id="choices" multiple>
-  <option value="1">1</option>
-  <option value="2">2</option>
-  <option value="3">3</option>
-</select>
+
+<label for="choices-text-remove-button">Limited to 5 values with remove button</label>
+<input
+  class="form-control"
+  id="choices-text-remove-button"
+  type="text"
+  value="preset-1,preset-2"
+  placeholder="Enter something"
+/>
 <hr />
 
 <script type="module">
   import Choices from "choices.js";
 
-  const choices = new Choices("#choices", {
-    // searchEnabled: false,
-    shouldSort: false,
-    itemSelectText: "",
+  const textRemove = new Choices(document.getElementById("choices-text-remove-button"), {
+    allowHTML: true,
+    delimiter: ",",
+    editItems: true,
+    maxItemCount: 5,
+    removeItemButton: true,
   });
 </script>

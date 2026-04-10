@@ -60,6 +60,7 @@ app.get(/^(.*)$/, async (req, res, next) => {
 
     try {
       const stat = await fs.promises.stat(filePath);
+
       if (!stat.isFile()) {
         return next();
       }
@@ -74,9 +75,9 @@ app.get(/^(.*)$/, async (req, res, next) => {
         ...req.body,
       });
 
-      const rendered = render(filePath);
+      const content = render(filePath);
 
-      return res.send(rendered);
+      return res.send(content);
     } catch (e) {
       if (e.code === "ENOENT") {
         return next();
