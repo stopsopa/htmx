@@ -17,7 +17,7 @@
 </form>
 
 <label for="countries">Countries</label>
-<select class="form-control" name="countries" id="countries" multiple></select>
+<select class="form-control gcp-css" name="countries" id="countries" multiple></select>
 
 <div style="margin: 20px 0">
   <strong>Collected Values (JSON):</strong>
@@ -50,20 +50,26 @@
   const fetchOptions = async (q = "") => {
     const res = await fetch(`/filtered-options?q=${encodeURIComponent(q)}`);
     const data = await res.json();
-    return data.map(val => ({ value: val, label: val }));
+
+    // Get currently selected values and ensure it's an array
+    const selected = countriesChoices.getValue(true) || [];
+    const selectedVals = Array.isArray(selected) ? selected : [selected];
+
+    const options = data.filter((val) => !selectedVals.includes(val)).map((val) => ({ value: val, label: val }));
+
+    countriesChoices.setChoices(options, "value", "label", true);
   };
 
   // pull all start
-  const options = await fetchOptions();
-  countriesChoices.setChoices(options, 'value', 'label', true);
+
+  await fetchOptions();
 
   let timer;
   selectElem.addEventListener("search", (e) => {
-    clearTimeout(timer);
     const q = e.detail.value;
-    timer = setTimeout(async () => {
-      const options = await fetchOptions(q);
-      countriesChoices.setChoices(options, 'value', 'label', true);
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      fetchOptions(q);
     }, 500);
   });
 
