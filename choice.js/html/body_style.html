@@ -2,10 +2,46 @@
   .flex {
     display: flex;
     width: 100%;
+    align-items: stretch;
   }
-  .flex > div:nth-child(2) {
+  .flex > div:nth-child(3) {
     flex-grow: 1;
     min-width: 0; /* Ensures Choices shrinks inside flex instead of overflowing */
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+  #left-div,
+  #right-div {
+    flex-shrink: 0;
+    box-sizing: border-box;
+  }
+  .resizer {
+    width: 8px;
+    cursor: col-resize;
+    flex-shrink: 0;
+    transition: background 0.2s;
+    user-select: none;
+    margin: 0 -4px; /* Slight overlap for easier grab */
+    z-index: 10;
+    position: relative;
+  }
+  .resizer:hover,
+  .resizer.active {
+    background: rgba(26, 115, 232, 0.2);
+  }
+  .resizer::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #ccc;
+    transform: translateX(-50%);
+  }
+  .resizer:hover::after,
+  .resizer.active::after {
+    background: #1a73e8;
   }
 </style>
 
@@ -15,7 +51,6 @@
 <a href="?body=body_style.html&noCss=true" class="gcp-css" style="float: right">Remove base css</a>
 <% } %>
 <br />
-<div style="margin-bottom: 20px">
   <label>
     <input type="checkbox" id="toggle-multiple" <%= d.multiple ? 'checked' : '' %> />
     Multiple Selection
@@ -25,10 +60,6 @@
     <a href="?body=body_style.html&multiple=true" class="gcp-css">Multiple</a>
     <% } %>
   </label>
-  <div style="margin-top: 10px; display: flex; justify-content: space-between">
-    <label>Left Width: <input type="range" id="range-left" min="0" max="49" value="0" /></label>
-    <label dir="rtl">Right Width: <input type="range" id="range-right" min="0" max="49" value="0" dir="rtl" /></label>
-  </div>
 </div>
 
 <form autocomplete="on" class="gcp-css">
@@ -41,12 +72,14 @@
   </div>
 
   <div class="flex">
-    <div></div>
+    <div id="left-div"></div>
+    <div class="resizer" id="resizer-left"></div>
     <div>
       <label for="countries">Countries</label>
       <select class="form-control gcp-css" name="countries" id="countries" <%= d.multiple ? 'multiple' : '' %>></select>
     </div>
-    <div></div>
+    <div class="resizer" id="resizer-right"></div>
+    <div id="right-div"></div>
   </div>
 
   <div style="margin-top: 20px">
@@ -72,34 +105,45 @@
   const display = document.getElementById("values-display");
   const selectElem = document.getElementById("countries");
   const toggleMultiple = document.getElementById("toggle-multiple");
-  const rangeLeft = document.getElementById("range-left");
-  const rangeRight = document.getElementById("range-right");
-  const leftDiv = document.querySelector(".flex > div:first-child");
-  const rightDiv = document.querySelector(".flex > div:last-child");
+  const leftDiv = document.getElementById("left-div");
+  const rightDiv = document.getElementById("right-div");
+  const resizerLeft = document.getElementById("resizer-left");
+  const resizerRight = document.getElementById("resizer-right");
 
-  function range(element, event, onLoad = true) {
-    function hc() {
-      event(parseInt(element.value, 10));
-    }
-    element.addEventListener("change", hc);
-    element.addEventListener("input", hc);
-    if (onLoad) {
-      hc();
-    }
+  function setupResizer(handle, target, isRightSide) {
+    handle.addEventListener("mousedown", (e) => {
+      e.preventDefault();
+      handle.classList.add("active");
+      const startX = e.clientX;
+      const startWidth = target.offsetWidth;
+
+      function onMouseMove(moveEvent) {
+        let diff = moveEvent.clientX - startX;
+        if (isRightSide) diff = -diff;
+        let newWidth = startWidth + diff;
+        newWidth = Math.max(0, newWidth);
+        target.style.width = newWidth + "px";
+        localStorage.setItem(`choice-width-px-${isRightSide ? "right" : "left"}`, newWidth);
+      }
+
+      function onMouseUp() {
+        handle.classList.remove("active");
+        document.removeEventListener("mousemove", onMouseMove);
+        document.removeEventListener("mouseup", onMouseUp);
+      }
+
+      document.addEventListener("mousemove", onMouseMove);
+      document.addEventListener("mouseup", onMouseUp);
+    });
   }
 
-  if (localStorage.getItem("choice-width-left")) rangeLeft.value = localStorage.getItem("choice-width-left");
-  if (localStorage.getItem("choice-width-right")) rangeRight.value = localStorage.getItem("choice-width-right");
+  const savedLeft = localStorage.getItem("choice-width-px-left");
+  const savedRight = localStorage.getItem("choice-width-px-right");
+  if (savedLeft) leftDiv.style.width = savedLeft + "px";
+  if (savedRight) rightDiv.style.width = savedRight + "px";
 
-  range(rangeLeft, (v) => {
-    localStorage.setItem("choice-width-left", v);
-    leftDiv.style.width = v + "%";
-  });
-
-  range(rangeRight, (v) => {
-    localStorage.setItem("choice-width-right", v);
-    rightDiv.style.width = v + "%";
-  });
+  setupResizer(resizerLeft, leftDiv, false);
+  setupResizer(resizerRight, rightDiv, true);
 
   let countriesChoices;
   let timer;
