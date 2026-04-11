@@ -34,7 +34,7 @@ app.use(express.urlencoded({ extended: false }));
 app.use(express.json());
 
 /**
- * http://0.0.0.0:5678/choice.js/001/index.html
+ * http://0.0.0.0:5678/choice.js/html/index.html
  */
 function produceRender(parentFile, permaData = {}) {
   return function (file, data) {
@@ -163,7 +163,7 @@ app.get("/lorem", (req, res) => {
   send();
 });
 
-const options = JSON.parse(fs.readFileSync(path.resolve(__dirname, "options.json"), "utf8"));
+const options = JSON.parse(fs.readFileSync(path.resolve(__dirname, "choice.js", "options.json"), "utf8"));
 app.get("/filtered-options", (req, res) => {
   const q = (req.query.q || "").toLowerCase();
   const filtered = options.filter((opt) => opt.toLowerCase().includes(q));
