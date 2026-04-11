@@ -1,3 +1,8 @@
+
+<style>
+  .flex {
+  }
+</style>
 <form autocomplete="on" class="gcp-css">
   <!-- Field 1 -->
   <div class="input-wrapper" id="name-wrapper">
@@ -16,15 +21,21 @@
   </div>
 </form>
 
-<div style="margin-bottom: 20px;">
+<div style="margin-bottom: 20px">
   <label>
     <input type="checkbox" id="toggle-multiple" checked />
     Multiple Selection
   </label>
 </div>
 
-<label for="countries">Countries</label>
-<select class="form-control gcp-css" name="countries" id="countries" multiple></select>
+<div class="flex">
+  <div></div>
+  <div>
+    <label for="countries">Countries</label>
+    <select class="form-control gcp-css" name="countries" id="countries" multiple></select>
+  </div>
+  <div></div>
+</div>
 
 <div style="margin: 20px 0">
   <strong>Collected Values (JSON):</strong>
