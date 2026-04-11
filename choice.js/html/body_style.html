@@ -1,6 +1,12 @@
 
 <style>
   .flex {
+    display: flex;
+    width: 100%;
+  }
+  .flex > div:nth-child(2) {
+    flex-grow: 1;
+    min-width: 0; /* Ensures Choices shrinks inside flex instead of overflowing */
   }
 </style>
 <form autocomplete="on" class="gcp-css">
@@ -11,14 +17,6 @@
     <div class="error">This field is required</div>
     <div class="helper-text">Enter a valid GCP admin email</div>
   </div>
-
-  <!-- Field 2 -->
-  <div class="gcp-css input-wrapper" id="email-wrapper">
-    <input type="email" id="email" placeholder="&nbsp;" autocomplete="email" />
-    <label for="email">User Email</label>
-    <div class="error">Enter a valid user email</div>
-    <div class="helper-text">Enter a valid GCP admin email</div>
-  </div>
 </form>
 
 <div style="margin-bottom: 20px">
@@ -26,6 +24,10 @@
     <input type="checkbox" id="toggle-multiple" checked />
     Multiple Selection
   </label>
+  <div style="margin-top: 10px; display: flex; justify-content: space-between;">
+    <label>Left Width: <input type="range" id="range-left" min="0" max="49" value="0" /></label>
+    <label dir="rtl">Right Width: <input type="range" id="range-right" min="0" max="49" value="0" dir="rtl" /></label>
+  </div>
 </div>
 
 <div class="flex">
@@ -54,6 +56,34 @@
   const display = document.getElementById("values-display");
   const selectElem = document.getElementById("countries");
   const toggleMultiple = document.getElementById("toggle-multiple");
+  const rangeLeft = document.getElementById("range-left");
+  const rangeRight = document.getElementById("range-right");
+  const leftDiv = document.querySelector(".flex > div:first-child");
+  const rightDiv = document.querySelector(".flex > div:last-child");
+
+  function range(element, event, onLoad = true) {
+    function hc() {
+      event(parseInt(element.value, 10));
+    }
+    element.addEventListener("change", hc);
+    element.addEventListener("input", hc);
+    if (onLoad) {
+      hc();
+    }
+  }
+
+  if (localStorage.getItem("choice-width-left")) rangeLeft.value = localStorage.getItem("choice-width-left");
+  if (localStorage.getItem("choice-width-right")) rangeRight.value = localStorage.getItem("choice-width-right");
+
+  range(rangeLeft, (v) => {
+    localStorage.setItem("choice-width-left", v);
+    leftDiv.style.width = v + "%";
+  });
+
+  range(rangeRight, (v) => {
+    localStorage.setItem("choice-width-right", v);
+    rightDiv.style.width = v + "%";
+  });
 
   let countriesChoices;
   let timer;
