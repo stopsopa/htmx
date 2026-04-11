@@ -221,7 +221,7 @@ g(Google Sans font)
       align-self: start;
       justify-self: start;
       margin-left: 7px;
-      margin-top: 8px; /* Perfectly centers in 32px field */
+      margin-top: 9px; /* Perfectly centers in 32px field */
       font-size: var(--gcp-css-font-size);
       line-height: 1;
       color: var(--gcp-css-gray-text);
@@ -470,6 +470,7 @@ g(Google Sans font)
     .choices__input {
       background-color: transparent;
       padding: none;
+      margin-bottom: 4px;
     }
     > .choices__inner {
       border: none !important;
@@ -486,7 +487,7 @@ g(Google Sans font)
       padding-top: 4px;
       padding-bottom: 0;
       .choices__item {
-        margin-bottom: 0;
+        margin-bottom: 4px;
         padding: var(--choices-multiple-item-padding, 6px 10px);
       }
     }
