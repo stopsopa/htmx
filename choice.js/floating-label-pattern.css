@@ -469,6 +469,7 @@ g(Google Sans font)
     overflow: visible;
     .choices__input {
       background-color: transparent;
+      padding: none;
     }
     > .choices__inner {
       border: none !important;
@@ -476,10 +477,23 @@ g(Google Sans font)
       background-color: transparent;
       border-radius: 4px;
       box-shadow: 0 0 0 1px var(--gcp-css-border);
+      min-height: 38.9px;
     }
   }
-  [data-type="select-multiple"] {
+  &[data-type="select-multiple"] {
+    > .choices__inner {
+      min-height: 38.9px;
+      padding-top: 4px;
+      padding-bottom: 0;
+      .choices__item {
+        margin-bottom: 0;
+        padding: var(--choices-multiple-item-padding, 6px 10px);
+      }
+    }
+    [multiple] {
+      margin-bottom: 0;
+    }
   }
-  [data-type="select-one"] {
+  &[data-type="select-one"] {
   }
 }
