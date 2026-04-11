@@ -112,10 +112,24 @@
     ["countries", "Argentina"],
     ["countries", "Armenia"],
     ["countries", "Australia"],
+    ["countries", "Austria"],
     ["countries", "Azerbaijan"],
     ["countries", "Bahamas"],
     ["countries", "Bahrain"],
     ["countries", "Bangladesh"],
+    ["countries", "Barbados"],
+    ["countries", "Belarus"],
+    ["countries", "Belgium"],
+    ["countries", "Belize"],
+    ["countries", "Benin"],
+    ["countries", "Bhutan"],
+    ["countries", "Bolivia"],
+    ["countries", "Bosnia and Herzegovina"],
+    ["countries", "Botswana"],
+    ["countries", "Brazil"],
+    ["countries", "Brunei"],
+    ["countries", "Bulgaria"],
+    ["countries", "Burkina Faso"],
   ];
 
   const fetchOptions = async (q = "") => {
@@ -231,8 +245,8 @@
     });
   }
 
-  document.getElementById("repopulate").addEventListener("click", repopulate);
-  repopulate()
-
   await initChoices();
+
+  document.getElementById("repopulate").addEventListener("click", repopulate);
+  repopulate();
 </script>
