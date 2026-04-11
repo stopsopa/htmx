@@ -54,14 +54,16 @@
   };
 
   // pull all start
-  countriesChoices.setChoices(async () => fetchOptions());
+  const options = await fetchOptions();
+  countriesChoices.setChoices(options, 'value', 'label', true);
 
   let timer;
   selectElem.addEventListener("search", (e) => {
     clearTimeout(timer);
-    timer = setTimeout(() => {
-      countriesChoices.clearChoices();
-      countriesChoices.setChoices(async () => fetchOptions(e.detail.value));
+    const q = e.detail.value;
+    timer = setTimeout(async () => {
+      const options = await fetchOptions(q);
+      countriesChoices.setChoices(options, 'value', 'label', true);
     }, 500);
   });
 
