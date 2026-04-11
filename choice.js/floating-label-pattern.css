@@ -465,5 +465,21 @@ g(Google Sans font)
       }
     }
   }
-  
+  &.choices {
+    overflow: visible;
+    .choices__input {
+      background-color: transparent;
+    }
+    > .choices__inner {
+      border: none !important;
+      width: var(--choices-width, 80%);
+      background-color: transparent;
+      border-radius: 4px;
+      box-shadow: 0 0 0 1px var(--gcp-css-border);
+    }
+  }
+  [data-type="select-multiple"] {
+  }
+  [data-type="select-one"] {
+  }
 }

@@ -16,6 +16,13 @@
   </div>
 </form>
 
+<div style="margin-bottom: 20px;">
+  <label>
+    <input type="checkbox" id="toggle-multiple" checked />
+    Multiple Selection
+  </label>
+</div>
+
 <label for="countries">Countries</label>
 <select class="form-control gcp-css" name="countries" id="countries" multiple></select>
 
@@ -28,32 +35,23 @@
 </div>
 
 <hr />
-<alert-box>
-  Dropdown pulling from /filtered-options
-  <br />
-  typing searches via API debounced at 500ms
-</alert-box>
+<alert-box> style </alert-box>
 
 <script type="module">
   import Choices from "choices.js";
 
   const display = document.getElementById("values-display");
   const selectElem = document.getElementById("countries");
+  const toggleMultiple = document.getElementById("toggle-multiple");
 
-  const countriesChoices = new Choices(selectElem, {
-    allowHTML: true,
-    searchEnabled: true,
-    searchChoices: false, // server-side sort/filter
-    removeItemButton: true,
-  });
-
-  countriesChoices.containerOuter.element.classList.add("gcp-css");
+  let countriesChoices;
+  let timer;
 
   const fetchOptions = async (q = "") => {
+    if (!countriesChoices) return;
     const res = await fetch(`/filtered-options?q=${encodeURIComponent(q)}`);
     const data = await res.json();
 
-    // Get currently selected values and ensure it's an array
     const selected = countriesChoices.getValue(true) || [];
     const selectedVals = Array.isArray(selected) ? selected : [selected];
 
@@ -62,11 +60,29 @@
     countriesChoices.setChoices(options, "value", "label", true);
   };
 
-  // pull all start
+  const updateDisplay = () => {
+    if (!countriesChoices) return;
+    display.textContent = JSON.stringify({ country: countriesChoices.getValue(true) }, null, 2);
+  };
 
-  await fetchOptions();
+  const initChoices = async () => {
+    if (countriesChoices) {
+      countriesChoices.destroy();
+    }
 
-  let timer;
+    countriesChoices = new Choices(selectElem, {
+      allowHTML: true,
+      searchEnabled: true,
+      searchChoices: false, // server-side sort/filter
+      removeItemButton: true,
+    });
+
+    countriesChoices.containerOuter.element.classList.add("gcp-css");
+
+    await fetchOptions();
+    updateDisplay();
+  };
+
   selectElem.addEventListener("search", (e) => {
     const q = e.detail.value;
     clearTimeout(timer);
@@ -75,10 +91,16 @@
     }, 500);
   });
 
-  const updateDisplay = () => {
-    display.textContent = JSON.stringify({ country: countriesChoices.getValue(true) }, null, 2);
-  };
-
   selectElem.addEventListener("change", updateDisplay);
-  updateDisplay();
+
+  toggleMultiple.addEventListener("change", async (e) => {
+    if (e.target.checked) {
+      selectElem.setAttribute("multiple", "multiple");
+    } else {
+      selectElem.removeAttribute("multiple");
+    }
+    await initChoices();
+  });
+
+  await initChoices();
 </script>
