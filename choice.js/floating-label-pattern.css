@@ -493,6 +493,9 @@ g(Google Sans font)
     [multiple] {
       margin-bottom: 0;
     }
+    .choices__input {
+      
+    }
   }
   &[data-type="select-one"] {
   }

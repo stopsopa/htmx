@@ -48,6 +48,10 @@
     </div>
     <div></div>
   </div>
+
+  <div style="margin-top: 20px">
+    <button type="submit">Submit</button>
+  </div>
 </form>
 
 <div style="margin: 20px 0">
@@ -166,6 +170,26 @@
       selectElem.innerHTML = "";
     }
     await initChoices();
+  });
+
+  const form = document.querySelector("form");
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    display.textContent = JSON.stringify(Array.from(new FormData(e.target)), null, 2);
+
+    // const formData = new FormData(e.target);
+    // const data = {};
+    // for (const [key, value] of formData) {
+    //   if (data[key] !== undefined) {
+    //     if (!Array.isArray(data[key])) {
+    //       data[key] = [data[key]];
+    //     }
+    //     data[key].push(value);
+    //   } else {
+    //     data[key] = value;
+    //   }
+    // }
+    // display.textContent = JSON.stringify(data, null, 2);
   });
 
   await initChoices();
