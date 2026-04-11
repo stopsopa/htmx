@@ -51,6 +51,7 @@
 
   <div style="margin-top: 20px">
     <button type="submit">Submit</button>
+    <button type="button" id="repopulate">Repopulate</button>
   </div>
 </form>
 
@@ -102,6 +103,20 @@
 
   let countriesChoices;
   let timer;
+  let lastState = [
+    ["name", ""],
+    ["countries", "Algeria"],
+    ["countries", "Andorra"],
+    ["countries", "Angola"],
+    ["countries", "Antigua and Barbuda"],
+    ["countries", "Argentina"],
+    ["countries", "Armenia"],
+    ["countries", "Australia"],
+    ["countries", "Azerbaijan"],
+    ["countries", "Bahamas"],
+    ["countries", "Bahrain"],
+    ["countries", "Bangladesh"],
+  ];
 
   const fetchOptions = async (q = "") => {
     if (!countriesChoices) return;
@@ -175,8 +190,6 @@
   const form = document.querySelector("form");
   form.addEventListener("submit", (e) => {
     e.preventDefault();
-    display.textContent = JSON.stringify(Array.from(new FormData(e.target)), null, 2);
-
     // const formData = new FormData(e.target);
     // const data = {};
     // for (const [key, value] of formData) {
@@ -190,7 +203,36 @@
     //   }
     // }
     // display.textContent = JSON.stringify(data, null, 2);
+    lastState = Array.from(new FormData(e.target));
+    console.log(JSON.stringify(lastState, null, 4));
+    display.textContent = JSON.stringify(lastState, null, 2);
   });
+
+  function repopulate() {
+    if (!lastState) {
+      alert("Submit first to save state!");
+      return;
+    }
+
+    form.reset();
+    if (countriesChoices) {
+      countriesChoices.removeActiveItems();
+    }
+
+    lastState.forEach(([name, value]) => {
+      const el = form.elements[name];
+      if (!el) return;
+
+      if (name === "countries" && countriesChoices) {
+        countriesChoices.setChoiceByValue(value);
+      } else {
+        el.value = value;
+      }
+    });
+  }
+
+  document.getElementById("repopulate").addEventListener("click", repopulate);
+  repopulate()
 
   await initChoices();
 </script>
