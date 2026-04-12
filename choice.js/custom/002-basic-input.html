@@ -1,0 +1,46 @@
+<div class="web-select-component">
+  <option>
+    <label>Label 1</label>
+    <div>X</div>
+  </option>
+  <option>
+    <label>Label 2</label>
+    <div>X</div>
+  </option>
+  <option>
+    <label>Label 3</label>
+    <div>X</div>
+  </option>
+  <input type="text" placeholder="Type here" />
+</div>
+
+<hr />
+
+<button id="add">Add element</button>
+<!-- <alert-box> value and label provided in one object -> label shown, value returned as a value </alert-box> -->
+
+<script type="module">
+  const webSelectComponent = document.querySelector(".web-select-component");
+  const add = document.getElementById("add");
+  const newValue = document.querySelector("input");
+  const input = webSelectComponent.querySelector("input");
+
+  add.addEventListener("click", () => {
+    const value = newValue.value;
+    newValue.value = "";
+
+    if (!value) {
+      return;
+    }
+    const option = document.createElement("option");
+
+    const divX = document.createElement("div");
+    divX.textContent = value;
+
+    const label = document.createElement("label");
+    label.textContent = newValue.value;
+    option.appendChild(label);
+    option.appendChild(divX);
+    webSelectComponent.insertBefore(option, input);
+  });
+</script>
