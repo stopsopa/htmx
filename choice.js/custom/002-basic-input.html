@@ -133,30 +133,31 @@
   }
 </style>
 
-<form>
-  <!-- Field 2 -->
-  <div class="gcp-css input-wrapper" id="email-wrapper">
-    <input type="email" id="email" placeholder="&nbsp;" autocomplete="email" />
-    <label for="email">User Email</label>
-    <div class="error">Enter a valid user email</div>
-    <div class="helper-text">Enter a valid GCP admin email</div>
-  </div>
-  <div class="web-select-component">
-    <label class="floating-label">Select options</label>
-    <div class="flex-list">
-      <!-- <option>
-      <label>Label 1</label>
-      <div>X</div>
-    </option> -->
-      <input type="text" placeholder=" " />
+<center-resizer>
+  <form>
+    <!-- Field 2 -->
+    <div class="gcp-css input-wrapper" id="email-wrapper">
+      <input type="email" id="email" placeholder="&nbsp;" autocomplete="email" />
+      <label for="email">User Email</label>
+      <div class="error">Enter a valid user email</div>
+      <div class="helper-text">Enter a valid GCP admin email</div>
     </div>
-    <div class="buttons-container">
-      <button class="clear-btn">X</button>
-      <button class="dropdown-btn">⬇️</button>
+    <div class="web-select-component">
+      <label class="floating-label">Select options</label>
+      <div class="flex-list">
+        <!-- <option>
+        <label>Label 1</label>
+        <div>X</div>
+      </option> -->
+        <input type="text" placeholder=" " />
+      </div>
+      <div class="buttons-container">
+        <button class="clear-btn">X</button>
+        <button class="dropdown-btn">⬇️</button>
+      </div>
     </div>
-  </div>
-  
-</form>
+  </form>
+</center-resizer>
 
 <hr />
 
@@ -164,6 +165,7 @@
 <!-- <alert-box> value and label provided in one object -> label shown, value returned as a value </alert-box> -->
 
 <script type="module">
+  import "../../js/CenterResizer.js";
   const webSelectComponent = document.querySelector(".web-select-component");
   const add = document.getElementById("add");
   const flexList = webSelectComponent.querySelector(".flex-list");
