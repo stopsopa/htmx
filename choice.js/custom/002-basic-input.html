@@ -71,6 +71,19 @@
     min-width: 0;
     padding: 0;
     padding-left: 12px;
+    padding-top: 2px;
+    padding-bottom: 2px;
+  }
+
+  /* Shared vertical sizing for all direct children of flex-list */
+  .web-select-component .flex-list > * {
+    font-size: 16px;
+    line-height: 1.15;
+    padding-top: 3px;
+    padding-bottom: 3px;
+    box-sizing: border-box;
+    margin-top: 3px;
+    margin-bottom: 3px;
   }
 
   .web-select-component .flex-list input {
@@ -79,14 +92,10 @@
     background: transparent;
     flex-grow: 1;
     min-width: 60px;
-    font-size: 16px;
-    padding: 8px 12px; /* Same as standard gcp-css input */
+    padding-left: 0;
+    padding-right: 12px;
     font-family: inherit;
     color: inherit;
-    box-sizing: border-box; /* Same as standard gcp-css input */
-    /* line-height inherits 1.15 from normalize.css — same as standard input */
-    padding-left: 0;
-
   }
 
   .web-select-component .flex-list input::placeholder {
@@ -124,12 +133,11 @@
     align-items: center;
     background: rgba(0, 0, 0, 0.06);
     border-radius: 2px;
-    padding: 3px 8px; /* Same vertical padding as input */
-    font-size: 16px;
-    line-height: 1.15; /* Same as input (from normalize.css) */
+    padding-left: 4px;
+    padding-right: 5px;
     color: rgba(0, 0, 0, 0.88);
-    margin: 5px 0;
-    box-sizing: border-box;
+    margin-left: -4px;
+    margin-right: 5px;
   }
 
   .web-select-component option div {
@@ -160,10 +168,22 @@
     <div class="web-select-component">
       <label class="floating-label">Select options</label>
       <div class="flex-list">
-        <!-- <option>
-        <label>Label 1</label>
-        <div>X</div>
-      </option> -->
+        <option>
+          <label>Label 1 fsfdsaf</label>
+          <div>X</div>
+        </option>
+        <option>
+          <label>Label 1 fsfdsaf</label>
+          <div>X</div>
+        </option>
+        <option>
+          <label>Label 1 fsfdsaf</label>
+          <div>X</div>
+        </option>
+        <option>
+          <label>Label 1 fsfdsaf</label>
+          <div>X</div>
+        </option>
         <input type="text" placeholder=" " />
       </div>
       <div class="buttons-container">
