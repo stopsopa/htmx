@@ -45,14 +45,21 @@
   }
 </style>
 
-<% if (d.noCss) { %>
-<a href="?body=body_style.html" class="gcp-css" style="float: right">Bring base CSS back</a>
-<% } else { %>
-<a href="?body=body_style.html&noCss=true" class="gcp-css" style="float: right">Remove base css</a>
-<% } %>
-<br />
+<div>
+  <% if (d.noCss) { %>
+  <a href="?body=body_style.html" class="gcp-css" style="float: right">Bring base CSS back</a>
+  <% } else { %>
+  <a href="?body=body_style.html&noCss=true" class="gcp-css" style="float: right">Remove base css</a>
+  <% } %>
+
+  <br />
+
   <label>
-    <input type="checkbox" id="toggle-multiple" <%= d.multiple ? 'checked' : '' %> />
+    <% if (d.multiple) { %>
+    <input type="checkbox" id="toggle-multiple" checked />
+    <% } else  { %>
+    <input type="checkbox" id="toggle-multiple" />
+    <% } %>
     Multiple Selection
     <% if (d.multiple) { %>
     <a href="?body=body_style.html" class="gcp-css">Single</a>
@@ -76,7 +83,11 @@
     <div class="resizer" id="resizer-left"></div>
     <div>
       <label for="countries">Countries</label>
-      <select class="form-control gcp-css" name="countries" id="countries" <%= d.multiple ? 'multiple' : '' %>></select>
+      <% if (d.multiple) { %>
+      <select class="form-control gcp-css" name="countries" id="countries" multiple></select>
+      <% } else { %>
+      <select class="form-control gcp-css" name="countries" id="countries"></select>
+      <% } %>
     </div>
     <div class="resizer" id="resizer-right"></div>
     <div id="right-div"></div>
@@ -185,11 +196,11 @@
     const selectedVals = Array.isArray(selected) ? selected : selected ? [selected] : [];
 
     const options = data.filter((val) => !selectedVals.includes(val)).map((val) => ({ value: val, label: val }));
- 
+
     if (q && !data.includes(q) && !selectedVals.includes(`NEW:${q}`)) {
       options.unshift({ value: `NEW:${q}`, label: `Add "${q}"` });
     }
- 
+
     if (!toggleMultiple.checked && selectedVals.length === 0) {
       options.unshift({
         value: "",
