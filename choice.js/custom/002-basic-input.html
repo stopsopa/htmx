@@ -64,7 +64,8 @@
     display: flex;
     flex-wrap: wrap;
     flex-grow: 1;
-    gap: 6px;
+    row-gap: 0; /* Option margins handle vertical spacing */
+    column-gap: 6px;
     align-items: center;
     z-index: 1;
     min-width: 0;
@@ -123,11 +124,11 @@
     align-items: center;
     background: rgba(0, 0, 0, 0.06);
     border-radius: 2px;
-    padding: 4px 8px; /* Same vertical padding as input */
-    font-size: 13px;
+    padding: 3px 8px; /* Same vertical padding as input */
+    font-size: 16px;
     line-height: 1.15; /* Same as input (from normalize.css) */
     color: rgba(0, 0, 0, 0.88);
-    margin: 4px 0;
+    margin: 5px 0;
     box-sizing: border-box;
   }
 
