@@ -121,7 +121,7 @@
     font-size: 14px;
     color: rgba(0, 0, 0, 0.88);
   }
-  
+
   .web-select-component option div {
     cursor: pointer;
     margin-left: 8px;
@@ -133,20 +133,29 @@
   }
 </style>
 
-<div class="web-select-component">
-  <label class="floating-label">Select options</label>
-  <div class="flex-list">
-    <!-- <option>
+<form>
+  <!-- Field 2 -->
+  <div class="gcp-css input-wrapper" id="email-wrapper">
+    <input type="email" id="email" placeholder="&nbsp;" autocomplete="email" />
+    <label for="email">User Email</label>
+    <div class="error">Enter a valid user email</div>
+    <div class="helper-text">Enter a valid GCP admin email</div>
+  </div>
+  <div class="web-select-component">
+    <label class="floating-label">Select options</label>
+    <div class="flex-list">
+      <!-- <option>
       <label>Label 1</label>
       <div>X</div>
     </option> -->
-    <input type="text" placeholder=" " />
+      <input type="text" placeholder=" " />
+    </div>
+    <div class="buttons-container">
+      <button class="clear-btn">X</button>
+      <button class="dropdown-btn">⬇️</button>
+    </div>
   </div>
-  <div class="buttons-container">
-    <button class="clear-btn">X</button>
-    <button class="dropdown-btn">⬇️</button>
-  </div>
-</div>
+</form>
 
 <hr />
 
@@ -180,12 +189,12 @@
 
     option.appendChild(label);
     option.appendChild(divX);
-    
+
     flexList.insertBefore(option, input);
   });
 
   clearBtn.addEventListener("click", () => {
     const options = flexList.querySelectorAll("option");
-    options.forEach(opt => opt.remove());
+    options.forEach((opt) => opt.remove());
   });
 </script>
