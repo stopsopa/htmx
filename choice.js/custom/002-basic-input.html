@@ -1,25 +1,150 @@
+<style>
+  .web-select-component {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 8px 12px;
+    box-sizing: border-box;
+    font-family: inherit;
+    background: #fff;
+  }
+
+  .web-select-component::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 4px;
+    box-shadow: 0 0 0 1px var(--gcp-css-border, #99999b);
+    transition: box-shadow var(--gcp-css-transition, 150ms cubic-bezier(0.4, 0, 0.2, 1));
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .web-select-component:focus-within::after {
+    box-shadow: 0 0 0 2px var(--gcp-css-primary, #1a73e8);
+  }
+
+  .web-select-component .floating-label {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 16px;
+    color: var(--gcp-css-gray-text, #5f6368);
+    pointer-events: none;
+    transition:
+      transform var(--gcp-css-transition, 150ms),
+      font-size var(--gcp-css-transition, 150ms),
+      color var(--gcp-css-transition, 150ms),
+      top var(--gcp-css-transition, 150ms);
+    background: #fff;
+    padding: 0 4px;
+    z-index: 3;
+    line-height: 1;
+    margin: 0;
+  }
+
+  /* Float condition */
+  .web-select-component:focus-within .floating-label,
+  .web-select-component:has(option) .floating-label,
+  .web-select-component:has(input:not(:placeholder-shown)) .floating-label {
+    top: 0;
+    font-size: 12px;
+  }
+
+  .web-select-component:focus-within .floating-label {
+    color: var(--gcp-css-primary, #1a73e8);
+  }
+
+  .web-select-component .flex-list {
+    display: flex;
+    flex-wrap: wrap;
+    flex-grow: 1;
+    gap: 6px;
+    align-items: center;
+    z-index: 1;
+    min-width: 0;
+  }
+
+  .web-select-component .flex-list input {
+    border: none;
+    outline: none;
+    background: transparent;
+    flex-grow: 1;
+    min-width: 60px;
+    font-size: 14px;
+    padding: 2px 0;
+    font-family: inherit;
+    color: inherit;
+  }
+
+  .web-select-component .flex-list input::placeholder {
+    color: transparent;
+  }
+
+  .web-select-component .buttons-container {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+    padding-left: 8px;
+    z-index: 2;
+    flex-shrink: 0;
+    gap: 4px;
+  }
+
+  .web-select-component .buttons-container button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gcp-css-gray-text, #5f6368);
+  }
+
+  .web-select-component .buttons-container button:hover {
+    color: #333;
+  }
+
+  .web-select-component option {
+    display: flex;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.06);
+    border-radius: 2px;
+    padding: 4px 8px;
+    font-size: 14px;
+    color: rgba(0, 0, 0, 0.88);
+  }
+  
+  .web-select-component option div {
+    cursor: pointer;
+    margin-left: 8px;
+    font-size: 10px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+</style>
+
 <div class="web-select-component">
-  <div>
-    <label class="floating-label">Select options</label>
-  </div>
+  <label class="floating-label">Select options</label>
   <div class="flex-list">
     <!-- <option>
       <label>Label 1</label>
       <div>X</div>
-    </option>
-    <option>
-      <label>Label 2</label>
-      <div>X</div>
-    </option>
-    <option>
-      <label>Label 3</label>
-      <div>X</div>
     </option> -->
-    <input type="text" placeholder="Type here" />
+    <input type="text" placeholder=" " />
   </div>
-  <div>
-    <button>X</button>
-    <button>⬇️</button>
+  <div class="buttons-container">
+    <button class="clear-btn">X</button>
+    <button class="dropdown-btn">⬇️</button>
   </div>
 </div>
 
@@ -31,25 +156,36 @@
 <script type="module">
   const webSelectComponent = document.querySelector(".web-select-component");
   const add = document.getElementById("add");
-  const newValue = document.querySelector("input");
-  const input = webSelectComponent.querySelector("input");
+  const flexList = webSelectComponent.querySelector(".flex-list");
+  const input = flexList.querySelector("input");
+  const clearBtn = webSelectComponent.querySelector(".clear-btn");
 
   add.addEventListener("click", () => {
-    const value = newValue.value;
-    newValue.value = "";
-
+    const value = input.value.trim();
     if (!value) {
       return;
     }
+    input.value = "";
+
     const option = document.createElement("option");
 
-    const divX = document.createElement("div");
-    divX.textContent = value;
-
     const label = document.createElement("label");
-    label.textContent = newValue.value;
+    label.textContent = value;
+
+    const divX = document.createElement("div");
+    divX.textContent = "X";
+    divX.addEventListener("click", () => {
+      option.remove();
+    });
+
     option.appendChild(label);
     option.appendChild(divX);
-    webSelectComponent.insertBefore(option, input);
+    
+    flexList.insertBefore(option, input);
+  });
+
+  clearBtn.addEventListener("click", () => {
+    const options = flexList.querySelectorAll("option");
+    options.forEach(opt => opt.remove());
   });
 </script>
