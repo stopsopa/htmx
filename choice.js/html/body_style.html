@@ -57,11 +57,9 @@
   <label>
     <% if (d.multiple) { %>
     <input type="checkbox" id="toggle-multiple" checked />
-    <% } else  { %>
+    <% } else { %>
     <input type="checkbox" id="toggle-multiple" />
-    <% } %>
-    Multiple Selection
-    <% if (d.multiple) { %>
+    <% } %> Multiple Selection <% if (d.multiple) { %>
     <a href="?body=body_style.html" class="gcp-css">Single</a>
     <% } else { %>
     <a href="?body=body_style.html&multiple=true" class="gcp-css">Multiple</a>
