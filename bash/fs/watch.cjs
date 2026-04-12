@@ -32,6 +32,6 @@ if (!fs.existsSync(process.argv[2])) {
   throw new Error(`file ${process.argv[2]} doesn't exist`);
 }
 
-fs.watchFile(process.argv[2], function () {
+fs.watch(process.argv[2], function () {
   process.exit(0);
 });

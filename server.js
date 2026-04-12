@@ -30,9 +30,13 @@ const readFile = (file) => fs.readFileSync(file).toString();
 
 const app = express();
 
-app.use(express.urlencoded({ extended: false }));
+app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
+app.post('/formData', (req, res) => {
+  console.log(JSON.stringify(req.body, null, 2));
+  res.json(req.body);
+});
 /**
  * http://0.0.0.0:5678/choice.js/html/index.html
  */

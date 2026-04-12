@@ -1,7 +1,7 @@
-<form autocomplete="on" class="gcp-css">
+<form action="/formData" method="POST" autocomplete="on" class="gcp-css">
   <!-- Field 2 -->
   <div class="gcp-css input-wrapper" id="email-wrapper">
-    <input type="email" id="email" placeholder="&nbsp;" autocomplete="email" />
+    <input type="email" id="email" name="email" placeholder="&nbsp;" autocomplete="email" />
     <label for="email">User Email</label>
     <div class="error">Enter a valid user email</div>
     <div class="helper-text">Enter a valid GCP admin email</div>
@@ -10,10 +10,40 @@
   <label for="dropdown">With remove button</label>
   <select class="form-control" name="dropdown" id="dropdown" placeholder="This is a placeholder" multiple>
     <option value="Choice 1" selected>Choice 1</option>
-    <option value="Choice 2">Choice 2</option>
-    <option value="Choice 3">Choice 3</option>
+    <option value="Choice 2" selected>Choice 2</option>
+    <option value="Choice 3" selected>Choice 3</option>
     <option value="Choice 4">Choice 4</option>
   </select>
+  <hr />
+  <div class="gcp-css">
+    <p>Multiple text inputs with same name (name="dropdown_input"):</p>
+    <input type="text" name="dropdown_input" value="Input 1" />
+    <input type="text" name="dropdown_input" value="Input 2" />
+    <input type="text" name="dropdown_input" value="Input 3" />
+  </div>
+  <hr />
+  <div class="gcp-css">
+    <p>Multiple checkboxes with same name (name="dropdown_checkbox"):</p>
+    <label><input type="checkbox" name="dropdown_checkbox" value="Check 1" checked /> Check 1</label>
+    <label><input type="checkbox" name="dropdown_checkbox" value="Check 2" checked /> Check 2</label>
+    <label><input type="checkbox" name="dropdown_checkbox" value="Check 3" checked /> Check 3</label>
+  </div>
+  <hr />
+  <div class="gcp-css">
+    <p>Indexed Naming (Complex Structure):</p>
+    <div>
+      <strong>Item 0:</strong>
+      <input type="text" name="myfield[0][key]" value="key1" style="width: 50px" />
+      <input type="text" name="myfield[0][type]" value="new" style="width: 70px" />
+      <input type="text" name="myfield[0][value]" value="val1" style="width: 50px" />
+    </div>
+    <div style="margin-top: 5px">
+      <strong>Item 1:</strong>
+      <input type="text" name="myfield[1][key]" value="key2" style="width: 50px" />
+      <input type="text" name="myfield[1][type]" value="existing" style="width: 70px" />
+      <input type="text" name="myfield[1][value]" value="val2" style="width: 50px" />
+    </div>
+  </div>
   <hr />
   <button type="submit" class="gcp-css">Submit</button>
 </form>
@@ -50,7 +80,7 @@
 
   let lastState;
   form.addEventListener("submit", (e) => {
-    e.preventDefault();
+    // e.preventDefault();
     // const formData = new FormData(e.target);
     // const data = {};
     // for (const [key, value] of formData) {
