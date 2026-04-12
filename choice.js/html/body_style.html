@@ -185,7 +185,11 @@
     const selectedVals = Array.isArray(selected) ? selected : selected ? [selected] : [];
 
     const options = data.filter((val) => !selectedVals.includes(val)).map((val) => ({ value: val, label: val }));
-
+ 
+    if (q && !data.includes(q) && !selectedVals.includes(`NEW:${q}`)) {
+      options.unshift({ value: `NEW:${q}`, label: `Add "${q}"` });
+    }
+ 
     if (!toggleMultiple.checked && selectedVals.length === 0) {
       options.unshift({
         value: "",
