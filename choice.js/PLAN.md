@@ -50,6 +50,7 @@ var k = [
     loader
     searchable
     clearable
+    error
 />
 
 // where multiple is optional
@@ -59,6 +60,7 @@ var k = [
    loader and disabled should work independently, let me decide if we need to disable when loader shown or anything, that is just part of view scaffolding for programmer to use
 // searchable is optional - when present it will be shown when options are loading
 // clearable - if we should show "X" button to allow user to clear
+// error - should add error styling - usually it means red color
    
 
 
@@ -128,6 +130,8 @@ instance.setDisabled(false) -- enable component
 instance.setLoader(true) -- show loader
 instance.setSearchable(true) -- enable searchable mode
 instance.setClearable(true) -- enable clearable mode
+instance.setError(true) -- show error styling
+
 
 
 instance.addEventListener('change', (e) => {
@@ -140,6 +144,7 @@ instance.addEventListener('change', (e) => {
         disabled: true/false,
         loader: true/false,
         clearable: true/false,
+        error: true/false,
     }
 });
 // it should be triggered on any change, to any attibute or selection change
@@ -162,6 +167,7 @@ instance.addEventListener('onSelectRemove', (e) => {
         disabled: true/false,
         loader: true/false,
         clearable: true/false,
+        error: true/false,
     },
 
     const copy = [...e.detail.selected];
@@ -189,6 +195,7 @@ instance.addEventListener('onClear', () => {
         disabled: true/false,
         loader: true/false,
         clearable: true/false,
+        error: true/false,
     },
 })
 
@@ -219,6 +226,7 @@ instance.setOptionTemplate((option, meta, callNative: ) => {
         disabled: true/false,
         loader: true/false,
         clearable: true/false,
+        error: true/false,
     }
 
     if (callNative !== undefined && meta.selected.includes(meta.option.key)) {
