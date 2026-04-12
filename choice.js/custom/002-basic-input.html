@@ -236,4 +236,11 @@
     const options = flexList.querySelectorAll("option");
     options.forEach((opt) => opt.remove());
   });
+
+  webSelectComponent.addEventListener("click", (e) => {
+    if (e.target.closest(".buttons-container") || e.target.closest("option div")) {
+      return;
+    }
+    input.focus();
+  });
 </script>
