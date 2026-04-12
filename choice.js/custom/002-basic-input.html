@@ -90,13 +90,14 @@
     border: none;
     outline: none;
     background: transparent;
-    flex-grow: 1;
-    min-width: 60px;
+    flex-grow: 0; /* Don't grow — width is set by JS */
+    flex-shrink: 0;
+    width: 1px; /* Start nearly invisible */
+    min-width: 1px;
     padding-left: 0;
-    padding-right: 12px;
+    padding-right: 0;
     font-family: inherit;
     color: inherit;
-    
   }
 
   .web-select-component .flex-list input::placeholder {
@@ -132,7 +133,7 @@
   .web-select-component option {
     display: flex;
     align-items: center;
-    background: rgba(0, 0, 0, 0.06);
+    background: rgb(0 0 0 / 12%);
     border-radius: 2px;
     padding-left: 4px;
     padding-right: 5px;
@@ -185,7 +186,7 @@
           <label>Label 1 fsfdsaf</label>
           <div>X</div>
         </option>
-        <input type="text" placeholder=" " />
+        <input type="text" placeholder=" " size="1" />
       </div>
       <div class="buttons-container">
         <button class="clear-btn">X</button>
@@ -207,6 +208,33 @@
   const flexList = webSelectComponent.querySelector(".flex-list");
   const input = flexList.querySelector("input");
   const clearBtn = webSelectComponent.querySelector(".clear-btn");
+  const form = document.querySelector("form");
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    // const value = input.value.trim();
+    // if (!value) {
+    //   return;
+    // }
+    // input.value = "";
+    // resizeInput();
+
+    // const option = document.createElement("option");
+
+    // const label = document.createElement("label");
+    // label.textContent = value;
+
+    // const divX = document.createElement("div");
+    // divX.textContent = "X";
+    // divX.addEventListener("click", () => {
+    //   option.remove();
+    // });
+
+    // option.appendChild(label);
+    // option.appendChild(divX);
+
+    // flexList.insertBefore(option, input);
+  });
 
   add.addEventListener("click", () => {
     const value = input.value.trim();
@@ -214,6 +242,7 @@
       return;
     }
     input.value = "";
+    resizeInput();
 
     const option = document.createElement("option");
 
@@ -243,4 +272,16 @@
     }
     input.focus();
   });
+  // Auto-resize input based on content
+  const measurer = document.createElement("span");
+  measurer.style.cssText = "position:absolute;visibility:hidden;white-space:pre;font:inherit;padding:0;";
+  webSelectComponent.appendChild(measurer);
+
+  function resizeInput() {
+    measurer.textContent = input.value || "";
+    input.style.width = Math.max(1, measurer.offsetWidth) + "px";
+  }
+
+  input.addEventListener("input", resizeInput);
+  resizeInput();
 </script>
