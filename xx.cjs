@@ -42,6 +42,14 @@ node --env-file .env --watch server.js
       source: false,
       confirm: false,
     },
+    [`transpile`]: {
+      command: `
+/bin/bash transpile.sh choice.js/select.ts
+      `,
+      description: "Transpile choice.js/select.ts to choice.js/select.js",
+      source: false,
+      confirm: false,
+    },
 
     ...setup,
   };

@@ -56,6 +56,12 @@ function produceRender(parentFile, permaData = {}) {
       })({
         ...permaData,
         ...data,
+        template: {
+          file: filePath,
+          dir: path.dirname(filePath),
+        },
+        fs,
+        path,
         render: produceRender(filePath, permaData),
       });
     } catch (e) {
