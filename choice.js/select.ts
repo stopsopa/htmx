@@ -371,10 +371,11 @@ export class SelectComponent extends HTMLElement {
         this._toggled = [...this._selected];
         
         const optionEls = options.querySelectorAll(".element");
-        optionEls.forEach((el: HTMLElement) => {
-          const strKey = el.dataset.key;
+        optionEls.forEach((el: Element) => {
+          const htmlEl = el as HTMLElement;
+          const strKey = htmlEl.dataset.key;
           const isSelected = this._toggled.some(t => String(t.key) === strKey);
-          el.classList.toggle("selected", isSelected);
+          htmlEl.classList.toggle("selected", isSelected);
         });
       }
 
