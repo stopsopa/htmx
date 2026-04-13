@@ -431,6 +431,14 @@ export class SelectComponent extends HTMLElement {
     this._reconcileSelected();
   }
 
+  public getValues(): SelectOptionWithNew[] {
+    return this._selected.map((item) => ({ ...item }));
+  }
+
+  public getKeys(): string[] {
+    return [...this._selectedKeys];
+  }
+
   private _reconcileSelected() {
     // 1. remove from _selected if key doesn't exist in _selectedKeys
     for (let i = this._selected.length - 1; i >= 0; i--) {
