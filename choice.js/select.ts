@@ -281,19 +281,15 @@ export class SelectComponent extends HTMLElement {
           <div class="options">
             <div class="element">
               <label>Label 1 fsfdsaf</label>
-              <div>✕</div>
             </div>
             <div class="element">
               <label>Label 2 fsfdsaf</label>
-              <div>✕</div>
             </div>
             <div class="element">
               <label>Label 3 fsfdsaf</label>
-              <div>✕</div>
             </div>
             <div class="element">
               <label>Label 4 fsfdsaf</label>
-              <div>✕</div>
             </div>
           </div>
           <div class="footer">
