@@ -4,8 +4,17 @@ export interface SelectOption {
   selected: boolean;
 }
 
+// crate SelectOptionWithNew which has all fields from SelectOption and new:boolean
+export interface SelectOptionWithNew extends SelectOption {
+  new: boolean;
+}
+
+
+
 export class SelectComponent extends HTMLElement {
   private _options: SelectOption[] = [];
+  private _selected: SelectOptionWithNew[] = [];
+  private _toggled: SelectOptionWithNew[] = [];
 
   constructor() {
     super();
