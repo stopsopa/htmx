@@ -158,6 +158,23 @@
     --popover-offset: 0px; /* NOTE: you can remove it from here and define in :root {--popover-offset: 10px;} to controll it globally */
     width: anchor-size(width); /* Matches width of the source element passed in showPopover({ source }) */
     box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    max-height: 700px;
+
+    .filter {
+      flex-shrink: 0; /* Stick to top, don't shrink */
+    }
+
+    .options {
+      flex: 1;
+      overflow-y: auto;
+      min-height: 0; /* Required for flex child scrolling */
+    }
+
+    .footer {
+      flex-shrink: 0; /* Stick to bottom, don't shrink */
+    }
   }
 </style>
 
