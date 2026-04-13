@@ -9,15 +9,12 @@ export interface SelectOptionWithNew extends SelectOption {
   new: boolean;
 }
 
-
-
 export class SelectComponent extends HTMLElement {
   private _options: SelectOption[] = [];
-  
   private _selectedKeys: string[] = []; // holds just keys
   private _selected: SelectOptionWithNew[] = []; // holds full object always in sync with _selectedKeys
-
   private _toggled: SelectOptionWithNew[] = [];
+  private _isReady: boolean = false;
 
   constructor() {
     super();
@@ -380,6 +377,36 @@ export class SelectComponent extends HTMLElement {
         source: webSelectComponent,
       });
     });
+
+    // Dispatch onLoad event to signal hydration/readiness
+    this._isReady = true;
+    this.dispatchEvent(new CustomEvent("onLoad", {
+      bubbles: true,
+      composed: true,
+      detail: { instance: this }
+    }));
+  }
+
+  public override addEventListener(
+    type: string,
+    listener: EventListenerOrEventListenerObject,
+    options?: boolean | AddEventListenerOptions
+  ) {
+    super.addEventListener(type, listener, options);
+    if (type === "onLoad" && this._isReady) {
+      setTimeout(() => {
+        const event = new CustomEvent("onLoad", {
+          bubbles: true,
+          composed: true,
+          detail: { instance: this },
+        });
+        if (typeof listener === "function") {
+          listener.call(this, event);
+        } else if (listener && typeof listener.handleEvent === "function") {
+          listener.handleEvent(event);
+        }
+      }, 0);
+    }
   }
 
 

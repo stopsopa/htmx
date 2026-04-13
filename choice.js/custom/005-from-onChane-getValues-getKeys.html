@@ -99,6 +99,13 @@
       dumpState("change_event_fired");
     }, 1000);
   });
+
+  // Test onLoad event for hydration readiness
+  selectComponent.addEventListener("onLoad", (e) => {
+    console.log("Component onLoad fired!", e);
+    // You could do initial setup here if not using attributes
+    // e.g., selectComponent.setOptions(...)
+  });
   
   document.getElementById("btn-dump").addEventListener("click", () => dumpState("manual"));
 

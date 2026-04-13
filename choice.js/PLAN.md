@@ -63,31 +63,31 @@ VERY IMPORTANT: first of all: use grug skill
    
 
 
-```
+    ```
 
-and I will be able in javascript to get
+        and I will be able in javascript to get
 
-```
+    ```
 
-const instance = ... // fill that in
-const selected = instance.getValue();
+    const instance = ... // fill that in
+    const selected = instance.getValue();
 
 
-```
+    ```
 
-also I would be able to set options at any moment with
+    also I would be able to set options at any moment with
 
-```
-const instance = ...
-instance.setOptions(k);
+    ```
+        const instance = ...
+        instance.setOptions(k);
 
-```
+    ```
 
-Or just by updating options="" with fresh json
+    Or just by updating options="" with fresh json
 
-I should be able to also set value programmatically:
+    I should be able to also set value programmatically:
 
-But I know that I will not be able to do it until instance is hydrated so I need onLoad event like
+    But I know that I will not be able to do it until instance is hydrated so I need onLoad event like
 
 ```
 
