@@ -42,6 +42,7 @@ var k = [
 <web-select-component 
     id="[optionalId]" 
     options="<%= JSON.stringify(k) %>"
+    selected="comma separated list of keys"
     multiple
     allow-new
     disabled

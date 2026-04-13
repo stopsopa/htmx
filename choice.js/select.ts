@@ -13,7 +13,10 @@ export interface SelectOptionWithNew extends SelectOption {
 
 export class SelectComponent extends HTMLElement {
   private _options: SelectOption[] = [];
-  private _selected: SelectOptionWithNew[] = [];
+  
+  private _selectedKeys: string[] = []; // holds just keys
+  private _selected: SelectOptionWithNew[] = []; // holds full object always in sync with _selectedKeys
+
   private _toggled: SelectOptionWithNew[] = [];
 
   constructor() {
@@ -254,9 +257,14 @@ export class SelectComponent extends HTMLElement {
             background: transparent;
             margin: 0;
             padding: 6px;
+            border-left: 2px solid transparent;
         }
         .options .element:hover {
             background: rgba(0, 0, 0, 0.04);
+        }
+        .options .element.selected {
+            border-left-color: var(--gcp-css-primary, #1a73e8);
+            background: rgba(0, 0, 0, 0.02);
         }
       </style>
       <div class="web-select-component">
@@ -322,26 +330,22 @@ export class SelectComponent extends HTMLElement {
       elements.forEach((opt) => opt.remove());
     });
 
-    webSelectComponent.addEventListener("click", (e) => {
+    options.addEventListener("click", (e) => {
       const target = e.target as HTMLElement;
-      // just test event, later should be removed in final implementation of the component
-      if (target.closest(".element") && !target.closest("[data-delete]")) {
-        // add one more options
-        const option = document.createElement("div");
-        option.className = "element";
-
-        const label = document.createElement("label");
-        label.textContent = "Label 1 fsfdsaf";
-
-        const divX = document.createElement("div");
-        divX.textContent = "✕";
-        option.appendChild(label);
-        option.appendChild(divX);
-
-        // append just after that one
-        const closestEl = target.closest(".element");
-        if (closestEl && closestEl.parentElement === options) {
-          options.insertBefore(option, closestEl.nextSibling);
+      const targetEl = target.closest(".element") as HTMLElement;
+      if (targetEl) {
+        const strKey = targetEl.dataset.key;
+        const option = this._options.find(o => String(o.key) === strKey);
+        
+        if (option) {
+           const toggledIndex = this._toggled.findIndex(o => o.key === option.key);
+           if (toggledIndex !== -1) {
+             this._toggled.splice(toggledIndex, 1);
+             targetEl.classList.remove("selected");
+           } else {
+             this._toggled.push({ ...option, new: false });
+             targetEl.classList.add("selected");
+           }
         }
       }
     });
@@ -355,12 +359,25 @@ export class SelectComponent extends HTMLElement {
         return;
       }
 
-      // If click came from buttons-container or element delete, skip popover
-      if (target.closest(".buttons-container") || target.closest("[data-delete]")) {
+      // If click came from buttons-container, element delete, or popup options list, skip opening popover
+      if (target.closest(".buttons-container") || target.closest("[data-delete]") || target.closest(".options")) {
         return;
       }
 
       input.focus();
+      
+      // Before opening, populate _toggled from _selected and sync DOM
+      if (!popoverEl.matches(":popover-open")) {
+        this._toggled = [...this._selected];
+        
+        const optionEls = options.querySelectorAll(".element");
+        optionEls.forEach((el: HTMLElement) => {
+          const strKey = el.dataset.key;
+          const isSelected = this._toggled.some(t => String(t.key) === strKey);
+          el.classList.toggle("selected", isSelected);
+        });
+      }
+
       (popoverEl as any).showPopover({
         source: webSelectComponent,
       });
