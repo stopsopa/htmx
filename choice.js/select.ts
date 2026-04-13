@@ -270,22 +270,6 @@ export class SelectComponent extends HTMLElement {
       <div class="web-select-component">
         <label class="floating-label">Select options</label>
         <div class="flex-list">
-          <div class="element">
-            <label>Label 1 fsfdsaf</label>
-            <div data-delete></div>
-          </div>
-          <div class="element">
-            <label>Label 2 fsfdsaf</label>
-            <div data-delete></div>
-          </div>
-          <div class="element">
-            <label>Label 3 fsfdsaf</label>
-            <div data-delete></div>
-          </div>
-          <div class="element">
-            <label>Label 4 fsfdsaf</label>
-            <div data-delete></div>
-          </div>
           <input type="text" placeholder=" " size="1" />
         </div>
         <div class="buttons-container">
@@ -297,7 +281,7 @@ export class SelectComponent extends HTMLElement {
           <div class="options">
           </div>
           <div class="footer">
-            <button type="button" class="gcp-css" popovertargetaction="hide">OK</button>
+            <button type="button" class="gcp-css" data-ok popovertargetaction="hide">OK</button>
             <button type="button" class="gcp-css white" popovertargetaction="hide">Cancel</button>
           </div>
         </div>
@@ -320,14 +304,19 @@ export class SelectComponent extends HTMLElement {
       const target = e.target as HTMLElement;
       const removeBtn = target.closest("[data-delete]");
       if (removeBtn) {
-        removeBtn.closest(".element")?.remove();
+        const element = removeBtn.closest(".element") as HTMLElement;
+        if (element) {
+          const strKey = element.dataset.key;
+          this._selectedKeys = this._selectedKeys.filter(k => k !== strKey);
+          this._reconcileSelected();
+        }
       }
     });
 
     clearBtn.addEventListener("click", (e) => {
       e.preventDefault();
-      const elements = flexList.querySelectorAll(".element");
-      elements.forEach((opt) => opt.remove());
+      this._selectedKeys = [];
+      this._reconcileSelected();
     });
 
     options.addEventListener("click", (e) => {
@@ -354,7 +343,12 @@ export class SelectComponent extends HTMLElement {
       const target = e.target as HTMLElement;
 
       // If click came from a hide button (or inside one), hide and stop
-      if (target.closest(`[popovertargetaction="hide"]`)) {
+      const hideBtn = target.closest(`[popovertargetaction="hide"]`) as HTMLElement;
+      if (hideBtn) {
+        if (hideBtn.hasAttribute("data-ok")) {
+          this._selectedKeys = this._toggled.map((t) => String(t.key));
+          this._reconcileSelected();
+        }
         (popoverEl as any).hidePopover(); // Use 'any' type cast since hidePopover is somewhat newer for strict Typescript
         return;
       }
@@ -486,6 +480,12 @@ export class SelectComponent extends HTMLElement {
     for (const item of this._selected) {
       const option = document.createElement("div");
       option.className = "element";
+      
+      if (item.key === null) {
+        option.dataset.key = "null";
+      } else {
+        option.dataset.key = String(item.key);
+      }
 
       const label = document.createElement("label");
       label.textContent = item.label;

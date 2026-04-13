@@ -5,44 +5,44 @@ VERY IMPORTANT: first of all: use grug skill
 
 
 
-I need web component which I will be able to load as esm in the browser.
-It should represent view for <select><option></option></select> better replacement
+        I need web component which I will be able to load as esm in the browser.
+        It should represent view for <select><option></option></select> better replacement
 
-it should just allow me with raw html define basic structure and allow me to edit any state of that component either by updating attributes (this will make it framwork agonostin, - react, angular, vue, svelte, htmx, lit, vanilla js, etc) or by calling particular methods on the instance of web component in js
+        it should just allow me with raw html define basic structure and allow me to edit any state of that component either by updating attributes (this will make it framwork agonostin, - react, angular, vue, svelte, htmx, lit, vanilla js, etc) or by calling particular methods on the instance of web component in js
 
-Create shadow dom for component.
+        Create shadow dom for component.
 
-```
-<script type="module">
-  import Select from "../select.js";
+        ```
+        <script type="module">
+        import Select from "../select.js";
 
-</script>  
+        </script>  
 
-// one option:
-var k = [
-    {    
-        key: null,
-        label: '--unset--',
-        selected: false,
-        new: false
-    },
-    {    
-        key: 'key1',
-        label: 'Value 1',
-        selected: true,
-        new: true,
-    },
-    {    
-        key: 'key1',
-        label: 'Value 1',
-        selected: true,
-        new: false,
-    },
-]
-<web-select-component 
-    id="[optionalId]" 
-    options="<%= JSON.stringify(k) %>"
-    selected="comma separated list of keys"
+        // one option:
+        var k = [
+            {    
+                key: null,
+                label: '--unset--',
+                selected: false,
+                new: false
+            },
+            {    
+                key: 'key1',
+                label: 'Value 1',
+                selected: true,
+                new: true,
+            },
+            {    
+                key: 'key1',
+                label: 'Value 1',
+                selected: true,
+                new: false,
+            },
+        ]
+        <web-select-component 
+            id="[optionalId]" 
+            options="<%= JSON.stringify(k) %>"
+            selected="comma separated list of keys"
     multiple
     allow-new
     disabled
