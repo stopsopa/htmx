@@ -154,6 +154,11 @@
       }
     }
   }
+  [data-popover] {
+    --popover-offset: 0px; /* NOTE: you can remove it from here and define in :root {--popover-offset: 10px;} to controll it globally */
+    width: anchor-size(width); /* Matches width of the source element passed in showPopover({ source }) */
+    box-sizing: border-box;
+  }
 </style>
 
 <center-resizer>
@@ -165,7 +170,8 @@
       <div class="error">Enter a valid user email</div>
       <div class="helper-text">Enter a valid GCP admin email</div>
     </div>
-    <div class="web-select-component" popovertarget="popover-unique-1">
+
+    <div class="web-select-component">
       <label class="floating-label">Select options</label>
       <div class="flex-list">
         <option>
@@ -190,30 +196,30 @@
         <button class="clear-btn">X</button>
         <button class="dropdown-btn">⬇️</button>
       </div>
-    </div>
 
-    <div id="popover-unique-1" class="popover center" data-popover popover>
-      <div class="filter">Filter</div>
-      <div class="options">
-        <option>
-          <label>Label 1 fsfdsaf</label>
-          <div>X</div>
-        </option>
-        <option>
-          <label>Label 1 fsfdsaf</label>
-          <div>X</div>
-        </option>
-        <option>
-          <label>Label 1 fsfdsaf</label>
-          <div>X</div>
-        </option>
-        <option>
-          <label>Label 1 fsfdsaf</label>
-          <div>X</div>
-        </option>
-        <div class="footer">
-          <button popovertargetaction="hide">Cancel</button>
-          <button popovertargetaction="hide">OK</button>
+      <div class="popover top" data-popover popover>
+        <div class="filter">Filter</div>
+        <div class="options">
+          <option>
+            <label>Label 1 fsfdsaf</label>
+            <div>X</div>
+          </option>
+          <option>
+            <label>Label 1 fsfdsaf</label>
+            <div>X</div>
+          </option>
+          <option>
+            <label>Label 1 fsfdsaf</label>
+            <div>X</div>
+          </option>
+          <option>
+            <label>Label 1 fsfdsaf</label>
+            <div>X</div>
+          </option>
+          <div class="footer">
+            <button type="button" popovertargetaction="hide">Cancel</button>
+            <button type="button" popovertargetaction="hide">OK</button>
+          </div>
         </div>
       </div>
     </div>
@@ -290,11 +296,24 @@
     options.forEach((opt) => opt.remove());
   });
 
+  const popoverEl = webSelectComponent.querySelector("[data-popover]");
+
   webSelectComponent.addEventListener("click", (e) => {
+    // If click came from a hide button (or inside one), hide and stop
+    if (e.target.closest(`[popovertargetaction="hide"]`)) {
+      popoverEl.hidePopover();
+      return;
+    }
+
+    // If click came from buttons-container or option X, skip popover
     if (e.target.closest(".buttons-container") || e.target.closest("option div")) {
       return;
     }
+
     input.focus();
+    popoverEl.showPopover({
+      source: webSelectComponent,
+    });
   });
   // Auto-resize input based on content
   const measurer = document.createElement("span");
