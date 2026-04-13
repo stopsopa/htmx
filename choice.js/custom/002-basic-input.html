@@ -50,7 +50,7 @@
 
     /* Float condition */
     &:focus-within .floating-label,
-    &:has(.chip) .floating-label,
+    &:has(.element) .floating-label,
     &:has(input:not(:placeholder-shown)) .floating-label {
       top: 0;
       transform: translateY(-50%);
@@ -125,7 +125,7 @@
       }
     }
 
-    .chip {
+    .element {
       display: flex;
       align-items: center;
       background: rgb(0 0 0 / 12%);
@@ -193,6 +193,7 @@
     }
   }
 </style>
+<textarea></textarea>
 
 <center-resizer>
   <form>
@@ -207,20 +208,20 @@
     <div class="web-select-component">
       <label class="floating-label">Select options</label>
       <div class="flex-list">
-        <div class="chip">
+        <div class="element">
           <label>Label 1 fsfdsaf</label>
           <div data-delete></div>
         </div>
-        <div class="chip">
-          <label>Label 1 fsfdsaf</label>
+        <div class="element">
+          <label>Label 2 fsfdsaf</label>
           <div data-delete></div>
         </div>
-        <div class="chip">
-          <label>Label 1 fsfdsaf</label>
+        <div class="element">
+          <label>Label 3 fsfdsaf</label>
           <div data-delete></div>
         </div>
-        <div class="chip">
-          <label>Label 1 fsfdsaf</label>
+        <div class="element">
+          <label>Label 4 fsfdsaf</label>
           <div data-delete></div>
         </div>
         <input type="text" placeholder=" " size="1" />
@@ -232,20 +233,20 @@
 
       <div class="popover bottom" data-popover popover>
         <div class="options">
-          <div class="chip">
+          <div class="element">
             <label>Label 1 fsfdsaf</label>
             <div>X</div>
           </div>
-          <div class="chip">
-            <label>Label 1 fsfdsaf</label>
+          <div class="element">
+            <label>Label 2 fsfdsaf</label>
             <div>X</div>
           </div>
-          <div class="chip">
-            <label>Label 1 fsfdsaf</label>
+          <div class="element">
+            <label>Label 3 fsfdsaf</label>
             <div>X</div>
           </div>
-          <div class="chip">
-            <label>Label 1 fsfdsaf</label>
+          <div class="element">
+            <label>Label 4 fsfdsaf</label>
             <div>X</div>
           </div>
         </div>
@@ -307,7 +308,7 @@
     input.value = "";
 
     const option = document.createElement("div");
-    option.className = "chip";
+    option.className = "element";
 
     const label = document.createElement("label");
     label.textContent = value;
@@ -324,12 +325,12 @@
   flexList.addEventListener("click", (e) => {
     const removeBtn = e.target.closest("[data-delete]");
     if (removeBtn) {
-      removeBtn.closest(".chip").remove();
+      removeBtn.closest(".element").remove();
     }
   });
 
   clearBtn.addEventListener("click", () => {
-    const options = flexList.querySelectorAll(".chip");
+    const options = flexList.querySelectorAll(".element");
     options.forEach((opt) => opt.remove());
   });
 
@@ -337,14 +338,14 @@
 
   webSelectComponent.addEventListener("click", (e) => {
     // just test event, later should be removed in final implementation of the component
-    if (e.target.closest(".chip")) {
-      // <div class="chip">
+    if (e.target.closest(".element")) {
+      // <div class="element">
       //   <label>Label 1 fsfdsaf</label>
       //   <div data-delete></div>
       // </div>
       // add one more options
       const option = document.createElement("div");
-      option.className = "chip";
+      option.className = "element";
 
       const label = document.createElement("label");
       label.textContent = "Label 1 fsfdsaf";
@@ -355,7 +356,7 @@
       option.appendChild(divX);
 
       // append just after that one
-      options.insertBefore(option, e.target.closest(".chip").nextSibling);
+      options.insertBefore(option, e.target.closest(".element").nextSibling);
     }
   });
   webSelectComponent.addEventListener("click", (e) => {
