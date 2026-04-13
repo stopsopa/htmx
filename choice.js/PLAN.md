@@ -1,3 +1,7 @@
+first of all: use grug skill
+
+
+
 I need web component which I will be able to load as esm in the browser.
 It should represent view for <select><option></option></select> better replacement
 
