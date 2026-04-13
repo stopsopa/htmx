@@ -338,6 +338,10 @@ export class SelectComponent extends HTMLElement {
       }
     });
 
+    input.addEventListener("input", () => {
+      this._openPopover();
+    });
+
     webSelectComponent.addEventListener("click", (e) => {
       const target = e.target as HTMLElement;
 
@@ -359,23 +363,7 @@ export class SelectComponent extends HTMLElement {
       }
 
       input.focus();
-      
-      // Before opening, populate _toggled from _selected and sync DOM
-      if (!popoverEl.matches(":popover-open")) {
-        this._toggled = [...this._selected];
-        
-        const optionEls = options.querySelectorAll(".element");
-        optionEls.forEach((el: Element) => {
-          const htmlEl = el as HTMLElement;
-          const strKey = htmlEl.dataset.key;
-          const isSelected = this._toggled.some(t => String(t.key) === strKey);
-          htmlEl.classList.toggle("selected", isSelected);
-        });
-      }
-
-      (popoverEl as any).showPopover({
-        source: webSelectComponent,
-      });
+      this._openPopover();
     });
 
     // Dispatch onLoad event to signal hydration/readiness
@@ -607,6 +595,29 @@ export class SelectComponent extends HTMLElement {
       element.appendChild(label);
       optionsContainer.appendChild(element);
     }
+  }
+
+  private _openPopover() {
+    const shadow = this.shadowRoot!;
+    const popoverEl = shadow.querySelector("[data-popover]") as HTMLElement;
+    const options = shadow.querySelector(".options") as HTMLElement;
+    const webSelectComponent = shadow.querySelector(".web-select-component") as HTMLElement;
+
+    if (!popoverEl.matches(":popover-open")) {
+      this._toggled = [...this._selected];
+      
+      const optionEls = options.querySelectorAll(".element");
+      optionEls.forEach((el: Element) => {
+        const htmlEl = el as HTMLElement;
+        const strKey = htmlEl.dataset.key;
+        const isSelected = this._toggled.some(t => String(t.key) === strKey);
+        htmlEl.classList.toggle("selected", isSelected);
+      });
+    }
+
+    (popoverEl as any).showPopover({
+      source: webSelectComponent,
+    });
   }
 }
 
