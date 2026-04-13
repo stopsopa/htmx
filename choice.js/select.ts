@@ -309,6 +309,7 @@ export class SelectComponent extends HTMLElement {
           const strKey = element.dataset.key;
           this._selectedKeys = this._selectedKeys.filter(k => k !== strKey);
           this._reconcileSelected();
+          this.dispatchEvent(new Event("change", { bubbles: true, composed: true }));
         }
       }
     });
@@ -317,6 +318,7 @@ export class SelectComponent extends HTMLElement {
       e.preventDefault();
       this._selectedKeys = [];
       this._reconcileSelected();
+      this.dispatchEvent(new Event("change", { bubbles: true, composed: true }));
     });
 
     options.addEventListener("click", (e) => {
@@ -348,6 +350,7 @@ export class SelectComponent extends HTMLElement {
         if (hideBtn.hasAttribute("data-ok")) {
           this._selectedKeys = this._toggled.map((t) => String(t.key));
           this._reconcileSelected();
+          this.dispatchEvent(new Event("change", { bubbles: true, composed: true }));
         }
         (popoverEl as any).hidePopover(); // Use 'any' type cast since hidePopover is somewhat newer for strict Typescript
         return;
@@ -379,28 +382,7 @@ export class SelectComponent extends HTMLElement {
     });
   }
 
-  // A method to push new token programmatically
-  public addValue(value: string) {
-    if (!value) return;
 
-    const shadow = this.shadowRoot!;
-    const flexList = shadow.querySelector(".flex-list") as HTMLElement;
-    const input = shadow.querySelector("input") as HTMLInputElement;
-
-    const option = document.createElement("div");
-    option.className = "element";
-
-    const label = document.createElement("label");
-    label.textContent = value;
-
-    const divX = document.createElement("div");
-    divX.setAttribute("data-delete", "");
-
-    option.appendChild(label);
-    option.appendChild(divX);
-
-    flexList.insertBefore(option, input);
-  }
 
   static get observedAttributes() {
     return ["options", "selected"];
@@ -426,9 +408,24 @@ export class SelectComponent extends HTMLElement {
     }
   }
 
-  public setSelected(keys: string[]) {
+  private _onChangeCallback: EventListener | null = null;
+  
+  set onchange(handler: EventListener | null) {
+    if (this._onChangeCallback) this.removeEventListener("change", this._onChangeCallback);
+    this._onChangeCallback = handler;
+    if (handler) this.addEventListener("change", handler);
+  }
+  
+  set onChange(handler: EventListener | null) {
+    this.onchange = handler;
+  }
+
+  public setSelected(keys: string[], dispatch = true) {
     this._selectedKeys = keys;
     this._reconcileSelected();
+    if (dispatch) {
+      this.dispatchEvent(new Event("change", { bubbles: true, composed: true }));
+    }
   }
 
   public getValues(): SelectOptionWithNew[] {
