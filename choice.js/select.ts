@@ -2,7 +2,6 @@ export interface SelectOption {
   key: string | number | null;
   label: string;
   selected: boolean;
-  new: boolean;
 }
 
 export class SelectComponent extends HTMLElement {
@@ -279,18 +278,6 @@ export class SelectComponent extends HTMLElement {
 
         <div class="popover bottom" data-popover popover>
           <div class="options">
-            <div class="element">
-              <label>Label 1 fsfdsaf</label>
-            </div>
-            <div class="element">
-              <label>Label 2 fsfdsaf</label>
-            </div>
-            <div class="element">
-              <label>Label 3 fsfdsaf</label>
-            </div>
-            <div class="element">
-              <label>Label 4 fsfdsaf</label>
-            </div>
           </div>
           <div class="footer">
             <button type="button" class="gcp-css" popovertargetaction="hide">OK</button>
@@ -452,7 +439,37 @@ export class SelectComponent extends HTMLElement {
     }
 
     this._options = options;
-    // We will render options later
+    this._renderOptions();
+  }
+
+  private _renderOptions() {
+    if (!this.shadowRoot) return;
+    
+    const optionsContainer = this.shadowRoot.querySelector(".options");
+    if (!optionsContainer) return;
+
+    optionsContainer.innerHTML = "";
+
+    for (const opt of this._options) {
+      const element = document.createElement("div");
+      element.classList.add("element");
+      
+      if (opt.selected) {
+        element.classList.add("selected");
+      }
+      
+      if (opt.key === null) {
+        element.dataset.key = "";
+      } else {
+        element.dataset.key = String(opt.key);
+      }
+      
+      const label = document.createElement("label");
+      label.textContent = opt.label;
+      
+      element.appendChild(label);
+      optionsContainer.appendChild(element);
+    }
   }
 }
 
