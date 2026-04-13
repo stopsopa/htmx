@@ -1,3 +1,4 @@
+<link rel="stylesheet" href="https://stopsopa.github.io/pages/js/popper/html-vanilla/popover.css" />
 <style>
   .web-select-component {
     position: relative;
@@ -164,7 +165,7 @@
       <div class="error">Enter a valid user email</div>
       <div class="helper-text">Enter a valid GCP admin email</div>
     </div>
-    <div class="web-select-component">
+    <div class="web-select-component" popovertarget="popover-unique-1">
       <label class="floating-label">Select options</label>
       <div class="flex-list">
         <option>
@@ -188,6 +189,32 @@
       <div class="buttons-container">
         <button class="clear-btn">X</button>
         <button class="dropdown-btn">⬇️</button>
+      </div>
+    </div>
+
+    <div id="popover-unique-1" class="popover center" data-popover popover>
+      <div class="filter">Filter</div>
+      <div class="options">
+        <option>
+          <label>Label 1 fsfdsaf</label>
+          <div>X</div>
+        </option>
+        <option>
+          <label>Label 1 fsfdsaf</label>
+          <div>X</div>
+        </option>
+        <option>
+          <label>Label 1 fsfdsaf</label>
+          <div>X</div>
+        </option>
+        <option>
+          <label>Label 1 fsfdsaf</label>
+          <div>X</div>
+        </option>
+        <div class="footer">
+          <button popovertargetaction="hide">Cancel</button>
+          <button popovertargetaction="hide">OK</button>
+        </div>
       </div>
     </div>
   </form>
