@@ -158,9 +158,12 @@
     --popover-offset: 0px; /* NOTE: you can remove it from here and define in :root {--popover-offset: 10px;} to controll it globally */
     width: anchor-size(width); /* Matches width of the source element passed in showPopover({ source }) */
     box-sizing: border-box;
-    display: flex;
     flex-direction: column;
-    max-height: 700px;
+    max-height: 300px;
+
+    &:popover-open {
+      display: flex; /* Only apply flex when popover is shown */
+    }
 
     .filter {
       flex-shrink: 0; /* Stick to top, don't shrink */
@@ -174,6 +177,7 @@
 
     .footer {
       flex-shrink: 0; /* Stick to bottom, don't shrink */
+      padding-top: 4px;
     }
   }
 </style>
@@ -215,7 +219,6 @@
       </div>
 
       <div class="popover bottom" data-popover popover>
-        <div class="filter">Filter</div>
         <div class="options">
           <option>
             <label>Label 1 fsfdsaf</label>
@@ -233,10 +236,10 @@
             <label>Label 1 fsfdsaf</label>
             <div>X</div>
           </option>
-          <div class="footer">
-            <button type="button" popovertargetaction="hide">Cancel</button>
-            <button type="button" popovertargetaction="hide">OK</button>
-          </div>
+        </div>
+        <div class="footer">
+          <button type="button" class="gcp-css" popovertargetaction="hide">OK</button>
+          <button type="button" class="gcp-css white" popovertargetaction="hide">Cancel</button>
         </div>
       </div>
     </div>
@@ -256,6 +259,7 @@
   const input = flexList.querySelector("input");
   const clearBtn = webSelectComponent.querySelector(".clear-btn");
   const form = document.querySelector("form");
+  const options = webSelectComponent.querySelector(".options");
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -315,6 +319,28 @@
 
   const popoverEl = webSelectComponent.querySelector("[data-popover]");
 
+  webSelectComponent.addEventListener("click", (e) => {
+    // just test event, later should be removed in final implementation of the component
+    if (e.target.closest("option")) {
+      // <option>
+      //   <label>Label 1 fsfdsaf</label>
+      //   <div>X</div>
+      // </option>
+      // add one more options
+      const option = document.createElement("option");
+
+      const label = document.createElement("label");
+      label.textContent = "Label 1 fsfdsaf";
+
+      const divX = document.createElement("div");
+      divX.textContent = "X";
+      option.appendChild(label);
+      option.appendChild(divX);
+
+      // append just after that one
+      options.insertBefore(option, e.target.closest("option").nextSibling);
+    }
+  });
   webSelectComponent.addEventListener("click", (e) => {
     // If click came from a hide button (or inside one), hide and stop
     if (e.target.closest(`[popovertargetaction="hide"]`)) {
