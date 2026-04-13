@@ -95,7 +95,9 @@
 
   // Hook up onChange standard event listener
   selectComponent.addEventListener("change", (e) => {
-    dumpState("change_event_fired");
+    setTimeout(() => {
+      dumpState("change_event_fired");
+    }, 1000);
   });
   
   document.getElementById("btn-dump").addEventListener("click", () => dumpState("manual"));
