@@ -50,7 +50,7 @@
 
     /* Float condition */
     &:focus-within .floating-label,
-    &:has(option) .floating-label,
+    &:has(.chip) .floating-label,
     &:has(input:not(:placeholder-shown)) .floating-label {
       top: 0;
       transform: translateY(-50%);
@@ -125,7 +125,7 @@
       }
     }
 
-    option {
+    .chip {
       display: flex;
       align-items: center;
       background: rgb(0 0 0 / 12%);
@@ -136,18 +136,32 @@
       margin-left: -4px;
       margin-right: 5px;
 
-      div {
+      [data-delete] {
         cursor: pointer;
-        margin-left: 6px;
-        font-size: 10px;
-        font-weight: bold;
+        margin-left: 4px;
+        width: 14px;
+        height: 14px;
+        min-width: 14px;
+        min-height: 14px;
+        flex-shrink: 0;
         display: flex;
         align-items: center;
         justify-content: center;
-        opacity: 0.6;
+        border-radius: 50%;
+
+        &::before {
+          content: "✕";
+          font-size: 10px;
+          line-height: 1;
+          color: rgba(0, 0, 0, 0.45);
+        }
 
         &:hover {
-          opacity: 1;
+          background-color: rgba(0, 0, 0, 0.08);
+
+          &::before {
+            color: rgba(0, 0, 0, 0.85);
+          }
         }
       }
     }
@@ -193,22 +207,22 @@
     <div class="web-select-component">
       <label class="floating-label">Select options</label>
       <div class="flex-list">
-        <option>
+        <div class="chip">
           <label>Label 1 fsfdsaf</label>
-          <div>X</div>
-        </option>
-        <option>
+          <div data-delete></div>
+        </div>
+        <div class="chip">
           <label>Label 1 fsfdsaf</label>
-          <div>X</div>
-        </option>
-        <option>
+          <div data-delete></div>
+        </div>
+        <div class="chip">
           <label>Label 1 fsfdsaf</label>
-          <div>X</div>
-        </option>
-        <option>
+          <div data-delete></div>
+        </div>
+        <div class="chip">
           <label>Label 1 fsfdsaf</label>
-          <div>X</div>
-        </option>
+          <div data-delete></div>
+        </div>
         <input type="text" placeholder=" " size="1" />
       </div>
       <div class="buttons-container">
@@ -218,22 +232,22 @@
 
       <div class="popover bottom" data-popover popover>
         <div class="options">
-          <option>
+          <div class="chip">
             <label>Label 1 fsfdsaf</label>
             <div>X</div>
-          </option>
-          <option>
+          </div>
+          <div class="chip">
             <label>Label 1 fsfdsaf</label>
             <div>X</div>
-          </option>
-          <option>
+          </div>
+          <div class="chip">
             <label>Label 1 fsfdsaf</label>
             <div>X</div>
-          </option>
-          <option>
+          </div>
+          <div class="chip">
             <label>Label 1 fsfdsaf</label>
             <div>X</div>
-          </option>
+          </div>
         </div>
         <div class="footer">
           <button type="button" class="gcp-css" popovertargetaction="hide">OK</button>
@@ -292,16 +306,13 @@
     }
     input.value = "";
 
-    const option = document.createElement("option");
+    const option = document.createElement("div");
+    option.className = "chip";
 
     const label = document.createElement("label");
     label.textContent = value;
 
     const divX = document.createElement("div");
-    divX.textContent = "X";
-    divX.addEventListener("click", () => {
-      option.remove();
-    });
 
     option.appendChild(label);
     option.appendChild(divX);
@@ -309,8 +320,16 @@
     flexList.insertBefore(option, input);
   });
 
+  // Delegated handler: clicking any option's div removes that option
+  flexList.addEventListener("click", (e) => {
+    const removeBtn = e.target.closest("[data-delete]");
+    if (removeBtn) {
+      removeBtn.closest(".chip").remove();
+    }
+  });
+
   clearBtn.addEventListener("click", () => {
-    const options = flexList.querySelectorAll("option");
+    const options = flexList.querySelectorAll(".chip");
     options.forEach((opt) => opt.remove());
   });
 
@@ -318,13 +337,14 @@
 
   webSelectComponent.addEventListener("click", (e) => {
     // just test event, later should be removed in final implementation of the component
-    if (e.target.closest("option")) {
-      // <option>
+    if (e.target.closest(".chip")) {
+      // <div class="chip">
       //   <label>Label 1 fsfdsaf</label>
-      //   <div>X</div>
-      // </option>
+      //   <div data-delete></div>
+      // </div>
       // add one more options
-      const option = document.createElement("option");
+      const option = document.createElement("div");
+      option.className = "chip";
 
       const label = document.createElement("label");
       label.textContent = "Label 1 fsfdsaf";
@@ -335,7 +355,7 @@
       option.appendChild(divX);
 
       // append just after that one
-      options.insertBefore(option, e.target.closest("option").nextSibling);
+      options.insertBefore(option, e.target.closest(".chip").nextSibling);
     }
   });
   webSelectComponent.addEventListener("click", (e) => {
@@ -346,7 +366,7 @@
     }
 
     // If click came from buttons-container or option X, skip popover
-    if (e.target.closest(".buttons-container") || e.target.closest("option div")) {
+    if (e.target.closest(".buttons-container") || e.target.closest("[data-delete]")) {
       return;
     }
 
