@@ -86,9 +86,7 @@
         border: none;
         outline: none;
         background: transparent;
-        flex-grow: 0; /* Don't grow — width is set by JS */
-        flex-shrink: 0;
-        width: 1px; /* Start nearly invisible */
+        field-sizing: content; /* Grows with typed content — no JS needed */
         min-width: 1px;
         padding-left: 0;
         padding-right: 0;
@@ -293,7 +291,6 @@
       return;
     }
     input.value = "";
-    resizeInput();
 
     const option = document.createElement("option");
 
@@ -358,16 +355,4 @@
       source: webSelectComponent,
     });
   });
-  // Auto-resize input based on content
-  const measurer = document.createElement("span");
-  measurer.style.cssText = "position:absolute;visibility:hidden;white-space:pre;font:inherit;padding:0;";
-  webSelectComponent.appendChild(measurer);
-
-  function resizeInput() {
-    measurer.textContent = input.value || "";
-    input.style.width = Math.max(1, measurer.offsetWidth) + "px";
-  }
-
-  input.addEventListener("input", resizeInput);
-  resizeInput();
 </script>
