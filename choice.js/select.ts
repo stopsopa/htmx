@@ -1,11 +1,20 @@
+export interface SelectOption {
+  key: string | number | null;
+  label: string;
+  selected: boolean;
+  new: boolean;
+}
+
 export class SelectComponent extends HTMLElement {
+  private _options: SelectOption[] = [];
+
   constructor() {
     super();
     this.attachShadow({ mode: "open" });
 
     const template = document.createElement("template");
     template.innerHTML = `
-      <link rel="stylesheet" href="https://stopsopa.github.io/pages/js/popper/html-vanilla/popover.css" />
+      <link rel="stylesheet"   href="https://stopsopa.github.io/pages/js/popper/html-vanilla/popover.css" />
       <style>
         .web-select-component {
           position: relative;
@@ -347,7 +356,7 @@ export class SelectComponent extends HTMLElement {
 
     webSelectComponent.addEventListener("click", (e) => {
       const target = e.target as HTMLElement;
-      
+
       // If click came from a hide button (or inside one), hide and stop
       if (target.closest(`[popovertargetaction="hide"]`)) {
         (popoverEl as any).hidePopover(); // Use 'any' type cast since hidePopover is somewhat newer for strict Typescript
@@ -387,6 +396,64 @@ export class SelectComponent extends HTMLElement {
     option.appendChild(divX);
 
     flexList.insertBefore(option, input);
+  }
+
+  static get observedAttributes() {
+    return ["options"];
+  }
+
+  attributeChangedCallback(name: string, oldValue: string, newValue: string) {
+    if (name === "options" && oldValue !== newValue) {
+      if (newValue) {
+        try {
+          const parsed = JSON.parse(newValue);
+          this.setOptions(parsed);
+        } catch (e) {
+          console.error("<select-component> Invalid JSON passed to 'options' attribute", e);
+        }
+      } else {
+        this.setOptions([]);
+      }
+    }
+  }
+
+  public setOptions(options: SelectOption[]) {
+    if (!Array.isArray(options)) {
+      throw new Error("<select-component> error: options must be an array");
+    }
+
+    const keySet = new Set();
+    let nullKeyCount = 0;
+
+    for (const opt of options) {
+      // Validate key
+      if (opt.key === null) {
+        nullKeyCount += 1;
+        if (nullKeyCount > 1) {
+          throw new Error("<select-component> error: multiple null keys are not allowed");
+        }
+      } else if (typeof opt.key !== "string" && typeof opt.key !== "number") {
+        throw new Error("<select-component> error: option key must be a string, number, or null");
+      } else {
+        if (keySet.has(opt.key)) {
+          throw new Error(`<select-component> error: duplicate key found: ${opt.key}`);
+        }
+        keySet.add(opt.key);
+      }
+
+      // Validate label
+      if (typeof opt.label !== "string" || opt.label.trim() === "") {
+        throw new Error("<select-component> error: label must be a non-empty string");
+      }
+
+      // Validate selected
+      if (typeof opt.selected !== "boolean") {
+        throw new Error("<select-component> error: selected must be a present boolean");
+      }
+    }
+
+    this._options = options;
+    // We will render options later
   }
 }
 
