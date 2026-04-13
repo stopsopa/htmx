@@ -425,30 +425,33 @@ export class SelectComponent extends HTMLElement {
     const keySet = new Set();
     let nullKeyCount = 0;
 
-    for (const opt of options) {
+    for (let i = 0; i < options.length; i++) {
+      const opt = options[i];
+      const dump = `Index: ${i}, Element: ${JSON.stringify(opt)}`;
+
       // Validate key
       if (opt.key === null) {
         nullKeyCount += 1;
         if (nullKeyCount > 1) {
-          throw new Error("<select-component> error: multiple null keys are not allowed");
+          throw new Error(`<select-component> error: multiple null keys are not allowed. ${dump}`);
         }
       } else if (typeof opt.key !== "string" && typeof opt.key !== "number") {
-        throw new Error("<select-component> error: option key must be a string, number, or null");
+        throw new Error(`<select-component> error: option key must be a string, number, or null. ${dump}`);
       } else {
         if (keySet.has(opt.key)) {
-          throw new Error(`<select-component> error: duplicate key found: ${opt.key}`);
+          throw new Error(`<select-component> error: duplicate key found: ${opt.key}. ${dump}`);
         }
         keySet.add(opt.key);
       }
 
       // Validate label
       if (typeof opt.label !== "string" || opt.label.trim() === "") {
-        throw new Error("<select-component> error: label must be a non-empty string");
+        throw new Error(`<select-component> error: label must be a non-empty string. ${dump}`);
       }
 
       // Validate selected
       if (typeof opt.selected !== "boolean") {
-        throw new Error("<select-component> error: selected must be a present boolean");
+        throw new Error(`<select-component> error: selected must be a present boolean. ${dump}`);
       }
     }
 
