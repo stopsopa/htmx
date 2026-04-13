@@ -89,37 +89,37 @@ VERY IMPORTANT: first of all: use grug skill
 
     But I know that I will not be able to do it until instance is hydrated so I need onLoad event like
 
-```
+    ```
 
-    const editor = document.querySelector("...");
+        const editor = document.querySelector("...");
 
-    editor.addEventListener("onLoad", () => {
-        instance.setOptions(k); // now let's interact with component
-        instance.setSelected(['key1', 'key2']);
-    });
-```
+        editor.addEventListener("onLoad", () => {
+            instance.setOptions(k); // now let's interact with component
+            instance.setSelected(['key1', 'key2']);
+        });
+    ```
 
-Component should also make validation of option values. 
+    Component should also make validation of option values. 
 
-if label or value is missing in any object then thorw clear information like
+    if label or value is missing in any object then thorw clear information like
 
-```
-throw new Error(`<select-component> error: ...`);
-```
+    ```
+    throw new Error(`<select-component> error: ...`);
+    ```
 
-or multiple null values are present
+    or multiple null values are present
 
-- key can be null (just one option with null - optional), otherwise it can be unique string or unique number
-- label have to be string only, non empty
-- selected have to be boolean - when and have to be present, only one is allowed if no 'multiple' argument is present
-- key have to be unique, in options, but key can be selected multiple time if we allow that in onSelectAdd event - by default it will not be allowed, unless overwritten
+    - key can be null (just one option with null - optional), otherwise it can be unique string or unique number
+    - label have to be string only, non empty
+    - selected have to be boolean - when and have to be present, only one is allowed if no 'multiple' argument is present
+    - key have to be unique, in options, but key can be selected multiple time if we allow that in onSelectAdd event - by default it will not be allowed, unless overwritten
 - new flag indicates if option is new (not present in original data and created just now via this component), in that mode typed value will be used as label and id at the same time, it is not allowed to create when object by this id exist in loaded options (compare by key) and just don't add to the list if present, ignore user pressing enter, just demand futher editing
 
 
 # other methods and events
 ```
-instance.setSelected(['key1', 'key2']) -- always array if multiple or not
-  just don't allow [null, 'key1', 'key2', ...] - either [null] or ['key1', 'key2', ...]
+    instance.setSelected(['key1', 'key2']) -- always array if multiple or not
+        just don't allow [null, 'key1', 'key2', ...] - either [null] or ['key1', 'key2', ...]
 instance.setMultiple(true) -- enable multiple mode
 instance.setMultiple(false) -- disable multiple mode
 instance.setAllowNew(true) -- enable allow new mode
@@ -133,20 +133,20 @@ instance.setError(true) -- show error styling
 
 
 
-instance.addEventListener('change', (e) => {
-    // where 
-    e.detail = {
-        mode: 'selection|attribute',
-        selected: [ { key: 'key1', label: 'Value 1', new: false }, ... ], // list just selected
-        multiple: true/false,
-        allowNew: true/false,
-        disabled: true/false,
-        loader: true/false,
-        clearable: true/false,
-        error: true/false,
-    }
-});
-// it should be triggered on any change, to any attibute or selection change
+    instance.addEventListener('change', (e) => {
+        // where 
+        e.detail = {
+            mode: 'selection|attribute',
+            selected: [ { key: 'key1', label: 'Value 1', new: false }, ... ], // list just selected
+            multiple: true/false,
+            allowNew: true/false,
+            disabled: true/false,
+            loader: true/false,
+            clearable: true/false,
+            error: true/false,
+        }
+    });
+    // it should be triggered on any change, to any attibute or selection change
 
 instance.addEventListener('error', (e) => {
     console.log(e.detail); // { message: '...' }
