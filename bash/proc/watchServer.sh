@@ -42,8 +42,13 @@ while true; do
     # Wait for file change using the existing tool
     echo "👀 Watching: ${WATCH_FILE}"
     NODE_OPTIONS="" node bash/fs/watch.cjs "${WATCH_FILE}"
+    WATCH_EXIT_CODE=$?
     
-    echo "♻️  Changes detected, restarting..."
+    if [ $WATCH_EXIT_CODE -eq 0 ]; then
+        echo "♻️  Changes detected in file, restarting..."
+    else
+        echo "⌨️  Manual interruption (keypress), restarting on demand..."
+    fi
     
     # Kill the background process and wait for it to exit
     kill ${PID} 2>/dev/null
