@@ -9,149 +9,149 @@
     background: #fff;
     margin-bottom: 19px;
     cursor: text;
-  }
 
-  .web-select-component::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    border-radius: 4px;
-    box-shadow: 0 0 0 1px var(--gcp-css-border, #99999b);
-    transition: box-shadow var(--gcp-css-transition, 150ms cubic-bezier(0.4, 0, 0.2, 1));
-    pointer-events: none;
-    z-index: 0;
-  }
+    &::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      border-radius: 4px;
+      box-shadow: 0 0 0 1px var(--gcp-css-border, #99999b);
+      transition: box-shadow var(--gcp-css-transition, 150ms cubic-bezier(0.4, 0, 0.2, 1));
+      pointer-events: none;
+      z-index: 0;
+    }
 
-  .web-select-component:focus-within::after {
-    box-shadow: 0 0 0 2px var(--gcp-css-primary, #1a73e8);
-  }
+    &:focus-within::after {
+      box-shadow: 0 0 0 2px var(--gcp-css-primary, #1a73e8);
+    }
 
-  .web-select-component .floating-label {
-    position: absolute;
-    left: 0;
-    margin-left: 7px;
-    top: 9px; /* Matches standard gcp-css label alignment */
-    font-size: 16px;
-    color: var(--gcp-css-gray-text, #5f6368);
-    pointer-events: none;
-    transition:
-      transform var(--gcp-css-transition, 150ms),
-      font-size var(--gcp-css-transition, 150ms),
-      color var(--gcp-css-transition, 150ms),
-      top var(--gcp-css-transition, 150ms);
-    background: #fff;
-    padding: 0 4px;
-    z-index: 3;
-    line-height: 1;
-  }
+    .floating-label {
+      position: absolute;
+      left: 0;
+      margin-left: 7px;
+      top: 9px; /* Matches standard gcp-css label alignment */
+      font-size: 16px;
+      color: var(--gcp-css-gray-text, #5f6368);
+      pointer-events: none;
+      transition:
+        transform var(--gcp-css-transition, 150ms),
+        font-size var(--gcp-css-transition, 150ms),
+        color var(--gcp-css-transition, 150ms),
+        top var(--gcp-css-transition, 150ms);
+      background: #fff;
+      padding: 0 4px;
+      z-index: 3;
+      line-height: 1;
+    }
 
-  /* Float condition */
-  .web-select-component:focus-within .floating-label,
-  .web-select-component:has(option) .floating-label,
-  .web-select-component:has(input:not(:placeholder-shown)) .floating-label {
-    top: 0;
-    transform: translateY(-50%);
-    font-size: 12px;
-  }
+    /* Float condition */
+    &:focus-within .floating-label,
+    &:has(option) .floating-label,
+    &:has(input:not(:placeholder-shown)) .floating-label {
+      top: 0;
+      transform: translateY(-50%);
+      font-size: 12px;
+    }
 
-  .web-select-component .flex-list {
-    display: flex;
-    flex-wrap: wrap;
-    flex-grow: 1;
-    row-gap: 0; /* Option margins handle vertical spacing */
-    column-gap: 6px;
-    align-items: center;
-    z-index: 1;
-    min-width: 0;
-    padding: 0;
-    padding-left: 12px;
-    padding-top: 2px;
-    padding-bottom: 2px;
-  }
+    .flex-list {
+      display: flex;
+      flex-wrap: wrap;
+      flex-grow: 1;
+      row-gap: 0; /* Option margins handle vertical spacing */
+      column-gap: 6px;
+      align-items: center;
+      z-index: 1;
+      min-width: 0;
+      padding: 0;
+      padding-left: 12px;
+      padding-top: 2px;
+      padding-bottom: 2px;
 
-  /* Shared vertical sizing for all direct children of flex-list */
-  .web-select-component .flex-list > * {
-    font-size: 16px;
-    line-height: 1.15;
-    padding-top: 3px;
-    padding-bottom: 3px;
-    box-sizing: border-box;
-    margin-top: 3px;
-    margin-bottom: 3px;
-  }
+      /* Shared vertical sizing for all direct children */
+      > * {
+        font-size: 16px;
+        line-height: 1.15;
+        padding-top: 3px;
+        padding-bottom: 3px;
+        box-sizing: border-box;
+        margin-top: 3px;
+        margin-bottom: 3px;
+      }
 
-  .web-select-component .flex-list input {
-    border: none;
-    outline: none;
-    background: transparent;
-    flex-grow: 0; /* Don't grow — width is set by JS */
-    flex-shrink: 0;
-    width: 1px; /* Start nearly invisible */
-    min-width: 1px;
-    padding-left: 0;
-    padding-right: 0;
-    font-family: inherit;
-    color: inherit;
-  }
+      input {
+        border: none;
+        outline: none;
+        background: transparent;
+        flex-grow: 0; /* Don't grow — width is set by JS */
+        flex-shrink: 0;
+        width: 1px; /* Start nearly invisible */
+        min-width: 1px;
+        padding-left: 0;
+        padding-right: 0;
+        font-family: inherit;
+        color: inherit;
 
-  .web-select-component .flex-list input::placeholder {
-    color: transparent;
-  }
+        &::placeholder {
+          color: transparent;
+        }
+      }
+    }
 
-  .web-select-component .buttons-container {
-    display: flex;
-    align-items: center;
-    margin-left: auto;
-    padding-left: 4px;
-    z-index: 2;
-    flex-shrink: 0;
-  }
+    .buttons-container {
+      display: flex;
+      align-items: center;
+      margin-left: auto;
+      padding-left: 4px;
+      z-index: 2;
+      flex-shrink: 0;
 
-  .web-select-component .buttons-container button {
-    background: none;
-    border: none;
-    cursor: pointer;
-    font-size: 14px;
-    padding: 4px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--gcp-css-gray-text, #5f6368);
-    line-height: 1;
-  }
+      button {
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-size: 14px;
+        padding: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--gcp-css-gray-text, #5f6368);
+        line-height: 1;
 
-  .web-select-component .buttons-container button:hover {
-    color: #333;
-  }
+        &:hover {
+          color: #333;
+        }
+      }
+    }
 
-  .web-select-component option {
-    display: flex;
-    align-items: center;
-    background: rgb(0 0 0 / 12%);
-    border-radius: 2px;
-    padding-left: 4px;
-    padding-right: 5px;
-    color: rgba(0, 0, 0, 0.88);
-    margin-left: -4px;
-    margin-right: 5px;
-  }
+    option {
+      display: flex;
+      align-items: center;
+      background: rgb(0 0 0 / 12%);
+      border-radius: 2px;
+      padding-left: 4px;
+      padding-right: 5px;
+      color: rgba(0, 0, 0, 0.88);
+      margin-left: -4px;
+      margin-right: 5px;
 
-  .web-select-component option div {
-    cursor: pointer;
-    margin-left: 6px;
-    font-size: 10px;
-    font-weight: bold;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0.6;
-  }
+      div {
+        cursor: pointer;
+        margin-left: 6px;
+        font-size: 10px;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0.6;
 
-  .web-select-component option div:hover {
-    opacity: 1;
+        &:hover {
+          opacity: 1;
+        }
+      }
+    }
   }
 </style>
 
