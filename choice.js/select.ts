@@ -409,7 +409,7 @@ export class SelectComponent extends HTMLElement {
   }
 
   static get observedAttributes() {
-    return ["options"];
+    return ["options", "selected"];
   }
 
   attributeChangedCallback(name: string, oldValue: string, newValue: string) {
@@ -423,6 +423,83 @@ export class SelectComponent extends HTMLElement {
         }
       } else {
         this.setOptions([]);
+      }
+    }
+
+    if (name === "selected" && oldValue !== newValue) {
+      const keys = newValue ? newValue.split(",").map((k) => k.trim()).filter(Boolean) : [];
+      this.setSelected(keys);
+    }
+  }
+
+  public setSelected(keys: string[]) {
+    this._selectedKeys = keys;
+    this._reconcileSelected();
+  }
+
+  private _reconcileSelected() {
+    // 1. remove from _selected if key doesn't exist in _selectedKeys
+    for (let i = this._selected.length - 1; i >= 0; i--) {
+      if (!this._selectedKeys.includes(String(this._selected[i].key))) {
+        this._selected.splice(i, 1);
+      }
+    }
+
+    // 2. iterate over _selectedKeys, look for object in _options. If found, replace in _selected
+    for (const key of this._selectedKeys) {
+      const inOptions = this._options.find((opt) => String(opt.key) == key);
+      if (inOptions) {
+        const indexInSelected = this._selected.findIndex((sel) => String(sel.key) == key);
+        const newObj: SelectOptionWithNew = { ...inOptions, new: false };
+        if (indexInSelected === -1) {
+          this._selected.push(newObj);
+        } else {
+          this._selected[indexInSelected] = newObj;
+        }
+      }
+    }
+
+    // 3. repack to reflect the order of elements in _selectedKeys
+    const repacked: SelectOptionWithNew[] = [];
+    for (const key of this._selectedKeys) {
+      const found = this._selected.find((sel) => String(sel.key) === key);
+      if (found) {
+        repacked.push(found);
+      }
+    }
+    this._selected = repacked;
+
+    this._renderSelected();
+  }
+
+  private _renderSelected() {
+    if (!this.shadowRoot) return;
+    const flexList = this.shadowRoot.querySelector(".flex-list");
+    if (!flexList) return;
+    const input = flexList.querySelector("input");
+
+    // remove all .element from the list
+    const existingElements = flexList.querySelectorAll(".element");
+    existingElements.forEach((el) => el.remove());
+
+    // render them fresh
+    for (const item of this._selected) {
+      const option = document.createElement("div");
+      option.className = "element";
+
+      const label = document.createElement("label");
+      label.textContent = item.label;
+
+      const divX = document.createElement("div");
+      divX.setAttribute("data-delete", "");
+
+      option.appendChild(label);
+      option.appendChild(divX);
+
+      if (input) {
+        flexList.insertBefore(option, input);
+      } else {
+        flexList.appendChild(option);
       }
     }
   }
@@ -466,6 +543,7 @@ export class SelectComponent extends HTMLElement {
     }
 
     this._options = options;
+    this._reconcileSelected();
     this._renderOptions();
   }
 
