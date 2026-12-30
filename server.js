@@ -75,6 +75,64 @@ function produceRender(parentFile, permaData = {}) {
     }
   };
 }
+/**
+ * http://0.0.0.0:5678/examples/012-form/
+ * NOTE: has to be registered before the catch-all *.html route below,
+ * otherwise GET is rendered by that route without the data this template needs
+ */
+const scripts = ["form_regular.js", "form_morphdom.js", "form_idiomorph.js", "form_alpinejs_alpine.js"];
+app.all("/examples/012-form/", async (req, res) => {
+  const script = req.query.script;
+
+  if (!scripts.includes(script)) {
+    if (script) {
+      res.status(400);
+    }
+
+    return res.send(
+      `<h2>Pick the way of updating the form after submit</h2>` +
+        `<p>Submit with an empty field: the server responds with the form with errors and the script puts it in the page.</p>` +
+        scripts.map((s) => `<a href="?script=${s}">${s}</a>`).join("<br />"),
+    );
+  }
+
+  const isFetch = Boolean(req.headers["x-fetch"]);
+
+  const form = req.body || {};
+
+  // zod validation here
+  const schema = z.object({
+    firstname: z.string().min(1),
+    surname: z.string().min(1),
+  });
+
+  const result = schema.safeParse(form);
+
+  let errors = {};
+
+  if (isFetch) {
+    errors = simplifyErrors(result.error);
+  }
+
+  const body = await render("examples/012-form/form.html", { form, errors });
+
+  if (isFetch) {
+    if (!result.success) {
+      res.status(400);
+    }
+
+    return res.send(body);
+  }
+
+  const final = await render("examples/012-form/index.html", {
+    body,
+    script,
+    req,
+  });
+
+  res.send(final);
+});
+
 app.get(/^(.*)$/, async (req, res, next) => {
   let reqPath = req.path;
   if (reqPath.endsWith("/")) {
@@ -178,56 +236,6 @@ app.get("/filtered-options", (req, res) => {
   const q = (req.query.q || "").toLowerCase();
   const filtered = options.filter((opt) => opt.toLowerCase().includes(q));
   res.json(filtered);
-});
-
-/**
- * http://0.0.0.0:5678/examples/012-form/
- */
-const scripts = ["form_regular.js", "form_morphdom.js", "form_idiomorph.js", "form_alpinejs_alpine.js"];
-app.all("/examples/012-form/", async (req, res) => {
-  const script = req.query.script;
-
-  if (!scripts.includes(script)) {
-    res.status(400);
-
-    return res.send(scripts.map((s) => `<a href="?script=${s}">${s}</a>`).join("<br />"));
-  }
-
-  const isFetch = Boolean(req.headers["x-fetch"]);
-
-  const form = req.body || {};
-
-  // zod validation here
-  const schema = z.object({
-    firstname: z.string().min(1),
-    surname: z.string().min(1),
-  });
-
-  const result = schema.safeParse(form);
-
-  let errors = {};
-
-  if (isFetch) {
-    errors = simplifyErrors(result.error);
-  }
-
-  const body = await render("examples/012-form/form.html", { form, errors });
-
-  if (isFetch) {
-    if (!result.success) {
-      res.status(400);
-    }
-
-    return res.send(body);
-  }
-
-  const final = await render("examples/012-form/index.html", {
-    body,
-    script,
-    req,
-  });
-
-  res.send(final);
 });
 
 // Note: eta-examples-router is disabled as we are purely using lodash.template now.

@@ -1,27 +1,29 @@
 <div>
-  <div class="floating-label" <% if (d.errors?.properties?.firstname?.error) { %>data-error="true"<% } %>
-      >
-      <input type="text" id="firstname" name="firstname" placeholder="&nbsp;" value="<%- d.form.firstname ?? '' %>" />
-      <label for="firstname">Firstname *</label>
-      <% if (d.errors?.properties?.firstname?.error) { %>
-        <div class="error">
-          <%= d.errors.properties.firstname.error %>
-        </div>
-        <% } %>
+  <div class="input-wrapper" <% if (d.errors?.properties?.firstname?.error) { %>data-error<% } %>>
+    <input
+      type="text"
+      id="firstname"
+      name="firstname"
+      placeholder=" "
+      value="<%- d.form?.firstname ?? '' %>"
+      <% if (d.errors?.properties?.firstname?.error) { %>aria-invalid="true" aria-describedby="firstname-error"<% } %>
+    />
+    <label for="firstname">Firstname *</label>
+    <div class="error" id="firstname-error"><%- d.errors?.properties?.firstname?.error ?? '' %></div>
   </div>
-  
-
-  <div class="floating-label" <% if (d.errors?.properties?.surname?.error) { %>data-error="true"<% } %>
-      >
-      <input type="text" id="surname" name="surname" placeholder="&nbsp;" value="<%- d.form.surname ?? '' %>" />
-      <label for="surname">Surname *</label>
-      <% if (d.errors?.properties?.surname?.error) { %>
-        <div class="error">
-          <%= d.errors.properties.surname.error %>
-        </div>
-        <% } %>
+  <div class="input-wrapper" <% if (d.errors?.properties?.surname?.error) { %>data-error<% } %>>
+    <input
+      type="text"
+      id="surname"
+      name="surname"
+      placeholder=" "
+      value="<%- d.form?.surname ?? '' %>"
+      <% if (d.errors?.properties?.surname?.error) { %>aria-invalid="true" aria-describedby="surname-error"<% } %>
+    />
+    <label for="surname">Surname *</label>
+    <div class="error" id="surname-error"><%- d.errors?.properties?.surname?.error ?? '' %></div>
   </div>
   <button type="submit">Submit</button>
   <span id="hover" class="border">Hover to submit</span>
-  <pre><%= JSON.stringify(d, null, 2) %></pre>
+  <pre><%= JSON.stringify({ form: d.form, errors: d.errors }, null, 2) %></pre>
 </div>
