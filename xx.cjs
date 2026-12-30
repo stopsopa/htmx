@@ -51,6 +51,24 @@ EEE
       confirm: false,
     },
 
+    [`pages-build`]: {
+      command: `
+node --test ghpages/app.test.ts
+node ghpages/build.ts
+      `,
+      description: "Build static version for GitHub Pages into dist/ (base /htmx/)",
+      source: false,
+      confirm: false,
+    },
+    [`pages-preview`]: {
+      command: `
+node ghpages/preview.ts
+      `,
+      description: "Serve dist/ like GitHub Pages: http://localhost:5679/htmx/",
+      source: false,
+      confirm: false,
+    },
+
     ...setup,
   };
 };

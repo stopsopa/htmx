@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Loading...</title>
+    <!--
+      This file is what the static hosting (GitHub Pages) returns for EVERY page of the project (also as 404.html)
+      as long as the service worker (ghpages/sw.ts) doesn't control the browser tab: on the first visit and
+      after hard reload.
+      It registers the service worker and reloads - the second request is answered by the service worker,
+      which renders the real page (it does what server.js does locally).
+
+      __BASE__ is replaced by ghpages/build.ts with the base path of the site, like /htmx/
+    -->
+  </head>
+  <body>
+    <p id="msg">Starting the demo server (service worker)...</p>
+    <script>
+      (async function () {
+        var msg = document.getElementById("msg");
+
+        // guard against endless reloading when the service worker can't take control
+        var KEY = "ghpages-sw-reloads";
+
+        try {
+          if (!("serviceWorker" in navigator)) {
+            throw new Error(
+              "service workers are not available (old browser, private mode or page not served from https / localhost)",
+            );
+          }
+
+          var state = JSON.parse(sessionStorage.getItem(KEY) || "null");
+
+          if (!state || Date.now() - state.time > 10000) {
+            state = { time: Date.now(), count: 0 };
+          }
+
+          if (state.count >= 3) {
+            sessionStorage.removeItem(KEY);
+
+            throw new Error("service worker did not take control of the page, try regular (not hard) reload");
+          }
+
+          state.count += 1;
+
+          sessionStorage.setItem(KEY, JSON.stringify(state));
+
+          await navigator.serviceWorker.register("__BASE__sw.js", { scope: "__BASE__" });
+
+          await navigator.serviceWorker.ready;
+
+          location.reload();
+        } catch (e) {
+          msg.textContent = "Can't start the demo: " + e.message;
+        }
+      })();
+    </script>
+  </body>
+</html>
